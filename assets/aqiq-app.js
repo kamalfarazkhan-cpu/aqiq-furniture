@@ -30,6 +30,8 @@ Object.assign(I18N.en,{"view3d": "View in 3D", "upload3d": "Upload 3D file (opti
 Object.assign(I18N.ar,{"view3d": "عرض ثلاثي الأبعاد", "upload3d": "رفع ملف ثلاثي الأبعاد (اختياري)", "choose3d": "اضغط لرفع ملف ثلاثي الأبعاد — أو اسحبه إلى هنا", "modelHelp": "الصيغ المدعومة: GLB وglTF وOBJ وSTL وPLY وFBX وDAE (Collada) و3DS وUSDZ. ملفات STEP وIGES وSKP وMAX وBLEND تحتاج أولاً إلى التحويل إلى GLB أو FBX أو OBJ. وإذا كان ملف glTF يعتمد على ملفات خامات منفصلة، فارفع ملف GLB واحداً بدلاً منه. تظهر معاينة النموذج هنا فوراً قبل الحفظ.", "modelHelpShort": "التصاميم وقطع الأثاث التي لها ملف ثلاثي الأبعاد يظهر عليها زر «عرض ثلاثي الأبعاد» — اسحب لتدوير القطعة، وقرّب بإصبعين أو بعجلة الفأرة، وعاينها على خلفية غرفة معيشة أو نوم أو مطبخ أو مكتب.", "modelStorageNote": "في هذه المعاينة، تُحفظ الملفات ثلاثية الأبعاد في هذا المتصفح (IndexedDB) — والأفضل أن تكون أقل من 50 ميغابايت. الملفات الأكبر تُعاين وتبقى لهذه الجلسة فقط.", "remove3d": "إزالة الملف ثلاثي الأبعاد", "add3d": "إضافة ملف ثلاثي الأبعاد", "preview3d": "معاينة ثلاثية الأبعاد", "viewerEyebrow": "معاينة ثلاثية الأبعاد", "viewerHint": "اسحب للتدوير · قرّب بعجلة الفأرة أو بإصبعين · اسحب بالزر الأيمن للتحريك", "autoRotate": "تدوير تلقائي", "resetView": "إعادة العرض", "fullscreen": "ملء الشاشة", "backdrop": "خلفية الغرفة", "loading3d": "جارٍ تحميل النموذج ثلاثي الأبعاد…", "err3dTitle": "تعذّر فتح هذا الملف ثلاثي الأبعاد", "err3dFormat": "نوع ملف غير مدعوم. يرجى رفع GLB أو glTF أو OBJ أو STL أو PLY أو FBX أو DAE أو 3DS أو USDZ.", "err3dTooLarge": "هذا الملف ثلاثي الأبعاد كبير جداً للمعاينة (الحد الأقصى 120 ميغابايت). يرجى تصدير نسخة أصغر ومحسّنة — ويفضل GLB.", "err3dMissing": "لم يعد الملف ثلاثي الأبعاد محفوظاً في هذا المتصفح. يرجى رفعه مجدداً من لوحة التحكم.", "err3dGeneric": "قد يكون الملف تالفاً، أو قد يحتاج إلى ملفات خامات منفصلة. ملف GLB واحد يعمل بشكل أفضل.", "err3dGltfExternal": "يحتاج ملف glTF هذا إلى ملفات .bin / خامات منفصلة لا يمكن أن يشملها رفع واحد. يرجى تصديره كملف GLB واحد ورفعه بدلاً منه.", "errFullscreen": "وضع ملء الشاشة غير متاح في هذا المتصفح.", "closeViewer": "إغلاق العارض ثلاثي الأبعاد", "modelSavedSession": "لهذه الجلسة فقط", "modelAttached": "تم إرفاق الملف ثلاثي الأبعاد", "modelRemoved": "تمت إزالة الملف ثلاثي الأبعاد"});
 Object.assign(I18N.en,{"skipContent": "Skip to content", "trustLabel": "The AQIQ promise", "trustDeliveryT": "White-Glove Delivery", "trustDeliveryP": "Delivered, placed and styled in your room — packaging taken away.", "trustInstallT": "Professional Installation", "trustInstallP": "Installed and finished by our own team, ready to live in.", "trustWarrantyT": "10-Year Craft Warranty", "trustWarrantyP": "Frames, joinery and finishes guaranteed for a decade.", "trustConsultT": "Free Consultation", "trustConsultP": "A complimentary session with an AQIQ designer for your room.", "footLabel": "Footer", "footQuick": "Quick Links", "footLegal": "Legal", "privacy": "Privacy Policy", "terms": "Terms & Conditions", "close": "Close", "legalReview": "Draft for review — please review and replace this text with your final policy before launch.", "backTop": "Back to top", "loadingCollection": "Loading the collection…", "loadingDesigns": "Loading designs…", "clearSearch": "Clear search", "clearFilters": "Clear search & filters", "viewAllDesigns": "View all designs", "browseCollection": "Browse the collection", "quickTitle": "Quick actions", "quickUploadT": "Upload a new design", "quickUploadP": "Add render images and a 3D file", "quickInquiriesT": "Review inquiries", "quickInquiriesP": "Client requests and their status", "quickTextT": "Edit website text", "quickTextP": "English and Arabic wording", "quickContactT": "Contact & location", "quickContactP": "Phone, WhatsApp and directions", "overviewSummary": "Published designs: {designs} · Products: {products} · New inquiries: {inquiries}", "statModels": "3D Models", "inqSending": "Sending…", "saving": "Saving…", "newsInvalid": "Please enter a valid email address.", "contactSideTitle": "Showroom & concierge", "rightsReserved": "All rights reserved.", "logoHome": "AQIQ Furniture and Designs — home"});
 Object.assign(I18N.ar,{"skipContent": "تخطَّ إلى المحتوى", "trustLabel": "وعد عقيق", "trustDeliveryT": "توصيل فاخر", "trustDeliveryP": "نوصل القطع ونضعها وننسّقها في غرفتك — ونأخذ التغليف معنا.", "trustInstallT": "تركيب احترافي", "trustInstallP": "يركّب فريقنا القطع ويجهّزها لتصبح جاهزة للعيش.", "trustWarrantyT": "ضمان حرفة 10 سنوات", "trustWarrantyP": "الهياكل والوصلات والتشطيبات مضمونة لعقد كامل.", "trustConsultT": "استشارة مجانية", "trustConsultP": "جلسة مجانية مع أحد مصممي عقيق لغرفتك.", "footLabel": "تذييل الصفحة", "footQuick": "روابط سريعة", "footLegal": "قانوني", "privacy": "سياسة الخصوصية", "terms": "الشروط والأحكام", "close": "إغلاق", "legalReview": "مسودة للمراجعة — يرجى مراجعة هذا النص واستبداله بسياستك النهائية قبل الإطلاق.", "backTop": "العودة إلى الأعلى", "loadingCollection": "جارٍ تحميل المجموعة…", "loadingDesigns": "جارٍ تحميل التصاميم…", "clearSearch": "مسح البحث", "clearFilters": "مسح البحث والفلاتر", "viewAllDesigns": "عرض كل التصاميم", "browseCollection": "تصفح المجموعة", "quickTitle": "إجراءات سريعة", "quickUploadT": "رفع تصميم جديد", "quickUploadP": "أضف صور العرض وملفاً ثلاثي الأبعاد", "quickInquiriesT": "مراجعة الاستفسارات", "quickInquiriesP": "طلبات العملاء وحالاتها", "quickTextT": "تحرير نص الموقع", "quickTextP": "الصياغة بالإنجليزية والعربية", "quickContactT": "التواصل والموقع", "quickContactP": "الهاتف وواتساب والاتجاهات", "overviewSummary": "التصاميم المنشورة: {designs} · المنتجات: {products} · الاستفسارات الجديدة: {inquiries}", "statModels": "نماذج ثلاثية الأبعاد", "inqSending": "جارٍ الإرسال…", "saving": "جارٍ الحفظ…", "newsInvalid": "يرجى إدخال بريد إلكتروني صحيح.", "contactSideTitle": "صالة العرض وخدمة العملاء", "rightsReserved": "جميع الحقوق محفوظة.", "logoHome": "عقيق للأثاث والتصميم — الرئيسية"});
+Object.assign(I18N.en,{"dashBack":"← Back","dashSectionsTitle":"Dashboard sections","secDescMain":"Upload designs, renders, 3D files and products","secDescCategories":"Create filter tabs and subcategories","secDescOffers":"Discounts, sale prices and offer dates","secDescReviews":"Approve and manage customer reviews","secDescFaq":"Questions and answers on the website","secDescDocs":"Create, download and send documents","secDescInquiries":"Client requests and their status","secDescMail":"Inbox, sent and new messages","secDescEmployees":"Staff logins, roles and access","secDescContent":"Wording, phone, WhatsApp and directions"});
+Object.assign(I18N.ar,{"dashBack":"العودة →","dashSectionsTitle":"أقسام لوحة التحكم","secDescMain":"رفع التصاميم والصور والملفات ثلاثية الأبعاد والمنتجات","secDescCategories":"إنشاء تبويبات التصفية والفئات الفرعية","secDescOffers":"الخصومات وأسعار البيع وتواريخ العروض","secDescReviews":"اعتماد وإدارة تقييمات العملاء","secDescFaq":"الأسئلة والأجوبة على الموقع","secDescDocs":"إنشاء المستندات وتنزيلها وإرسالها","secDescInquiries":"طلبات العملاء وحالاتها","secDescMail":"الوارد والمرسل والرسائل الجديدة","secDescEmployees":"دخول الموظفين والأدوار والصلاحيات","secDescContent":"النصوص والهاتف وواتساب والاتجاهات"});
 var AR_PRODUCTS={"sunday-sofa": {"detail": "مكانك المفضل للاسترخاء", "desc": "وسائد عميقة وسخية بشكل ناعم يسهل حبه. صُنعت لأمسيات طويلة وصحبة طيبة وقيلولة أحياناً."}, "stillwater-chair": {"detail": "مساحة صغيرة خاصة بك", "desc": "مكان منحوت للوقوف والتأمل، بمنحنيات مرحبة وراحة تجعل فصلاً آخر من الكتاب لا مفر منه."}, "slow-morning-bed": {"detail": "استيقظ على مهل أكثر", "desc": "هيكل دافئ وثابت بحضور مدروس. صُنع ليجعل غرفة نومك سببك المفضل للبقاء."}, "gather-table": {"detail": "مكان لشخص آخر", "desc": "خشب صادق ومنحنيات لطيفة ومساحة لمن تنوي دعوتهم منذ زمن. دائماً هناك مكان على الطاولة."}, "by-the-window": {"detail": "لأمسيات مشمسة", "desc": "استقر في شكل مدروس صُنع لطقوس يومية صغيرة: قهوة قبل استيقاظ الجميع وآخر ضوء العصر."}, "rest-easy-nightstand": {"detail": "مكان لأشيائك الصغيرة", "desc": "رفيق بسيط بجانب السرير فيه مكان للكتاب الذي تقرأه وكوب ماء وكل ما تحب أن يكون في متناولك."}, "long-lunch-chair": {"detail": "ابقَ لقصة أخرى", "desc": "مريحة بما يكفي للبقاء، ومدروسة بما يكفي لحبها لسنوات. هذه هي الكراسي التي تُبقي الأحاديث الجميلة مستمرة."}, "quiet-moments-dresser": {"detail": "اجعل الصباح لك", "desc": "بيت مدروس للأشياء الصغيرة التي تبدأ يومك وتنهيه، بشكل يليق بأي مكان."}};
 var BADGE_AR={"A new favorite": "المفضل الجديد", "Made for rest": "صُنع للراحة", "A slow-living pick": "اختيار للحياة الهادئة"};
 Object.assign(I18N.en,{"tabMail": "Mail", "tabEmployees": "Employees", "quickMailT": "Company mail", "quickMailP": "Inbox, sent and new messages", "quickEmployeesT": "Employees", "quickEmployeesP": "Add staff logins and roles", "roleAdmin": "Admin", "roleEmployee": "Employee", "loginText": "Log in with your username and password. Employees: use the login your admin created for you.", "createText": "First visit? Create the admin login for this preview dashboard. Then add employee logins in Dashboard → Employees. Everything is saved only in this browser.", "previewNote": "<b>Preview only:</b> logins, employees and mail live in your browser (localStorage), not on a server. Your downloadable real website has the full secure dashboard.", "realSiteNote": "<b>Preview dashboard:</b> designs, products, employees and mail here are saved only in this browser. Your downloadable real website has the full secure dashboard — and it can run free (see the free launch + email guide in the download).", "freeLoginNote": "<span class=\"free-badge\">Free</span><b>Free company mail is built in.</b> The admin creates employee logins in Dashboard → Employees; each employee then signs in here with their own username and password to use Mail and Inquiries.", "mailTitle": "Company mail", "mailText": "Free built-in mail for your team — send to one employee, several, or everyone at once. New client inquiries also arrive here for the admin.", "freeMailNote": "<span class=\"free-badge\">Free</span><b>Free built-in company mail (preview).</b> Messages are saved in this browser, so try the full flow here: compose, send to all, sign out, and sign in as an employee to see it in their inbox. Sending/receiving external email (like Gmail addresses) needs the free SMTP / Zoho Mail setup in your real hosted website — the step-by-step guide is included in the download.", "mailCompose": "Compose", "mailSearchPh": "Search mail…", "mailTo": "To", "mailSubject": "Subject", "mailBody": "Message", "mailAttach": "Attachments (optional)", "mailAttachHint": "Small files (up to 1 MB each) are attached in this preview; larger files are listed by name and size only.", "mailSend": "Send", "mailCancel": "Cancel", "mailInbox": "Inbox", "mailSent": "Sent", "mailArchived": "Archived", "mailAll": "All employees / whole team", "mailYou": "you", "mailFrom": "From", "mailToLbl": "To", "mailDate": "Date", "mailReply": "Reply", "mailArchive": "Archive", "mailUnarchive": "Move to inbox", "mailMarkRead": "Mark as read", "mailMarkUnread": "Mark as unread", "mailBack": "← Back to list", "mailNoSubject": "(no subject)", "mailEmptyInboxTitle": "Your inbox is clear.", "mailEmptyInboxText": "New messages from your team will appear here.", "mailEmptySentTitle": "Nothing sent yet.", "mailEmptySentText": "Tap Compose to write to your team.", "mailEmptyArchivedTitle": "Nothing archived.", "mailEmptyArchivedText": "Archived messages will wait for you here.", "mailNoResultsTitle": "No messages match.", "mailNoResultsText": "Try a different search word.", "mailErrRecipients": "Please choose at least one recipient.", "mailErrBody": "Please write a subject or a message.", "mailSentToast": "Message sent ✦", "mailDeletedToast": "Message deleted ✦", "mailArchivedToast": "Message archived ✦", "mailUnarchivedToast": "Moved back to inbox ✦", "mailAttachNameOnly": "name & size only in preview", "mailDownload": "Download", "mailInquiryKind": "Client inquiry", "mailRe": "Re: ", "mailWrote": "wrote", "statUnreadMail": "Unread mail", "statEmployees": "Employees", "overviewEmployee": "Unread mail: {unread} · New client inquiries: {inquiries}", "empTitle": "Employees", "empText": "Create a login for each employee. Employees sign in with their own username and password and see Mail and Inquiries; admins see everything.", "freeEmpNote": "<span class=\"free-badge\">Free</span><b>Free employee accounts (preview).</b> Accounts and mail are saved in this browser for trying the system. In your real hosted website they live on your free hosting, and external email uses the free SMTP / Zoho Mail guide included in the download.", "empName": "Employee name", "empRole": "Role", "empAdd": "Add employee", "empListTitle": "Your team", "empActive": "Active", "empInactive": "Deactivated", "empMainAdmin": "Main admin", "empDeactivate": "Deactivate", "empActivate": "Activate", "empDeleteConfirm": "Tap again to delete", "empErrFill": "Please add a name, username and password.", "empErrUsername": "Username: 2–32 letters, numbers, dots, dashes or underscores — no spaces.", "empErrTaken": "That username is already taken. Choose another.", "empAddedToast": "employee login created ✦", "empDeletedToast": "Employee deleted ✦", "empDeactivatedToast": "Employee deactivated — they can no longer sign in ✦", "empActivatedToast": "Employee activated ✦", "empEmptyTitle": "No employees yet.", "empEmptyText": "Add your first employee above — they will get a welcome message in their inbox.", "errDeactivated": "This account is deactivated. Please ask your admin.", "welcomeMailSubject": "Welcome to AQIQ company mail ✦", "welcomeMailBody": "Welcome to the team!\n\nThis is your free built-in AQIQ company mail. From here you can:\n• Read messages in your Inbox\n• Compose and send to one colleague, several, or the whole team\n• Reply, search, archive and delete\n• See client design inquiries in the Inquiries tab\n\n— AQIQ", "welcomeAdminSubject": "Your free AQIQ mail + employee system is ready ✦", "welcomeAdminBody": "Welcome, admin!\n\nYour free built-in company mail is ready:\n1. Go to Dashboard → Employees and create a login for each employee.\n2. In Mail, tap Compose and send to one employee, several, or All employees / whole team.\n3. New client design inquiries arrive here in your inbox automatically.\n4. Employees sign in with their own username and password and see Mail + Inquiries; you see everything.\n\nThis preview saves everything in this browser. For the real website running free online — with external email via free SMTP / Zoho Mail — follow the free launch + email guide included in your download.\n\n— AQIQ", "inqMailSubject": "New design inquiry", "inqMailFrom": "AQIQ Website"});
@@ -1874,6 +1876,7 @@ function applyLang(lang,persist){
   updateDesignFormMode();
   if(modalId&&modal.classList.contains("open")&&byId[modalId])openModal(modalId);
   if(!aqiqEl("dashCard").hidden)renderDashboard();
+  if(typeof DASH_SECTIONS!=="undefined"&&typeof dashRoute!=="undefined"&&dashRoute!=="home"){var _pt=document.getElementById("dashPageTitle");if(_pt)_pt.textContent=t(DASH_SECTIONS[dashRoute]);}
 }
 aqiqEl("themeBtn").addEventListener("click",function(){applyTheme(THEME==="dark"?"light":"dark",true);});
 aqiqEl("langBtn").addEventListener("click",function(){applyLang(LANG==="en"?"ar":"en",true);});
@@ -2158,29 +2161,49 @@ function applyPermissions(){
   var role=aqiqEl("dashRole");
   if(role)role.textContent=me?t(me.role==="admin"?"roleAdmin":"roleEmployee"):"";
   updateMailBadge();
-  var activeTab=document.querySelector("[data-dash-tab].active");
-  if(me&&activeTab&&activeTab.hidden)switchDashTab(admin?"main":"mail");
+  if(me&&DASH_ADMIN_ONLY[dashRoute]&&!admin)switchDashTab("home",{replace:true});
 }
-function switchDashTab(which){
+var DASH_ADMIN_ONLY={main:1,employees:1,content:1,categories:1,offers:1,reviews:1,faq:1,docs:1};
+var DASH_SECTIONS={main:"tabMain",categories:"tabCategories",offers:"tabOffers",reviews:"tabReviews",faq:"tabFaq",docs:"tabDocs",inquiries:"tabInquiries",mail:"tabMail",employees:"tabEmployees",content:"tabContent"};
+var DASH_PANELS={main:"dashMainPanel",categories:"dashCategoriesPanel",offers:"dashOffersPanel",reviews:"dashReviewsPanel",faq:"dashFaqPanel",docs:"dashDocsPanel",inquiries:"dashInqPanel",mail:"dashMailPanel",employees:"dashEmployeesPanel",content:"dashContentPanel"};
+var dashRoute="home";
+function syncDashCardBadges(){
+  [["revBadge","cardRevBadge"],["inqBadge","cardInqBadge"],["mailBadge","cardMailBadge"]].forEach(function(pair){
+    var a=document.getElementById(pair[0]),b=document.getElementById(pair[1]);
+    if(a&&b){b.textContent=a.textContent;b.hidden=a.hidden;}
+  });
+}
+function dashHashRoute(){
+  var h=(window.location.hash||"").replace(/^#/,"").toLowerCase();
+  return (h==="home"||DASH_SECTIONS[h])?h:"home";
+}
+function switchDashTab(which,opts){
+  opts=opts||{};
   var me=currentUser();
   if(!me)return;
-  var adminOnly={main:1,employees:1,content:1,categories:1,offers:1,reviews:1,faq:1,docs:1};
-  if(adminOnly[which]&&me.role!=="admin")which="mail";
+  if(which!=="home"&&!DASH_SECTIONS[which])which="home";
+  if(DASH_ADMIN_ONLY[which]&&me.role!=="admin")which="home";
+  dashRoute=which;
   document.querySelectorAll("[data-dash-tab]").forEach(function(x){
     var on=x.dataset.dashTab===which;
     x.classList.toggle("active",on);
     x.setAttribute("aria-selected",String(on));
   });
-  aqiqEl("dashMainPanel").hidden=which!=="main";
-  aqiqEl("dashCategoriesPanel").hidden=which!=="categories";
-  aqiqEl("dashOffersPanel").hidden=which!=="offers";
-  aqiqEl("dashReviewsPanel").hidden=which!=="reviews";
-  aqiqEl("dashFaqPanel").hidden=which!=="faq";
-  aqiqEl("dashDocsPanel").hidden=which!=="docs";
-  aqiqEl("dashInqPanel").hidden=which!=="inquiries";
-  aqiqEl("dashMailPanel").hidden=which!=="mail";
-  aqiqEl("dashEmployeesPanel").hidden=which!=="employees";
-  aqiqEl("dashContentPanel").hidden=which!=="content";
+  var home=document.getElementById("dashHome"),bar=document.getElementById("dashPageBar");
+  if(home)home.hidden=which!=="home";
+  if(bar)bar.hidden=which==="home";
+  Object.keys(DASH_PANELS).forEach(function(k){aqiqEl(DASH_PANELS[k]).hidden=k!==which;});
+  var title=document.getElementById("dashPageTitle");
+  if(title)title.textContent=which==="home"?"":t(DASH_SECTIONS[which]);
+  syncDashCardBadges();
+  if(DASH_PAGE&&!opts.fromHash){
+    var target="#"+which;
+    if(window.location.hash!==target){
+      if(opts.replace)history.replaceState(null,"",target);
+      else history.pushState(null,"",target);
+    }
+  }
+  if(which==="home"){renderDashboardStats();syncDashCardBadges();return;}
   if(which==="content"){renderSiteTextFields();fillContactForm();}
   if(which==="categories")renderCategoryManager();
   if(which==="offers")renderOfferAdmin();
@@ -2190,10 +2213,20 @@ function switchDashTab(which){
   if(which==="inquiries")renderInquiries();
   if(which==="mail")renderMail();
   if(which==="employees")renderEmployees();
+  syncDashCardBadges();
 }
 document.querySelectorAll("[data-dash-tab]").forEach(function(tab){
   tab.addEventListener("click",function(){switchDashTab(tab.dataset.dashTab);});
 });
+document.querySelectorAll("[data-dash-open]").forEach(function(card){
+  card.addEventListener("click",function(){switchDashTab(card.dataset.dashOpen);window.scrollTo({top:0,behavior:REDUCED?"auto":"smooth"});});
+});
+var _dashBack=document.getElementById("dashBackBtn");
+if(_dashBack)_dashBack.addEventListener("click",function(){switchDashTab("home");window.scrollTo({top:0,behavior:REDUCED?"auto":"smooth"});});
+if(DASH_PAGE)window.addEventListener("hashchange",function(){
+  if(currentUser())switchDashTab(dashHashRoute(),{fromHash:true});
+});
+setInterval(syncDashCardBadges,1500);
 aqiqEl("mailComposeBtn").addEventListener("click",function(){openCompose();});
 aqiqEl("mailCancelBtn").addEventListener("click",closeCompose);
 aqiqEl("mailSearch").addEventListener("input",function(){
@@ -2376,7 +2409,7 @@ function showDashView(){
       mailFolder="inbox";mailOpenId=null;mailQuery="";
       var ms=aqiqEl("mailSearch");if(ms)ms.value="";
       closeCompose();
-      switchDashTab(me.role==="admin"?"main":"mail");
+      switchDashTab(DASH_PAGE?dashHashRoute():(me.role==="admin"?"main":"mail"),{fromHash:true});
     }
     renderDashboard();
   }else{
@@ -2419,6 +2452,7 @@ aqiqEl("loginForm").addEventListener("submit",function(e){e.preventDefault();
   try{localStorage.setItem("aqiq-session",matched);}catch(ex){}
   this.reset();showDashView();toast(t("loggedToast"));});
 aqiqEl("logoutBtn").addEventListener("click",function(){
+  dashRoute="home";if(DASH_PAGE)history.replaceState(null,"","#home");
   try{localStorage.removeItem("aqiq-session");}catch(e){}
   showDashView();toast(t("loggedOutToast"));});
 aqiqEl("resetLoginBtn").addEventListener("click",function(){
@@ -3534,4 +3568,15 @@ if(docsPanel){
  if(langBtn)langBtn.addEventListener("click",function(){setTimeout(function(){if(!docsPanel.hidden)renderDocs();},80);});
  renderDocs();
 }
+})();
+
+/* Dashboard section pages: refresh labels whose i18n keys register late (docs etc.) */
+(function(){
+  document.querySelectorAll('[data-dash-open] [data-i18n],#dashBackBtn,#dashPageBar [data-i18n]').forEach(function(el){
+    el.textContent=t(el.dataset.i18n);
+  });
+  if(typeof dashRoute!=="undefined"&&dashRoute!=="home"){
+    var pt=document.getElementById("dashPageTitle");
+    if(pt)pt.textContent=t(DASH_SECTIONS[dashRoute]);
+  }
 })();

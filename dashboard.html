@@ -131,20 +131,27 @@
         <button class="x" id="closeDash" aria-label="Close dashboard">✕</button>
       </div>
     </div>
+    <div id="dashHome">
     <div class="dash-stats" id="dashStats"></div>
     <div class="dash-overview">
-      <h4 data-i18n="quickTitle">Quick actions</h4>
+      <h4 data-i18n="dashSectionsTitle">Dashboard sections</h4>
       <p class="dash-overview-text" id="dashOverviewText"></p>
-      <div class="quick-actions">
-        <button class="quick-action" type="button" data-quick-action="upload" data-admin-only><strong data-i18n="quickUploadT">Upload a new design</strong><span data-i18n="quickUploadP">Add render images and a 3D file</span></button>
-        <button class="quick-action" type="button" data-quick-action="inquiries"><strong data-i18n="quickInquiriesT">Review inquiries</strong><span data-i18n="quickInquiriesP">Client requests and their status</span></button>
-        <button class="quick-action" type="button" data-quick-action="mail"><strong data-i18n="quickMailT">Company mail</strong><span data-i18n="quickMailP">Inbox, sent and new messages</span></button>
-        <button class="quick-action" type="button" data-quick-action="employees" data-admin-only><strong data-i18n="quickEmployeesT">Employees</strong><span data-i18n="quickEmployeesP">Add staff logins and roles</span></button>
-        <button class="quick-action" type="button" data-quick-action="text" data-admin-only><strong data-i18n="quickTextT">Edit website text</strong><span data-i18n="quickTextP">English and Arabic wording</span></button>
-        <button class="quick-action" type="button" data-quick-action="contact" data-admin-only><strong data-i18n="quickContactT">Contact &amp; location</strong><span data-i18n="quickContactP">Phone, WhatsApp and directions</span></button>
+      <div class="dash-home-cards">
+        <button class="dash-section-card" type="button" data-dash-open="main" data-admin-only><span class="dash-card-ic" aria-hidden="true">▦</span><strong><span data-i18n="tabMain">Designs &amp; Products</span></strong><span data-i18n="secDescMain">Upload designs, renders, 3D files and products</span><span class="dash-card-go" aria-hidden="true">→</span></button>
+        <button class="dash-section-card" type="button" data-dash-open="categories" data-admin-only><span class="dash-card-ic" aria-hidden="true">☰</span><strong><span data-i18n="tabCategories">Categories</span></strong><span data-i18n="secDescCategories">Create filter tabs and subcategories</span><span class="dash-card-go" aria-hidden="true">→</span></button>
+        <button class="dash-section-card" type="button" data-dash-open="offers" data-admin-only><span class="dash-card-ic" aria-hidden="true">%</span><strong><span data-i18n="tabOffers">Offers</span></strong><span data-i18n="secDescOffers">Discounts, sale prices and offer dates</span><span class="dash-card-go" aria-hidden="true">→</span></button>
+        <button class="dash-section-card" type="button" data-dash-open="reviews" data-admin-only><span class="dash-card-ic" aria-hidden="true">★</span><strong><span data-i18n="tabReviews">Reviews</span><span class="inq-badge" id="cardRevBadge" hidden>0</span></strong><span data-i18n="secDescReviews">Approve and manage customer reviews</span><span class="dash-card-go" aria-hidden="true">→</span></button>
+        <button class="dash-section-card" type="button" data-dash-open="faq" data-admin-only><span class="dash-card-ic" aria-hidden="true">?</span><strong><span data-i18n="tabFaq">FAQ</span></strong><span data-i18n="secDescFaq">Questions and answers on the website</span><span class="dash-card-go" aria-hidden="true">→</span></button>
+        <button class="dash-section-card" type="button" data-dash-open="docs" data-admin-only><span class="dash-card-ic" aria-hidden="true">▤</span><strong><span data-i18n="tabDocs">Invoices &amp; Quotations</span></strong><span data-i18n="secDescDocs">Create, download and send documents</span><span class="dash-card-go" aria-hidden="true">→</span></button>
+        <button class="dash-section-card" type="button" data-dash-open="inquiries"><span class="dash-card-ic" aria-hidden="true">✉</span><strong><span data-i18n="tabInquiries">Inquiries</span><span class="inq-badge" id="cardInqBadge" hidden>0</span></strong><span data-i18n="secDescInquiries">Client requests and their status</span><span class="dash-card-go" aria-hidden="true">→</span></button>
+        <button class="dash-section-card" type="button" data-dash-open="mail"><span class="dash-card-ic" aria-hidden="true">✎</span><strong><span data-i18n="tabMail">Mail</span><span class="inq-badge" id="cardMailBadge" hidden>0</span></strong><span data-i18n="secDescMail">Inbox, sent and new messages</span><span class="dash-card-go" aria-hidden="true">→</span></button>
+        <button class="dash-section-card" type="button" data-dash-open="employees" data-admin-only><span class="dash-card-ic" aria-hidden="true">⚑</span><strong><span data-i18n="tabEmployees">Employees</span></strong><span data-i18n="secDescEmployees">Staff logins, roles and access</span><span class="dash-card-go" aria-hidden="true">→</span></button>
+        <button class="dash-section-card" type="button" data-dash-open="content" data-admin-only><span class="dash-card-ic" aria-hidden="true">Aa</span><strong><span data-i18n="tabContent">Website Text &amp; Contact</span></strong><span data-i18n="secDescContent">Wording, phone, WhatsApp and directions</span><span class="dash-card-go" aria-hidden="true">→</span></button>
       </div>
     </div>
-    <div class="dash-tabs" role="tablist" aria-label="Dashboard sections">
+    </div>
+    <div class="dash-pagebar" id="dashPageBar" hidden><button class="dash-back-btn" type="button" id="dashBackBtn" data-i18n="dashBack">← Back</button><h4 class="dash-page-title" id="dashPageTitle"></h4></div>
+    <div class="dash-tabs dash-tabs-hidden" aria-hidden="true" role="tablist" aria-label="Dashboard sections">
       <button class="dash-tab active" type="button" role="tab" id="tabBtnMain" aria-controls="dashMainPanel" aria-selected="true" data-dash-tab="main" data-admin-only data-i18n="tabMain">Designs &amp; Products</button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnCategories" aria-controls="dashCategoriesPanel" aria-selected="false" data-dash-tab="categories" data-admin-only data-i18n="tabCategories">Categories</button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnOffers" aria-controls="dashOffersPanel" aria-selected="false" data-dash-tab="offers" data-admin-only data-i18n="tabOffers">Offers</button>
