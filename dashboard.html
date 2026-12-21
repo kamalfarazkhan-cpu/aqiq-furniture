@@ -149,6 +149,7 @@
       <button class="dash-tab" type="button" role="tab" id="tabBtnCategories" aria-controls="dashCategoriesPanel" aria-selected="false" data-dash-tab="categories" data-admin-only data-i18n="tabCategories">Categories</button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnOffers" aria-controls="dashOffersPanel" aria-selected="false" data-dash-tab="offers" data-admin-only data-i18n="tabOffers">Offers</button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnReviews" aria-controls="dashReviewsPanel" aria-selected="false" data-dash-tab="reviews" data-admin-only><span data-i18n="tabReviews">Reviews</span><span class="inq-badge" id="revBadge" hidden>0</span></button>
+      <button class="dash-tab" type="button" role="tab" id="tabBtnFaq" aria-controls="dashFaqPanel" aria-selected="false" data-dash-tab="faq" data-admin-only data-i18n="tabFaq">FAQ</button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnInquiries" aria-controls="dashInqPanel" aria-selected="false" data-dash-tab="inquiries"><span data-i18n="tabInquiries">Inquiries</span><span class="inq-badge" id="inqBadge" hidden>0</span></button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnMail" aria-controls="dashMailPanel" aria-selected="false" data-dash-tab="mail"><span data-i18n="tabMail">Mail</span><span class="inq-badge" id="mailBadge" hidden>0</span></button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnEmployees" aria-controls="dashEmployeesPanel" aria-selected="false" data-dash-tab="employees" data-admin-only data-i18n="tabEmployees">Employees</button>
@@ -300,6 +301,22 @@
       <button class="ctrl-btn" type="button" id="admRevCancel" hidden data-i18n="cancelEdit">Cancel editing</button></div>
       <p class="translate-status" data-translate-status></p><p class="form-err" id="admRevErr" role="alert"></p></form>
       <div id="reviewAdminList"></div>
+    </div>
+    <div id="dashFaqPanel" role="tabpanel" aria-labelledby="tabBtnFaq" hidden>
+      <h4 class="dash-sec" data-i18n="faqManage">FAQ — questions &amp; answers</h4>
+      <p class="dash-sec-sub" data-i18n="faqManageText">Add questions in English — Arabic auto-translates on save if left empty (needs internet; please review). Published questions show in the FAQ section on the website. Reorder, publish or hide them anytime.</p>
+      <form id="faqForm"><div class="add-grid">
+        <label class="field wide"><span data-i18n="faqQuestion">Question (English) *</span><input id="faqQuestion" required maxlength="200" placeholder="e.g. Do you deliver to my city?"></label>
+        <label class="field wide"><span data-i18n="faqQuestionAr">Question (Arabic, auto)</span><input id="faqQuestionAr" dir="rtl" maxlength="200"></label>
+        <label class="field wide"><span data-i18n="faqAnswer">Answer (English) *</span><textarea id="faqAnswer" rows="3" required maxlength="1200"></textarea></label>
+        <label class="field wide"><span data-i18n="faqAnswerAr">Answer (Arabic, auto)</span><textarea id="faqAnswerAr" rows="3" dir="rtl" maxlength="1200"></textarea></label>
+        <label class="field"><span data-i18n="status">Status</span><select id="faqStatus"><option value="published">Published</option><option value="hidden">Hidden</option></select></label>
+      </div>
+      <div class="form-btns"><button class="btn btn-gold" type="submit" id="faqSubmit" data-i18n="faqSave">Save question</button>
+      <button class="ctrl-btn" type="button" data-auto-translate="faqQuestion:faqQuestionAr,faqAnswer:faqAnswerAr" data-i18n="autoTranslate">Auto-translate to Arabic</button>
+      <button class="ctrl-btn" type="button" id="faqCancel" hidden data-i18n="cancelEdit">Cancel editing</button></div>
+      <p class="translate-status" data-translate-status></p><p class="form-err" id="faqErr" role="alert"></p></form>
+      <div id="faqAdminList"></div>
     </div>
     <div id="dashInqPanel" role="tabpanel" aria-labelledby="tabBtnInquiries" hidden>
       <h4 class="dash-sec" data-i18n="inqManage">Client inquiries</h4>

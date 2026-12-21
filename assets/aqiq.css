@@ -922,3 +922,18 @@ body.dash-page #closeDash,body.dash-page #closeLogin{display:none}
 .translate-status{color:var(--muted);font-size:13px;min-height:20px;margin:8px 0}
 .dash-row .row-actions{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:640px){.offers-grid,.reviews-grid{grid-template-columns:1fr}}
+
+/* FAQ accordion */
+.faq-search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);padding:0 16px;max-width:520px;margin:0 0 26px;color:var(--muted)}
+.faq-search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:inherit;padding:14px 0;min-width:0}
+.faq-list{border-top:1px solid var(--line);max-width:920px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;background:none;border:0;cursor:pointer;text-align:start;color:var(--ink);font-family:"Cormorant Garamond",serif;font-size:clamp(21px,2.6vw,27px);font-weight:500;line-height:1.25;padding:22px 4px}
+.faq-q:hover,.faq-q:focus-visible{color:var(--gold2)}
+.faq-q:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.faq-ic{flex:0 0 auto;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:19px;transition:transform .35s ease,background .35s ease}
+.faq-item.open .faq-ic{transform:rotate(45deg);background:var(--gold);color:#171207}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{color:var(--muted);max-width:760px;padding:0 4px 24px;margin:0;line-height:1.75;white-space:pre-line}
+.faq-empty{padding:34px 4px;color:var(--muted)}
+@media(max-width:640px){.faq-q{padding:18px 2px}.faq-search{max-width:none}}

@@ -301,6 +301,25 @@ function sanitizeReviews(list) {
   })).filter(r => r.name && r.text);
 }
 function offerSettings() { return sanitizeOffers(storedJson("offers_json") || []); }
+const DEFAULT_FAQS = [
+ {id:"faq-delivery",q:"Do you deliver and install the furniture?",qAr:"هل تقومون بتوصيل الأثاث وتركيبه؟",a:"Yes. Our white-glove delivery team brings your piece to your room, places and styles it, and takes the packaging away. Delivery areas and timing are confirmed with you when you order — message us on WhatsApp with your city and we will confirm the details.",aAr:"نعم. يقوم فريق التوصيل الفاخر لدينا بإحضار القطعة إلى غرفتك ووضعها وتنسيقها وإزالة التغليف. يتم تأكيد مناطق التوصيل والمواعيد معك عند الطلب — راسلنا على واتساب مع اسم مدينتك وسنؤكد لك التفاصيل.",status:"published",sample:true},
+ {id:"faq-warranty",q:"What warranty do I get?",qAr:"ما الضمان الذي أحصل عليه؟",a:"Our pieces carry a ten-year craft warranty on frames, joinery and finishes. If anything ever falters, contact us and we will arrange the repair. Keep your order details so we can find your piece quickly.",aAr:"تتمتع قطعنا بضمان حرفي لمدة عشر سنوات على الهياكل والوصلات والتشطيبات. إذا حدث أي خلل، تواصل معنا وسنرتب الإصلاح. احتفظ بتفاصيل طلبك حتى نجد قطعتك بسرعة.",status:"published",sample:true},
+ {id:"faq-custom",q:"Can you design a custom piece or a full room for me?",qAr:"هل يمكنكم تصميم قطعة خاصة أو غرفة كاملة لي؟",a:"Yes — that is our favourite work. Start with the inquiry form on this page or a WhatsApp message: tell us the room, your city, budget range and the mood you love. A designer will reply, prepare ideas and 3D renders, and refine them with you before anything is made.",aAr:"نعم — هذا هو عملنا المفضل. ابدأ بنموذج الاستفسار في هذه الصفحة أو برسالة واتساب: أخبرنا بالغرفة ومدينتك ونطاق الميزانية والأجواء التي تحبها. سيرد عليك مصمم ويجهز الأفكار والتصاميم ثلاثية الأبعاد ويطورها معك قبل تنفيذ أي شيء.",status:"published",sample:true},
+ {id:"faq-payment",q:"How do I pay, and are prices in Saudi Riyal?",qAr:"كيف أدفع، وهل الأسعار بالريال السعودي؟",a:"All prices on this website are in Saudi Riyal (SAR). When you order — in the showroom, by phone or on WhatsApp — our team will confirm the available payment methods and the total, including any delivery, before you pay.",aAr:"جميع الأسعار في هذا الموقع بالريال السعودي. عند الطلب — في المعرض أو بالهاتف أو عبر واتساب — سيؤكد لك فريقنا طرق الدفع المتاحة والمبلغ الإجمالي، بما في ذلك أي توصيل، قبل أن تدفع.",status:"published",sample:true},
+ {id:"faq-returns",q:"What if the piece is not right for my room?",qAr:"ماذا لو لم تناسب القطعة غرفتي؟",a:"Talk to us first — we want the piece to live beautifully in your home. Contact our team as soon as you can after delivery and we will explain the exchange and return options for your order and help you find a better fit.",aAr:"تحدث معنا أولاً — نريد أن تعيش القطعة بجمال في منزلك. تواصل مع فريقنا في أقرب وقت بعد التوصيل وسنشرح لك خيارات الاستبدال والإرجاع لطلبك ونساعدك في إيجاد الأنسب.",status:"published",sample:true},
+ {id:"faq-3d",q:"How does the 3D preview work?",qAr:"كيف تعمل المعاينة ثلاثية الأبعاد؟",a:"Designs and furniture with a 3D file show a “View in 3D” button — drag to rotate the piece, pinch or scroll to zoom, and preview it against a living room, bedroom, kitchen or office backdrop. You can also upload a photo of a piece to place it in a room scene before you decide.",aAr:"التصاميم والأثاث التي تحتوي على ملف ثلاثي الأبعاد تظهر زر «عرض ثلاثي الأبعاد» — اسحب لتدوير القطعة، وقرّب بالإصبعين أو بالتمرير، وعاينها أمام خلفية غرفة معيشة أو نوم أو مطبخ أو مكتب. يمكنك أيضاً رفع صورة قطعة لوضعها في مشهد غرفة قبل اتخاذ القرار.",status:"published",sample:true}];
+function sanitizeFaqs(list) {
+  if (!Array.isArray(list)) return DEFAULT_FAQS;
+  return list.slice(0, 100).filter(f => f && typeof f === "object").map(f => ({
+    id: cleanPlainText(f.id, 80) || `faq-${Math.random().toString(36).slice(2, 9)}`,
+    q: cleanPlainText(f.q, 200), qAr: cleanPlainText(f.qAr, 200),
+    a: cleanPlainText(f.a, 1200), aAr: cleanPlainText(f.aAr, 1200),
+    status: f.status === "hidden" ? "hidden" : "published",
+    sample: !!f.sample,
+  })).filter(f => f.q && f.a);
+}
+function faqSettings() { return sanitizeFaqs(storedJson("faqs_json") ?? DEFAULT_FAQS); }
+
 function reviewSettings() { return sanitizeReviews(storedJson("reviews_json") ?? DEFAULT_REVIEWS); }
 
 function validateSiteSettings(body) {
@@ -336,7 +355,7 @@ function validateSiteSettings(body) {
     }
     contact[field] = url.toString();
   }
-  return { content, contact, categories: body?.categories ? sanitizeCategories(body.categories) : categorySettings(), offers: Array.isArray(body?.offers) ? sanitizeOffers(body.offers) : offerSettings(), reviews: Array.isArray(body?.reviews) ? sanitizeReviews(body.reviews) : reviewSettings() };
+  return { content, contact, categories: body?.categories ? sanitizeCategories(body.categories) : categorySettings(), offers: Array.isArray(body?.offers) ? sanitizeOffers(body.offers) : offerSettings(), reviews: Array.isArray(body?.reviews) ? sanitizeReviews(body.reviews) : reviewSettings(), faqs: Array.isArray(body?.faqs) ? sanitizeFaqs(body.faqs) : faqSettings() };
 }
 
 // The bundled 360 demo sofa was removed at the owner's request. On upgrade,
@@ -1145,7 +1164,7 @@ async function handleApi(req, res, pathname) {
     });
   }
   if (pathname === "/api/content" && method === "GET") {
-    return sendJson(res, 200, { currency: "SAR", products: publicProducts(), projects: publicProjects(), content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings().filter(r => r.status === "published") });
+    return sendJson(res, 200, { currency: "SAR", products: publicProducts(), projects: publicProjects(), content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings().filter(r => r.status === "published"), faqs: faqSettings().filter(f => f.status !== "hidden") });
   }
   if (pathname === "/api/reviews" && method === "POST") {
     if (inquiryRateLimited(req)) return sendError(res, 429, "Too many requests. Please wait a little and try again.");
@@ -1162,11 +1181,11 @@ async function handleApi(req, res, pathname) {
 
   if (pathname === "/api/admin/site-settings" && method === "GET") {
     if (!requireAuth(req, res)) return;
-    return sendJson(res, 200, { content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings() });
+    return sendJson(res, 200, { content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings(), faqs: faqSettings() });
   }
   if (pathname === "/api/admin/site-settings" && ["PUT", "PATCH"].includes(method)) {
     if (!requireAdmin(req, res)) return;
-    const { content, contact, categories, offers, reviews } = validateSiteSettings(await parseJson(req));
+    const { content, contact, categories, offers, reviews, faqs } = validateSiteSettings(await parseJson(req));
     const upsert = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value");
     db.exec("BEGIN IMMEDIATE");
     try {
@@ -1175,9 +1194,10 @@ async function handleApi(req, res, pathname) {
       upsert.run("categories_json", JSON.stringify(categories));
       upsert.run("offers_json", JSON.stringify(offers));
       upsert.run("reviews_json", JSON.stringify(reviews));
+      upsert.run("faqs_json", JSON.stringify(faqs));
       db.exec("COMMIT");
     } catch (error) { try { db.exec("ROLLBACK"); } catch {} throw error; }
-    return sendJson(res, 200, { ok: true, content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings() });
+    return sendJson(res, 200, { ok: true, content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings(), faqs: faqSettings() });
   }
   if (pathname === "/api/admin/site-settings/reset" && method === "POST") {
     if (!requireAdmin(req, res)) return;

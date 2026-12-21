@@ -225,6 +225,63 @@ document.addEventListener("click",async e=>{
   await persistAdminCategories();
 });
 
+
+/* ---------- FAQ manager (server) ---------- */
+let editingAdminFaqId=null;
+function adminFaqs(){ if(!Array.isArray(siteSettings.faqs)) siteSettings.faqs=[]; return siteSettings.faqs; }
+function renderAdminFaqs(){
+  const box=document.querySelector("#admin-faq-manager"); if(!box) return;
+  const list=adminFaqs();
+  box.innerHTML=list.length?list.map((f,i)=>`<div style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--rule)">
+    <div><strong>${esc(f.q)}</strong><p class="current-file">${esc(f.status==="hidden"?"Hidden":"Published")}${f.sample?" · sample — edit or delete":""}</p><p>${esc(f.a)}</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="button button-outline" data-admin-faq-up="${esc(f.id)}" ${i===0?"disabled":""}>↑</button>
+      <button type="button" class="button button-outline" data-admin-faq-down="${esc(f.id)}" ${i===list.length-1?"disabled":""}>↓</button>
+      <button type="button" class="button button-outline" data-admin-faq-toggle="${esc(f.id)}">${f.status==="hidden"?"Publish":"Hide"}</button>
+      <button type="button" class="button button-outline" data-admin-faq-edit="${esc(f.id)}">Edit</button>
+      <button type="button" class="delete-action" data-admin-faq-delete="${esc(f.id)}">Delete</button>
+    </div></div>`).join(""):'<p class="empty-note">No FAQ questions yet — add your first above.</p>';
+}
+async function persistAdminFaqs(){ await saveSettings("#faq-error"); }
+document.addEventListener("submit",async e=>{
+  const form=e.target.closest?.("#faq-admin-form"); if(!form) return; e.preventDefault();
+  const q=form.elements.q.value.trim(), a=form.elements.a.value.trim();
+  if(!q||!a) return;
+  const data={q,qAr:form.elements.qAr.value.trim(),a,aAr:form.elements.aAr.value.trim(),
+    status:form.elements.status.value==="hidden"?"hidden":"published"};
+  if(editingAdminFaqId){ const f=adminFaqs().find(x=>x.id===editingAdminFaqId);
+    if(f){Object.assign(f,data);delete f.sample;} }
+  else adminFaqs().push({id:"faq-"+Date.now(),...data});
+  editingAdminFaqId=null; form.reset();
+  document.querySelector("#faq-admin-cancel").hidden=true;
+  await persistAdminFaqs();
+});
+document.addEventListener("click",async e=>{
+  const cancel=e.target.closest?.("#faq-admin-cancel");
+  if(cancel){ editingAdminFaqId=null; document.querySelector("#faq-admin-form")?.reset(); cancel.hidden=true; return; }
+  const btn=e.target.closest?.("[data-admin-faq-up],[data-admin-faq-down],[data-admin-faq-toggle],[data-admin-faq-edit],[data-admin-faq-delete]");
+  if(!btn) return;
+  const attr=["data-admin-faq-up","data-admin-faq-down","data-admin-faq-toggle","data-admin-faq-edit","data-admin-faq-delete"].find(a=>btn.hasAttribute(a));
+  const id=btn.getAttribute(attr), list=adminFaqs(), idx=list.findIndex(f=>f.id===id); if(idx<0) return;
+  if(attr.endsWith("edit")){
+    editingAdminFaqId=id; const form=document.querySelector("#faq-admin-form"); if(!form) return;
+    form.elements.q.value=list[idx].q; form.elements.qAr.value=list[idx].qAr||"";
+    form.elements.a.value=list[idx].a; form.elements.aAr.value=list[idx].aAr||"";
+    form.elements.status.value=list[idx].status==="hidden"?"hidden":"published";
+    document.querySelector("#faq-admin-cancel").hidden=false;
+    form.scrollIntoView({behavior:"smooth"}); return;
+  }
+  if(attr.endsWith("up")||attr.endsWith("down")){
+    const j=idx+(attr.endsWith("up")?-1:1); if(j<0||j>=list.length) return;
+    [list[idx],list[j]]=[list[j],list[idx]];
+  } else if(attr.endsWith("toggle")){
+    list[idx].status=list[idx].status==="hidden"?"published":"hidden";
+  } else {
+    siteSettings.faqs=list.filter(f=>f.id!==id);
+  }
+  await persistAdminFaqs();
+});
+
 /* ---------- Edit website text + contact settings ---------- */
 const CONTENT_GROUPS=[
   ["Announcement & hero",[["announcement","Announcement bar"],["heroEyebrow","Hero eyebrow"],["heroHeadline","Hero headline",1],["heroDescription","Hero description",1],["heroCtaExplore","Hero button 1"],["heroCtaDesigns","Hero button 2"],["heroCtaPhoto","Hero link"]]],
@@ -277,8 +334,8 @@ async function saveSettings(errorSelector){
   const err=document.querySelector(errorSelector); if(err) err.textContent="";
   try{
     siteSettings=await api("/api/admin/site-settings",{method:"PUT",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({content:siteSettings.content,contact:siteSettings.contact,categories:siteSettings.categories})});
-    renderSettingsForms(); renderAdminCategories(); renderAll();
+      body:JSON.stringify({content:siteSettings.content,contact:siteSettings.contact,categories:siteSettings.categories,faqs:siteSettings.faqs})});
+    renderSettingsForms(); renderAdminCategories(); renderAdminFaqs(); renderAll();
     notify(t("settingsSaved"));
   }catch(error){ if(err) err.textContent=error.message; else notify(error.message); }
 }
@@ -480,10 +537,10 @@ document.querySelectorAll(".admin-nav button").forEach(btn=>btn.addEventListener
   document.querySelectorAll(".admin-nav button").forEach(b=>b.classList.toggle("is-active",b===btn));
   document.querySelectorAll(".admin-view").forEach(v=>v.classList.remove("is-active"));
   document.querySelector(`#${activeView}-view`)?.classList.add("is-active");
-  const names={mail:["Company mail","Mail",""],employees:["Team","Employees",""],products:[t("collection"),t("furniture"),t("addFurnitureArrow")],projects:[t("portfolio"),t("designsRenders"),t("addDesignArrow")],inquiries:[t("clientRequests"),t("inquiries"),""],categories:["Website","Categories",""],content:[t("website"),t("editWebsiteText"),""],contact:[t("website"),t("contactLocation"),""],settings:[t("site"),t("settingsHelp"),""]};
+  const names={mail:["Company mail","Mail",""],employees:["Team","Employees",""],products:[t("collection"),t("furniture"),t("addFurnitureArrow")],projects:[t("portfolio"),t("designsRenders"),t("addDesignArrow")],inquiries:[t("clientRequests"),t("inquiries"),""],categories:["Website","Categories",""],faq:["Website","FAQ",""],content:[t("website"),t("editWebsiteText"),""],contact:[t("website"),t("contactLocation"),""],settings:[t("site"),t("settingsHelp"),""]};
   document.querySelector("#admin-eyebrow").textContent=names[activeView][0];
   document.querySelector("#admin-title").textContent=names[activeView][1];
-  const add=document.querySelector("#add-button"); add.hidden=["settings","inquiries","content","contact","mail","employees","categories"].includes(activeView); if(activeView==="categories")renderAdminCategories(); add.textContent=names[activeView][2];
+  const add=document.querySelector("#add-button"); add.hidden=["settings","inquiries","content","contact","mail","employees","categories","faq"].includes(activeView); if(activeView==="categories")renderAdminCategories(); if(activeView==="faq")renderAdminFaqs(); add.textContent=names[activeView][2];
 }));
 document.querySelector("#add-button").addEventListener("click",()=>{ if(activeView==="products")showProductForm(); if(activeView==="projects")showProjectForm(); });
 document.querySelector("#quick-actions")?.addEventListener("click",e=>{

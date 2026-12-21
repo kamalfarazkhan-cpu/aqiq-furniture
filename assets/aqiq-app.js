@@ -202,6 +202,56 @@ var DEFAULT_REVIEWS=[
 var REVIEWS=JSON.parse(JSON.stringify(DEFAULT_REVIEWS));
 try{var _rv=JSON.parse(localStorage.getItem("aqiq-reviews-v1")||"null");if(Array.isArray(_rv))REVIEWS=_rv.filter(function(r){return r&&r.id&&r.name&&r.text;});}catch(e){}
 function saveReviews(){try{localStorage.setItem("aqiq-reviews-v1",JSON.stringify(REVIEWS));}catch(e){}}
+/* ---------- FAQ (dashboard-managed) ---------- */
+Object.assign(I18N.en,{"navFaq":"FAQ","tabFaq":"FAQ","faqEyebrow":"Questions & Answers","faqTitle":"Everything you <em>ask us.</em>","faqText":"Delivery, installation, warranty, custom designs and payments — answered simply. Still unsure? Message us on WhatsApp.","faqSearchPh":"Search questions…","faqNoResults":"No questions match your search. Try another word, or message us on WhatsApp.","faqManage":"FAQ — questions & answers","faqManageText":"Add questions in English — Arabic auto-translates on save if left empty (needs internet; please review). Published questions show in the FAQ section on the website. Reorder, publish or hide them anytime.","faqQuestion":"Question (English) *","faqQuestionAr":"Question (Arabic, auto)","faqAnswer":"Answer (English) *","faqAnswerAr":"Answer (Arabic, auto)","faqSave":"Save question","faqErr":"Please add both a question and an answer.","faqSavedToast":"FAQ saved — the website is updated ✦","faqDeletedToast":"FAQ deleted ✦","faqPublish":"Publish","faqHide":"Hide","faqPublished":"Published","faqHidden":"Hidden","faqMoveUp":"Move up","faqMoveDown":"Move down"});
+Object.assign(I18N.ar,{"navFaq":"الأسئلة الشائعة","tabFaq":"الأسئلة الشائعة","faqEyebrow":"أسئلة وإجابات","faqTitle":"كل ما <em>تسألنا عنه.</em>","faqText":"التوصيل والتركيب والضمان والتصاميم الخاصة والدفع — بإجابات بسيطة. ما زلت غير متأكد؟ راسلنا على واتساب.","faqSearchPh":"ابحث في الأسئلة…","faqNoResults":"لا توجد أسئلة مطابقة لبحثك. جرّب كلمة أخرى أو راسلنا على واتساب.","faqManage":"الأسئلة الشائعة — أسئلة وإجابات","faqManageText":"أضف الأسئلة بالإنجليزية — تُترجم العربية تلقائياً عند الحفظ إذا تُركت فارغة (تحتاج إنترنت؛ يرجى المراجعة). الأسئلة المنشورة تظهر في قسم الأسئلة الشائعة في الموقع. يمكنك إعادة ترتيبها أو نشرها أو إخفاؤها في أي وقت.","faqQuestion":"السؤال (بالإنجليزية) *","faqQuestionAr":"السؤال (بالعربية، تلقائي)","faqAnswer":"الإجابة (بالإنجليزية) *","faqAnswerAr":"الإجابة (بالعربية، تلقائي)","faqSave":"حفظ السؤال","faqErr":"يرجى إضافة السؤال والإجابة معاً.","faqSavedToast":"تم حفظ السؤال — الموقع محدّث ✦","faqDeletedToast":"تم حذف السؤال ✦","faqPublish":"نشر","faqHide":"إخفاء","faqPublished":"منشور","faqHidden":"مخفي","faqMoveUp":"نقل لأعلى","faqMoveDown":"نقل لأسفل"});
+var DEFAULT_FAQS=[
+ {id:"faq-delivery",q:"Do you deliver and install the furniture?",qAr:"هل تقومون بتوصيل الأثاث وتركيبه؟",a:"Yes. Our white-glove delivery team brings your piece to your room, places and styles it, and takes the packaging away. Delivery areas and timing are confirmed with you when you order — message us on WhatsApp with your city and we will confirm the details.",aAr:"نعم. يقوم فريق التوصيل الفاخر لدينا بإحضار القطعة إلى غرفتك ووضعها وتنسيقها وإزالة التغليف. يتم تأكيد مناطق التوصيل والمواعيد معك عند الطلب — راسلنا على واتساب مع اسم مدينتك وسنؤكد لك التفاصيل.",status:"published",sample:true},
+ {id:"faq-warranty",q:"What warranty do I get?",qAr:"ما الضمان الذي أحصل عليه؟",a:"Our pieces carry a ten-year craft warranty on frames, joinery and finishes. If anything ever falters, contact us and we will arrange the repair. Keep your order details so we can find your piece quickly.",aAr:"تتمتع قطعنا بضمان حرفي لمدة عشر سنوات على الهياكل والوصلات والتشطيبات. إذا حدث أي خلل، تواصل معنا وسنرتب الإصلاح. احتفظ بتفاصيل طلبك حتى نجد قطعتك بسرعة.",status:"published",sample:true},
+ {id:"faq-custom",q:"Can you design a custom piece or a full room for me?",qAr:"هل يمكنكم تصميم قطعة خاصة أو غرفة كاملة لي؟",a:"Yes — that is our favourite work. Start with the inquiry form on this page or a WhatsApp message: tell us the room, your city, budget range and the mood you love. A designer will reply, prepare ideas and 3D renders, and refine them with you before anything is made.",aAr:"نعم — هذا هو عملنا المفضل. ابدأ بنموذج الاستفسار في هذه الصفحة أو برسالة واتساب: أخبرنا بالغرفة ومدينتك ونطاق الميزانية والأجواء التي تحبها. سيرد عليك مصمم ويجهز الأفكار والتصاميم ثلاثية الأبعاد ويطورها معك قبل تنفيذ أي شيء.",status:"published",sample:true},
+ {id:"faq-payment",q:"How do I pay, and are prices in Saudi Riyal?",qAr:"كيف أدفع، وهل الأسعار بالريال السعودي؟",a:"All prices on this website are in Saudi Riyal (SAR). When you order — in the showroom, by phone or on WhatsApp — our team will confirm the available payment methods and the total, including any delivery, before you pay.",aAr:"جميع الأسعار في هذا الموقع بالريال السعودي. عند الطلب — في المعرض أو بالهاتف أو عبر واتساب — سيؤكد لك فريقنا طرق الدفع المتاحة والمبلغ الإجمالي، بما في ذلك أي توصيل، قبل أن تدفع.",status:"published",sample:true},
+ {id:"faq-returns",q:"What if the piece is not right for my room?",qAr:"ماذا لو لم تناسب القطعة غرفتي؟",a:"Talk to us first — we want the piece to live beautifully in your home. Contact our team as soon as you can after delivery and we will explain the exchange and return options for your order and help you find a better fit.",aAr:"تحدث معنا أولاً — نريد أن تعيش القطعة بجمال في منزلك. تواصل مع فريقنا في أقرب وقت بعد التوصيل وسنشرح لك خيارات الاستبدال والإرجاع لطلبك ونساعدك في إيجاد الأنسب.",status:"published",sample:true},
+ {id:"faq-3d",q:"How does the 3D preview work?",qAr:"كيف تعمل المعاينة ثلاثية الأبعاد؟",a:"Designs and furniture with a 3D file show a “View in 3D” button — drag to rotate the piece, pinch or scroll to zoom, and preview it against a living room, bedroom, kitchen or office backdrop. You can also upload a photo of a piece to place it in a room scene before you decide.",aAr:"التصاميم والأثاث التي تحتوي على ملف ثلاثي الأبعاد تظهر زر «عرض ثلاثي الأبعاد» — اسحب لتدوير القطعة، وقرّب بالإصبعين أو بالتمرير، وعاينها أمام خلفية غرفة معيشة أو نوم أو مطبخ أو مكتب. يمكنك أيضاً رفع صورة قطعة لوضعها في مشهد غرفة قبل اتخاذ القرار.",status:"published",sample:true}];
+var FAQS=JSON.parse(JSON.stringify(DEFAULT_FAQS));
+try{var _fq=JSON.parse(localStorage.getItem("aqiq-faq-v1")||"null");if(Array.isArray(_fq))FAQS=_fq.filter(function(f){return f&&f.id&&f.q&&f.a;});}catch(e){}
+function saveFaqs(){try{localStorage.setItem("aqiq-faq-v1",JSON.stringify(FAQS));}catch(e){}}
+function faqQ(f){return LANG==="ar"&&f.qAr?f.qAr:f.q;}
+function faqA(f){return LANG==="ar"&&f.aAr?f.aAr:f.a;}
+var faqQuery="",faqOpenId=null;
+function renderFaqs(){
+ var list=document.getElementById("faqList");if(!list)return;
+ var items=FAQS.filter(function(f){return f.status!=="hidden";}).filter(function(f){
+  if(!faqQuery)return true;
+  return (f.q+" "+f.a+" "+(f.qAr||"")+" "+(f.aAr||"")).toLowerCase().indexOf(faqQuery)>-1;});
+ if(faqOpenId&&!items.some(function(f){return f.id===faqOpenId;}))faqOpenId=null;
+ list.innerHTML=items.length?items.map(function(f){
+  var open=f.id===faqOpenId;
+  return '<div class="faq-item'+(open?" open":"")+'"><h3 style="margin:0"><button class="faq-q" type="button" data-faq-toggle="'+esc(f.id)+'" aria-expanded="'+open+'" aria-controls="faqPanel-'+esc(f.id)+'" id="faqBtn-'+esc(f.id)+'"><span>'+esc(faqQ(f))+'</span><span class="faq-ic" aria-hidden="true">+</span></button></h3>'+
+   '<div class="faq-a" id="faqPanel-'+esc(f.id)+'" role="region" aria-labelledby="faqBtn-'+esc(f.id)+'"'+(open?' style="max-height:600px"':'')+'><p>'+esc(faqA(f))+'</p></div></div>';
+ }).join(""):'<p class="faq-empty">'+esc(t("faqNoResults"))+'</p>';
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest("[data-faq-toggle]"):null;if(!b)return;
+ faqOpenId=faqOpenId===b.dataset.faqToggle?null:b.dataset.faqToggle;
+ renderFaqs();
+ var nb=document.querySelector('[data-faq-toggle="'+faqOpenId+'"]');if(nb&&faqOpenId)nb.focus();
+});
+var faqSearchEl=document.getElementById("faqSearch");
+if(faqSearchEl)faqSearchEl.addEventListener("input",function(){faqQuery=this.value.trim().toLowerCase();renderFaqs();});
+var editingFaqId=null;
+function renderFaqAdmin(){
+ var box=document.getElementById("faqAdminList");if(!box)return;
+ box.innerHTML=FAQS.length?FAQS.map(function(f,i){
+  return '<div class="dash-row" style="grid-template-columns:1fr auto"><div><h4>'+esc(faqQ(f))+'</h4><p class="meta">'+esc(f.status==="hidden"?t("faqHidden"):t("faqPublished"))+(f.sample?" · sample — edit or delete":"")+'</p><p>'+esc(faqA(f))+'</p></div>'+
+   '<span class="row-actions"><button class="ctrl-btn" type="button" data-faq-up="'+esc(f.id)+'" aria-label="'+esc(t("faqMoveUp"))+'" '+(i===0?"disabled":"")+'>↑</button>'+
+   '<button class="ctrl-btn" type="button" data-faq-down="'+esc(f.id)+'" aria-label="'+esc(t("faqMoveDown"))+'" '+(i===FAQS.length-1?"disabled":"")+'>↓</button>'+
+   '<button class="ctrl-btn" type="button" data-faq-toggle-status="'+esc(f.id)+'">'+esc(f.status==="hidden"?t("faqPublish"):t("faqHide"))+'</button>'+
+   '<button class="ctrl-btn" type="button" data-faq-edit="'+esc(f.id)+'">Edit</button>'+
+   '<button class="del-btn" type="button" data-faq-delete="'+esc(f.id)+'">'+esc(t("delete"))+'</button></span></div>';
+ }).join(""):'<div class="empty"><span class="serif">'+esc(t("faqManage"))+'</span></div>';
+}
+function refreshFaqs(){saveFaqs();renderFaqs();renderFaqAdmin();}
+
 function offerActiveNow(o){
  if(!o||o.active===false)return false;
  var now=new Date();now.setHours(0,0,0,0);
@@ -1817,7 +1867,7 @@ function applyLang(lang,persist){
   aqiqEl("dashBtn").setAttribute("aria-label",LANG==="ar"?"دخول لوحة التحكم":"Dashboard login");
   applyTheme(THEME,false);
   if(typeof updateSlideCaption==="function")updateSlideCaption();
-  buildMarquee();renderFilterTabs();populateCategorySelects();renderCategoryManager();renderOffers();renderReviews();renderOfferAdmin();renderReviewAdmin();renderGrid();renderCart();
+  buildMarquee();renderFilterTabs();populateCategorySelects();renderCategoryManager();renderOffers();renderReviews();renderOfferAdmin();renderReviewAdmin();renderFaqs();renderFaqAdmin();renderGrid();renderCart();
   renderDesigns();renderInquiries();applyContact();
   refreshViewerLang();renderPendingModel("design");renderPendingModel("product");
   if(lbDesign)renderLightbox();
@@ -2114,7 +2164,7 @@ function applyPermissions(){
 function switchDashTab(which){
   var me=currentUser();
   if(!me)return;
-  var adminOnly={main:1,employees:1,content:1,categories:1,offers:1,reviews:1};
+  var adminOnly={main:1,employees:1,content:1,categories:1,offers:1,reviews:1,faq:1};
   if(adminOnly[which]&&me.role!=="admin")which="mail";
   document.querySelectorAll("[data-dash-tab]").forEach(function(x){
     var on=x.dataset.dashTab===which;
@@ -2125,6 +2175,7 @@ function switchDashTab(which){
   aqiqEl("dashCategoriesPanel").hidden=which!=="categories";
   aqiqEl("dashOffersPanel").hidden=which!=="offers";
   aqiqEl("dashReviewsPanel").hidden=which!=="reviews";
+  aqiqEl("dashFaqPanel").hidden=which!=="faq";
   aqiqEl("dashInqPanel").hidden=which!=="inquiries";
   aqiqEl("dashMailPanel").hidden=which!=="mail";
   aqiqEl("dashEmployeesPanel").hidden=which!=="employees";
@@ -2133,6 +2184,7 @@ function switchDashTab(which){
   if(which==="categories")renderCategoryManager();
   if(which==="offers")renderOfferAdmin();
   if(which==="reviews")renderReviewAdmin();
+  if(which==="faq")renderFaqAdmin();
   if(which==="inquiries")renderInquiries();
   if(which==="mail")renderMail();
   if(which==="employees")renderEmployees();
@@ -2953,5 +3005,48 @@ if(DASH_PAGE)openDashboard();
    await autoFillArabic(pairs,form,true);
   });
  }
+
+ var faqForm=document.getElementById("faqForm");
+ if(faqForm){
+  faqForm.addEventListener("submit",async function(e){
+   e.preventDefault();
+   var err=document.getElementById("faqErr");
+   var q=document.getElementById("faqQuestion").value.trim(),a=document.getElementById("faqAnswer").value.trim();
+   if(!q||!a){err.textContent=t("faqErr");return;}
+   err.textContent="";
+   await autoFillArabic([[q,document.getElementById("faqQuestionAr")],
+    [a,document.getElementById("faqAnswerAr")]],faqForm,false);
+   var data={q:q,qAr:document.getElementById("faqQuestionAr").value.trim(),
+    a:a,aAr:document.getElementById("faqAnswerAr").value.trim(),
+    status:document.getElementById("faqStatus").value==="hidden"?"hidden":"published"};
+   if(editingFaqId){var f=FAQS.filter(function(x){return x.id===editingFaqId;})[0];
+    if(f){Object.assign(f,data);delete f.sample;}}
+   else FAQS.push(Object.assign({id:"faq-"+Date.now()},data));
+   editingFaqId=null;faqForm.reset();document.getElementById("faqCancel").hidden=true;
+   refreshFaqs();toast(t("faqSavedToast"));
+  });
+  document.getElementById("faqCancel").addEventListener("click",function(){
+   editingFaqId=null;faqForm.reset();this.hidden=true;});
+  document.getElementById("faqAdminList").addEventListener("click",function(e){
+   var up=e.target.closest("[data-faq-up]"),down=e.target.closest("[data-faq-down]"),
+       tog=e.target.closest("[data-faq-toggle-status]"),ed=e.target.closest("[data-faq-edit]"),
+       del=e.target.closest("[data-faq-delete]");
+   function find(id){return FAQS.filter(function(x){return x.id===id;})[0];}
+   function move(id,dir){var i=FAQS.findIndex(function(x){return x.id===id;});var j=i+dir;
+    if(i<0||j<0||j>=FAQS.length)return;var tmp=FAQS[i];FAQS[i]=FAQS[j];FAQS[j]=tmp;refreshFaqs();}
+   if(up){move(up.dataset.faqUp,-1);return;}
+   if(down){move(down.dataset.faqDown,1);return;}
+   if(tog){var f=find(tog.dataset.faqToggleStatus);
+    if(f){f.status=f.status==="hidden"?"published":"hidden";refreshFaqs();}return;}
+   if(ed){var f2=find(ed.dataset.faqEdit);if(!f2)return;editingFaqId=f2.id;
+    document.getElementById("faqQuestion").value=f2.q;document.getElementById("faqQuestionAr").value=f2.qAr||"";
+    document.getElementById("faqAnswer").value=f2.a;document.getElementById("faqAnswerAr").value=f2.aAr||"";
+    document.getElementById("faqStatus").value=f2.status==="hidden"?"hidden":"published";
+    document.getElementById("faqCancel").hidden=false;faqForm.scrollIntoView({behavior:"smooth"});return;}
+   if(del){FAQS=FAQS.filter(function(x){return x.id!==del.dataset.faqDelete;});
+    refreshFaqs();toast(t("faqDeletedToast"));}
+  });
+ }
+ renderFaqs();renderFaqAdmin();
  renderOffers();renderReviews();
 })();

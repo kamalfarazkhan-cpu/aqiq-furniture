@@ -189,6 +189,7 @@ body{background:var(--bg)}
       <button type="button" data-view="employees" data-admin-only>Employees</button>
       <button type="button" data-view="inquiries">Inquiries <span class="nav-badge" id="inquiries-badge" hidden>0</span></button>
       <button type="button" data-view="categories" data-admin-only>Categories</button>
+      <button type="button" data-view="faq" data-admin-only>FAQ</button>
       <button type="button" data-view="content" data-admin-only>Edit Website Text</button>
       <button type="button" data-view="contact" data-admin-only>Contact &amp; Location</button>
       <button type="button" data-view="settings">Settings &amp; help</button>
@@ -257,6 +258,23 @@ body{background:var(--bg)}
         <p>Create the filter tabs for furniture and designs (English + Arabic). Rename, reorder, or delete unused categories. Categories in use must be emptied first (move items in Furniture/Designs).</p>
         <div id="admin-category-manager"></div>
         <p class="login-error" id="categories-error" role="alert"></p>
+      </div>
+    </section>
+    <section class="admin-view" id="faq-view">
+      <div class="settings-card settings-wide">
+        <p class="eyebrow">FAQ — questions &amp; answers</p>
+        <p>Add questions in English and Arabic (Arabic can be left empty in the preview dashboard for auto-translation; here type it or copy from there). Published questions show in the FAQ section on the website. Reorder, publish or hide them anytime.</p>
+        <form id="faq-admin-form" class="employee-form">
+          <label>Question (English)<input name="q" required maxlength="200" placeholder="e.g. Do you deliver to my city?" /></label>
+          <label>Question (Arabic)<input name="qAr" dir="rtl" maxlength="200" /></label>
+          <label>Answer (English)<textarea name="a" required maxlength="1200" rows="3"></textarea></label>
+          <label>Answer (Arabic)<textarea name="aAr" dir="rtl" maxlength="1200" rows="3"></textarea></label>
+          <label>Status<select name="status"><option value="published">Published</option><option value="hidden">Hidden</option></select></label>
+          <button class="button button-gold" type="submit" id="faq-admin-submit">Save question</button>
+          <button class="button button-outline" type="button" id="faq-admin-cancel" hidden>Cancel editing</button>
+          <p class="login-error" id="faq-error" role="alert"></p>
+        </form>
+        <div id="admin-faq-manager"></div>
       </div>
     </section>
     <section class="admin-view" id="content-view">
