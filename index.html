@@ -822,6 +822,70 @@ html[lang="ar"] .emp-row h4{font-family:"Amiri","IBM Plex Sans Arabic",serif}
  .mail-row .when{grid-column:2;padding-top:0}
 }
 
+
+/* ===== First-visit screen fit: hero exactly fills remaining viewport ===== */
+:root{--chrome-h:148px}
+html,body{overflow-x:clip;max-width:100%}
+img{max-width:100%}
+.hero{height:calc(100svh - var(--chrome-h));min-height:0;max-height:none;align-items:stretch}
+.hero-inner{display:flex;flex-direction:column;justify-content:flex-start;height:100%;padding-top:clamp(18px,3.2svh,40px);padding-bottom:clamp(14px,2.4svh,30px)}
+.hero .eyebrow{font-size:clamp(9px,1.35svh,11px);line-height:1.4}
+.hero .rule{margin:clamp(10px,1.8svh,18px) 0}
+.hero h1{font-size:clamp(42px,min(7.6vw,11.5svh),102px)}
+html[lang="ar"] .hero h1{font-size:clamp(38px,min(7vw,10svh),92px)}
+.hero p.lede{font-size:clamp(15px,2.15svh,18px);line-height:1.55;margin:clamp(12px,2.4svh,22px) 0 clamp(16px,3svh,30px)}
+.hero .btn{padding:clamp(11px,1.8svh,15px) clamp(20px,2.6vw,32px);min-height:clamp(42px,6svh,48px)}
+.hero-stats{margin-top:clamp(18px,3.4svh,34px)}
+.hero-stats div{padding-top:clamp(12px,2.2svh,20px)}
+.hero-stats .num{font-size:clamp(26px,4.4svh,34px)}
+.hero-show{margin-top:auto;padding-top:clamp(12px,2.2svh,20px)}
+.slide-caption .cap-title{font-size:clamp(24px,min(3.4vw,4.6svh),38px)}
+.slide-caption .cap-text{font-size:clamp(13.5px,1.9svh,15px);line-height:1.5}
+.slide-btn{width:clamp(40px,6svh,44px);height:clamp(40px,6svh,44px)}
+.slide-dot{height:clamp(40px,6svh,44px)}
+@media(max-height:820px){
+ .hero h1{font-size:clamp(40px,min(7vw,10.5svh),86px)}
+ html[lang="ar"] .hero h1{font-size:clamp(36px,min(6.6vw,9.2svh),80px)}
+ .hero p.lede{max-width:560px}
+ .hero-stats .lbl{margin-top:4px}
+}
+@media(max-height:680px){
+ .hero-inner{padding-top:14px;padding-bottom:12px}
+ .hero h1{font-size:clamp(36px,min(6.4vw,10svh),68px)}
+ .hero p.lede{font-size:14.5px;margin:10px 0 14px}
+ .hero-stats{margin-top:14px}.hero-stats div{padding-top:10px}
+ .hero-show{padding-top:10px}
+ .slide-caption .cap-title{font-size:23px}
+}
+@media(max-width:640px){
+ .hero-inner{padding-top:clamp(16px,2.6svh,26px);padding-bottom:14px}
+ .hero h1{font-size:clamp(44px,min(13.5vw,9.5svh),64px)}
+ html[lang="ar"] .hero h1{font-size:clamp(38px,min(11.5vw,8.5svh),56px)}
+ .hero p.lede{font-size:15.5px;margin:14px 0 18px}
+ .hero-ctas{gap:10px}
+ .hero .btn{padding:12px 18px;font-size:11px;letter-spacing:.18em;min-height:44px}
+ .hero-stats{margin-top:20px;flex-wrap:nowrap}
+ .hero-stats div{padding:14px 10px 0 0;margin-right:10px}
+ html[dir="rtl"] .hero-stats div{padding:14px 0 0 10px;margin-right:0;margin-left:10px}
+ .hero-show{gap:12px;margin-top:auto}
+ .slide-caption{min-width:0;flex:1 1 100%}
+ .slide-controls{width:100%;justify-content:space-between}
+ .slide-dot{width:min(38px,9vw)}
+ .slide-count{min-width:52px}
+}
+@media(max-width:640px) and (max-height:760px){
+ .hero h1{font-size:clamp(40px,min(12.5vw,8.8svh),56px)}
+ .hero p.lede{font-size:14.5px;line-height:1.5;margin:10px 0 14px}
+ .hero-stats{margin-top:14px}.hero-stats .num{font-size:24px}
+ .slide-caption .cap-title{font-size:22px}
+ .slide-caption .cap-text{font-size:13px}
+}
+
+.hero-stats>div{padding:clamp(12px,2.2svh,20px) 26px 0 0;margin-right:26px}
+.hero-stats div div{padding:0;margin:0}
+html[dir="rtl"] .hero-stats>div{padding:clamp(12px,2.2svh,20px) 0 0 26px;margin-right:0;margin-left:26px}
+@media(max-width:640px){.hero-stats>div{padding:14px 10px 0 0;margin-right:10px}html[dir="rtl"] .hero-stats>div{padding:14px 0 0 10px;margin-left:10px}}
+@media(max-height:820px){html[lang="ar"] .hero p.lede{line-height:1.5}.slide-caption .cap-text{line-height:1.45}}
 </style>
 </head>
 <body>
@@ -3936,5 +4000,11 @@ applyLang(LANG,false);
 
 </script>
 <script>window.__aqiqHydrate&&window.__aqiqHydrate();document.addEventListener("DOMContentLoaded",function(){window.__aqiqHydrate();});</script>
+<script>
+(function(){function fitChrome(){var t=document.querySelector('.topbar'),h=document.querySelector('header');var v=(t?t.offsetHeight:0)+(h?h.offsetHeight:0);if(v>0)document.documentElement.style.setProperty('--chrome-h',v+'px');}
+fitChrome();window.addEventListener('resize',fitChrome);window.addEventListener('orientationchange',fitChrome);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitChrome);
+new MutationObserver(fitChrome).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir','data-theme']});})();
+</script>
 </body>
 </html>
