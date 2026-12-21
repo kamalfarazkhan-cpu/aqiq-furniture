@@ -762,7 +762,14 @@ async function sendFile(req, res, filePath, relative, status = 200) {
   // HTML/text templates get the canonical origin + structured data injected.
   if ([".html", ".txt", ".xml"].includes(ext) && stat.size < 2 * 1024 * 1024) {
     let body = await fsp.readFile(filePath, "utf8");
+    // Static files carry the GitHub Pages URL so canonical/OG/sitemap work
+    // there; on the Node server, rewrite it (and the legacy token) to the
+    // configured SITE_URL / request origin so a custom domain stays correct.
+    // The 404 page uses absolute /aqiq-furniture/ asset paths (Pages serves it
+    // at any depth); strip that prefix when serving from the server root.
+    body = body.split("https://kamalfarazkhan-cpu.github.io/aqiq-furniture").join(siteOrigin(req));
     body = body.split("__SITE_URL__").join(siteOrigin(req));
+    body = body.split('"/aqiq-furniture/').join('"/');
     if (relative === "index.html") body = body.replace("<!--__JSON_LD__-->", jsonLd(req));
     let payload = Buffer.from(body, "utf8");
     if (wantsGzip && payload.length > 512) {

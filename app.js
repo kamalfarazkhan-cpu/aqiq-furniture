@@ -523,8 +523,27 @@ document.querySelector("#inquiry-form")?.addEventListener("submit",async e=>{
   if(photo&&!photo.type.startsWith("image/")) return fail(t("chooseImage"),"photo");
   if(photo&&photo.size>8*1024*1024) return fail(t("inquiryPhotoTooBig"),"photo");
   submit.disabled=true; status.textContent=t("inquirySending");
+  // Static hosting (e.g. GitHub Pages) has no /api: never fake success —
+  // offer WhatsApp/email/call deep links with the inquiry prefilled instead.
+  const showStaticFallback=()=>{
+    const c=contactInfo||{};
+    const lines=[name,phone,email,service,data.get("room_type"),data.get("city"),data.get("budget"),data.get("room_size"),data.get("message")]
+      .map(v=>String(v||"").trim()).filter(Boolean);
+    const text=lines.join("\n");
+    const waDigits=digitsOnly(c.whatsapp||c.phone).replace(/^00/,"");
+    const links=[];
+    if(waDigits) links.push(`<a class="text-link" href="https://wa.me/${waDigits}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${esc(t("inquiryStaticWhatsApp"))} ↗</a>`);
+    if(c.email) links.push(`<a class="text-link" href="mailto:${esc(c.email)}?subject=${encodeURIComponent(t("inquiryStaticSubject"))}&body=${encodeURIComponent(text)}">${esc(t("inquiryStaticEmail"))} ↗</a>`);
+    if(c.phone) links.push(`<a class="text-link" href="tel:${esc(String(c.phone).replace(/[^+\d]/g,""))}">${esc(t("inquiryStaticCall"))} · ${esc(c.phone)}</a>`);
+    status.innerHTML=esc(t("inquiryStaticUnavailable"))+(links.length?` ${links.join(" · ")}`:"");
+    status.classList.add("is-error"); status.classList.remove("is-success");
+    notify(t("inquiryStaticUnavailable"),"error");
+  };
   try{
-    const res=await fetch("/api/inquiries",{method:"POST",body:data});
+    let res;
+    try{ res=await fetch("api/inquiries",{method:"POST",body:data}); }
+    catch{ showStaticFallback(); return; }
+    if([404,405,501].includes(res.status)){ showStaticFallback(); return; }
     const body=await res.json().catch(()=>({}));
     if(!res.ok) throw new Error(body.error||t("requestFailed"));
     form.reset();
@@ -752,7 +771,7 @@ async function start(){
   initAnimations();
   renderProducts(); renderProjects(); renderCart();
   try{
-    const res=await fetch("/api/content"); if(!res.ok) throw new Error("content");
+    const res=await fetch("api/content"); if(!res.ok) throw new Error("content");
     const data=await res.json();
     if(Array.isArray(data.products)&&data.products.length) products=data.products;
     if(Array.isArray(data.projects)) projects=data.projects;

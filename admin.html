@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
 <meta name="description" content="Private AQIQ studio dashboard." />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <title>AQIQ Studio Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -155,6 +155,11 @@ body{background:var(--bg)}
 <main class="login-screen" id="login-screen">
   <div class="login-card">
     <div class="login-top"><p class="eyebrow">AQIQ design studio</p><span data-prefs-slot></span></div>
+    <div id="static-notice" hidden>
+      <h1>Dashboard needs the server version.</h1>
+      <div class="setup-note">This is the static GitHub Pages preview, so sign-in, employee mail and inquiries cannot work here. Run the Node server version instead — see <strong>FREE-GO-LIVE.md</strong> in the repository for free hosting steps.</div>
+      <p><a class="button button-gold" href="./">Back to website ↗</a></p>
+    </div>
     <form id="setup-form" hidden>
       <h1>Create your dashboard account</h1>
       <div class="setup-note">First time here? Choose a username and password for your dashboard. You will use them to sign in next time.</div>
@@ -176,7 +181,7 @@ body{background:var(--bg)}
 
 <div class="admin-shell" id="admin-shell" hidden>
   <aside class="admin-sidebar">
-    <a class="brand" href="/" aria-label="AQIQ home"><span class="brand-name">A<span class="brand-accent">.</span>QIQ</span><span class="brand-subtitle">FURNITURE &amp; DESIGNS</span></a>
+    <a class="brand" href="./" aria-label="AQIQ home"><span class="brand-name">A<span class="brand-accent">.</span>QIQ</span><span class="brand-subtitle">FURNITURE &amp; DESIGNS</span></a>
     <nav class="admin-nav" aria-label="Dashboard sections">
       <button type="button" class="is-active" data-view="products" data-admin-only>Furniture</button>
       <button type="button" data-view="projects" data-admin-only>Designs &amp; 3D renders</button>
@@ -190,7 +195,7 @@ body{background:var(--bg)}
     <div class="sidebar-prefs"><span data-prefs-slot></span></div>
     <p class="signed-in" id="signed-in"></p>
     <button type="button" class="logout-button" id="logout-button">Sign out</button>
-    <a class="view-site" href="/" target="_blank" rel="noopener">View website ↗</a>
+    <a class="view-site" href="./" target="_blank" rel="noopener">View website ↗</a>
   </aside>
   <main class="admin-main" id="admin-main" tabindex="-1">
     <header class="admin-header">

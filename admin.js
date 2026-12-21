@@ -18,17 +18,23 @@ document.addEventListener("error",e=>{const img=e.target;if(img?.tagName==="IMG"
 function sweepBrokenImages(){document.querySelectorAll("img").forEach(img=>{if(img.complete&&img.naturalWidth===0&&!img.dataset.fallbackApplied){img.dataset.fallbackApplied="1";img.src=ADMIN_IMAGE_FALLBACK;}});}
 window.addEventListener("load",sweepBrokenImages); setTimeout(sweepBrokenImages,1200); setTimeout(sweepBrokenImages,4000);
 async function api(url,options={}){
-  const res=await fetch(url,options);
+  const res=await fetch(String(url).replace(/^\//,""),options);
   if(!res.ok){ let msg=t("requestFailed"); try{msg=(await res.json()).error||msg;}catch{} throw new Error(window.AQIQ?window.AQIQ.translateText(msg):msg); }
   return res.json();
 }
 async function checkSession(){
   try{ const s=await api("/api/admin/session");
+    if(!s||typeof s!=="object"||!("needsSetup" in s)) throw new Error("no-api");
     sessionInfo=s;
     document.querySelector("#setup-form").hidden=!s.needsSetup;
     document.querySelector("#login-form").hidden=Boolean(s.needsSetup);
     if(s.authenticated) showDashboard();
-  }catch{}
+  }catch{
+    // Static hosting (GitHub Pages): no API — explain instead of a broken login.
+    document.querySelector("#static-notice").hidden=false;
+    document.querySelector("#setup-form").hidden=true;
+    document.querySelector("#login-form").hidden=true;
+  }
 }
 function showDashboard(){
   loginScreen.hidden=true; adminShell.hidden=false;
@@ -57,7 +63,7 @@ async function loadContent(){
 function renderQuickActions(){
   const el=document.querySelector("#quick-actions"); if(!el) return;
   const newCount=content.inquiryCounts?.new||0;
-  if(!isAdmin()){ el.innerHTML=`<button type="button" class="quick-action" data-quick="mail">✎ Mail${window.__mailUnread?` <strong>(${window.__mailUnread})</strong>`:""}</button><button type="button" class="quick-action" data-quick="inquiries">${t("quickInquiries")}${newCount?` <strong>(${newCount})</strong>`:""}</button><a class="quick-action" href="/" target="_blank" rel="noopener">${t("quickViewSite")}</a>`; return; }
+  if(!isAdmin()){ el.innerHTML=`<button type="button" class="quick-action" data-quick="mail">✎ Mail${window.__mailUnread?` <strong>(${window.__mailUnread})</strong>`:""}</button><button type="button" class="quick-action" data-quick="inquiries">${t("quickInquiries")}${newCount?` <strong>(${newCount})</strong>`:""}</button><a class="quick-action" href="./" target="_blank" rel="noopener">${t("quickViewSite")}</a>`; return; }
   el.innerHTML=`
     <button type="button" class="quick-action" data-quick="mail">✎ Mail${window.__mailUnread?` <strong>(${window.__mailUnread})</strong>`:""}</button>
     <button type="button" class="quick-action" data-quick="employees">Employees</button>
@@ -66,7 +72,7 @@ function renderQuickActions(){
     <button type="button" class="quick-action" data-quick="inquiries">${t("quickInquiries")}${newCount?` <strong>(${newCount})</strong>`:""}</button>
     <button type="button" class="quick-action" data-quick="content">${t("quickEditText")}</button>
     <button type="button" class="quick-action" data-quick="contact">${t("quickContact")}</button>
-    <a class="quick-action" href="/" target="_blank" rel="noopener">${t("quickViewSite")}</a>`;
+    <a class="quick-action" href="./" target="_blank" rel="noopener">${t("quickViewSite")}</a>`;
 }
 function renderAll(){ renderQuickActions(); renderStats(); renderProducts(); renderProjects(); renderInquiries(); }
 function renderStats(){
@@ -578,7 +584,7 @@ async function openMail(id){
       <div class="mail-meta"><strong style="color:var(--ink)">${esc(m.senderName)}</strong> &lt;${esc(m.senderEmail)}&gt;<br>
       To: ${esc([...m.recipients.map(x=>`${x.name} <${x.email}>`),...m.externalTo].join(", ")||"—")}<br>${esc(mailDate(m.createdAt))}</div>
       <div class="mail-body">${esc(m.body)}</div>
-      ${m.attachments.map(a=>`<a class="mail-attach" href="/api/admin/mail/attachments/${encodeURIComponent(a.id)}">📎 ${esc(a.filename)} (${Math.max(1,Math.round(a.size/1024))} KB)</a>`).join("")}
+      ${m.attachments.map(a=>`<a class="mail-attach" href="api/admin/mail/attachments/${encodeURIComponent(a.id)}">📎 ${esc(a.filename)} (${Math.max(1,Math.round(a.size/1024))} KB)</a>`).join("")}
       <div class="mail-actions">
         <button type="button" data-mail-reply>↩ Reply</button>
         <button type="button" data-mail-forward>Forward</button>

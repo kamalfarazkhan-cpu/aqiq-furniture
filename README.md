@@ -209,6 +209,32 @@ FROM`, e.g. Brevo/Resend free tier); receiving outside email needs a provider
 — see **FREE-GO-LIVE.md** for free hosting (Oracle Always Free VPS), free
 domain/email options and their honest limits.
 
+## GitHub Pages (free static preview)
+
+Live preview: **https://kamalfarazkhan-cpu.github.io/aqiq-furniture/**
+
+To enable: make the repository **public** (GitHub Pages is free only for
+public repositories on the free plan), then in the repo go to
+**Settings → Pages → Build and deployment → Deploy from a branch**, choose
+branch `main` and folder `/ (root)`, and save. The included `.nojekyll`
+file makes Pages serve the files as-is.
+
+Static limits — Pages serves files only, there is no server or database:
+
+- The storefront works: slideshow, collection with SAR prices, designs &
+  3D renders, 3D viewer, dark/light, English/Arabic. It shows the built-in
+  catalogue; dashboard edits/uploads do not appear here.
+- The inquiry form cannot save on Pages. It says so honestly and offers
+  WhatsApp/email/call links when contact details are available to the page;
+  with none set (the current state) it shows the message and points to the
+  contact section. On the server version the form saves inquiries normally.
+- `admin.html` on Pages shows a notice instead of a login: dashboard,
+  employee accounts/mail and inquiries need the Node server version —
+  see **FREE-GO-LIVE.md** for free hosting.
+- Canonical/Open Graph/sitemap URLs in the static files point at the Pages
+  URL above. The Node server rewrites them to `SITE_URL` (or the request
+  origin) when serving, so a custom domain stays correct there.
+
 ## Hosting notes
 
 - Any host that runs a long-lived Node 22+ process works (a small VPS,

@@ -115,6 +115,11 @@
     inquiryPhotoTooBig: ["Choose a reference photo under 8 MB.", "اختر صورة مرجعية أقل من 8 ميغابايت."],
     inquirySending: ["Sending your request…", "جارٍ إرسال طلبك…"],
     inquirySuccess: ["Thank you! Your design request was sent. The AQIQ studio will contact you soon.", "شكرًا لك! تم إرسال طلب التصميم. سيتواصل معك استوديو عقيق قريبًا."],
+    inquiryStaticUnavailable: ["The online form is not available on this preview page, so your request was not sent. Please contact AQIQ directly using the options below or the contact section.", "النموذج الإلكتروني غير متاح في صفحة المعاينة هذه، لذلك لم يتم إرسال طلبك. يرجى التواصل مع عقيق مباشرة عبر الخيارات أدناه أو قسم التواصل."],
+    inquiryStaticWhatsApp: ["Send via WhatsApp", "الإرسال عبر واتساب"],
+    inquiryStaticEmail: ["Send via email", "الإرسال عبر البريد الإلكتروني"],
+    inquiryStaticCall: ["Call AQIQ", "اتصل بعقيق"],
+    inquiryStaticSubject: ["AQIQ design inquiry", "طلب تصميم من عقيق"],
     // dashboard dynamic
     statPieces: ["Furniture pieces", "قطع الأثاث"], statPublished: ["Published", "منشورة"],
     statModels: ["With optional 3D", "مع ثلاثي أبعاد اختياري"], statProjects: ["Designs & renders", "التصاميم والرندرات"],

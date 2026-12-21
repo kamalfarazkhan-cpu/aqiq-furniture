@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /api/
 
-Sitemap: __SITE_URL__/sitemap.xml
+Sitemap: https://kamalfarazkhan-cpu.github.io/aqiq-furniture/sitemap.xml
