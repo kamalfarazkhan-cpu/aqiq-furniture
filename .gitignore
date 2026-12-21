@@ -1,0 +1,4 @@
+data/aqiq.sqlite
+data/uploads/*
+!data/uploads/.gitkeep
+.env
