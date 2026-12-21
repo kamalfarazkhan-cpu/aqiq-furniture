@@ -228,10 +228,81 @@ function contactSettings() {
   }
   return out;
 }
+const DEFAULT_CATEGORIES = {
+  furniture: [
+    { id: "living", en: "Living", ar: "المعيشة" },
+    { id: "bedroom", en: "Bedroom", ar: "النوم" },
+    { id: "dining", en: "Dining", ar: "الطعام" },
+  ],
+  designs: [
+    { id: "living", en: "Living", ar: "المعيشة" },
+    { id: "bedroom", en: "Bedroom", ar: "النوم" },
+    { id: "kitchen", en: "Kitchen", ar: "المطبخ" },
+    { id: "office", en: "Office", ar: "المكتب" },
+  ],
+};
+function slugCategory(value) {
+  return String(value ?? "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "category";
+}
+function sanitizeCategories(input) {
+  const out = {};
+  for (const group of ["furniture", "designs"]) {
+    const src = Array.isArray(input?.[group]) ? input[group] : DEFAULT_CATEGORIES[group];
+    const seen = new Set(); const list = [];
+    for (const item of src.slice(0, 40)) {
+      const en = cleanPlainText(item?.en ?? "", 60);
+      if (!en) continue;
+      let id = slugCategory(item?.id || en); let n = 2; const base = id;
+      while (seen.has(id)) { id = `${base}-${n}`; n += 1; }
+      seen.add(id);
+      list.push({ id, en, ar: cleanPlainText(item?.ar ?? "", 60) || en });
+    }
+    out[group] = list.length ? list : DEFAULT_CATEGORIES[group];
+  }
+  return out;
+}
+function categorySettings() {
+  return sanitizeCategories(storedJson("categories_json") || DEFAULT_CATEGORIES);
+}
 function cleanPlainText(value, max) {
   // Plain text only: strip angle brackets and control chars (newlines kept).
   return String(value ?? "").replace(/[<>]/g, "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, max);
 }
+
+const DEFAULT_REVIEWS = [
+  { id: "sample-review-1", name: "Sara A.", rating: 5, productId: "sunday-sofa", text: "The Sunday Sofa changed our living room — deep, comfortable and beautifully finished.", textAr: "غيّرت أريكة الأحد غرفة معيشتنا — عميقة ومريحة وبتشطيب جميل.", status: "published", sample: true },
+  { id: "sample-review-2", name: "Mohammed K.", rating: 5, productId: "slow-morning-bed", text: "Excellent craftsmanship and the 3D preview helped us choose with confidence.", textAr: "حرفية ممتازة والمعاينة ثلاثية الأبعاد ساعدتنا على الاختيار بثقة.", status: "published", sample: true },
+  { id: "sample-review-3", name: "Layla R.", rating: 4, productId: "", text: "Elegant designs and a calm, professional team.", textAr: "تصاميم أنيقة وفريق هادئ ومحترف.", status: "published", sample: true },
+];
+function sanitizeOffers(list) {
+  if (!Array.isArray(list)) return [];
+  return list.slice(0, 50).filter(o => o && typeof o === "object").map(o => ({
+    id: cleanPlainText(o.id, 80) || `offer-${Math.random().toString(36).slice(2, 9)}`,
+    title: cleanPlainText(o.title, 120), titleAr: cleanPlainText(o.titleAr, 120),
+    desc: cleanPlainText(o.desc, 400), descAr: cleanPlainText(o.descAr, 400),
+    productId: cleanPlainText(o.productId || "all", 80),
+    percent: Math.min(90, Math.max(0, Math.round(+o.percent || 0))) || null,
+    salePrice: Math.max(0, Math.round(+o.salePrice || 0)) || null,
+    badge: cleanPlainText(o.badge, 30),
+    start: /^\d{4}-\d{2}-\d{2}$/.test(o.start || "") ? o.start : "",
+    end: /^\d{4}-\d{2}-\d{2}$/.test(o.end || "") ? o.end : "",
+    active: o.active !== false,
+  })).filter(o => o.title && (o.percent || o.salePrice));
+}
+function sanitizeReviews(list) {
+  if (!Array.isArray(list)) return DEFAULT_REVIEWS;
+  return list.slice(0, 500).filter(r => r && typeof r === "object").map(r => ({
+    id: cleanPlainText(r.id, 80) || `review-${Math.random().toString(36).slice(2, 9)}`,
+    name: cleanPlainText(r.name, 80), rating: Math.min(5, Math.max(1, Math.round(+r.rating || 5))),
+    productId: cleanPlainText(r.productId || "", 80),
+    text: cleanPlainText(r.text, 800), textAr: cleanPlainText(r.textAr, 800),
+    status: ["published", "pending", "hidden"].includes(r.status) ? r.status : "pending",
+    sample: !!r.sample,
+  })).filter(r => r.name && r.text);
+}
+function offerSettings() { return sanitizeOffers(storedJson("offers_json") || []); }
+function reviewSettings() { return sanitizeReviews(storedJson("reviews_json") ?? DEFAULT_REVIEWS); }
+
 function validateSiteSettings(body) {
   const contentIn = body?.content, contactIn = body?.contact;
   if (!contentIn || typeof contentIn !== "object" || !contactIn || typeof contactIn !== "object") {
@@ -265,7 +336,7 @@ function validateSiteSettings(body) {
     }
     contact[field] = url.toString();
   }
-  return { content, contact };
+  return { content, contact, categories: body?.categories ? sanitizeCategories(body.categories) : categorySettings(), offers: Array.isArray(body?.offers) ? sanitizeOffers(body.offers) : offerSettings(), reviews: Array.isArray(body?.reviews) ? sanitizeReviews(body.reviews) : reviewSettings() };
 }
 
 // The bundled 360 demo sofa was removed at the owner's request. On upgrade,
@@ -842,7 +913,7 @@ function productValues(fields, current = {}) {
   if (!Number.isFinite(price) || price < 0) throw Object.assign(new Error("Add a valid price."), { status: 400 });
   return {
     name,
-    category: CATEGORIES.has(fields.category) ? fields.category : (current.category || "Living"),
+    category: fields.category === undefined || fields.category === "" ? (current.category || "living") : slugCategory(clean(fields.category, 60)),
     detail: fields.detail === undefined ? (current.detail || "") : clean(fields.detail, 160),
     description: fields.description === undefined ? (current.description || "") : clean(fields.description, 1200),
     price: Math.round(price),
@@ -854,7 +925,7 @@ function projectValues(fields, current = {}) {
   if (!title) throw Object.assign(new Error("Add a project title."), { status: 400 });
   return {
     title,
-    type: PROJECT_TYPES.has(fields.type) ? fields.type : (current.type || "Living Room"),
+    type: fields.type === undefined || fields.type === "" ? (current.type || "living") : slugCategory(clean(fields.type, 60)),
     location: fields.location === undefined ? (current.location || "") : clean(fields.location, 160),
     summary: fields.summary === undefined ? (current.summary || "") : clean(fields.summary, 1200),
     status: STATUSES.has(fields.status) ? fields.status : (current.status === "hidden" ? "hidden" : "active"),
@@ -1074,29 +1145,44 @@ async function handleApi(req, res, pathname) {
     });
   }
   if (pathname === "/api/content" && method === "GET") {
-    return sendJson(res, 200, { currency: "SAR", products: publicProducts(), projects: publicProjects(), content: siteContent(), contact: contactSettings() });
+    return sendJson(res, 200, { currency: "SAR", products: publicProducts(), projects: publicProjects(), content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings().filter(r => r.status === "published") });
+  }
+  if (pathname === "/api/reviews" && method === "POST") {
+    if (inquiryRateLimited(req)) return sendError(res, 429, "Too many requests. Please wait a little and try again.");
+    const body = await parseJson(req);
+    if (clean(body?.website, 200)) return sendJson(res, 200, { ok: true });
+    recordInquiryAttempt(req);
+    const name = cleanPlainText(body?.name, 80), text = cleanPlainText(body?.text, 800);
+    if (!name || !text) return sendError(res, 400, "Please add your name and your review.");
+    const reviews = reviewSettings();
+    reviews.unshift({ id: `review-${Date.now()}`, name, rating: Math.min(5, Math.max(1, Math.round(+body?.rating || 5))), productId: cleanPlainText(body?.productId || "", 80), text, textAr: "", status: "pending" });
+    db.prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").run("reviews_json", JSON.stringify(sanitizeReviews(reviews)));
+    return sendJson(res, 201, { ok: true, status: "pending" });
   }
 
   if (pathname === "/api/admin/site-settings" && method === "GET") {
     if (!requireAuth(req, res)) return;
-    return sendJson(res, 200, { content: siteContent(), contact: contactSettings() });
+    return sendJson(res, 200, { content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings() });
   }
   if (pathname === "/api/admin/site-settings" && ["PUT", "PATCH"].includes(method)) {
     if (!requireAdmin(req, res)) return;
-    const { content, contact } = validateSiteSettings(await parseJson(req));
+    const { content, contact, categories, offers, reviews } = validateSiteSettings(await parseJson(req));
     const upsert = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value");
     db.exec("BEGIN IMMEDIATE");
     try {
       upsert.run("site_content_json", JSON.stringify(content));
       upsert.run("contact_settings_json", JSON.stringify(contact));
+      upsert.run("categories_json", JSON.stringify(categories));
+      upsert.run("offers_json", JSON.stringify(offers));
+      upsert.run("reviews_json", JSON.stringify(reviews));
       db.exec("COMMIT");
     } catch (error) { try { db.exec("ROLLBACK"); } catch {} throw error; }
-    return sendJson(res, 200, { ok: true, content: siteContent(), contact: contactSettings() });
+    return sendJson(res, 200, { ok: true, content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings() });
   }
   if (pathname === "/api/admin/site-settings/reset" && method === "POST") {
     if (!requireAdmin(req, res)) return;
-    db.prepare("DELETE FROM settings WHERE key IN ('site_content_json','contact_settings_json')").run();
-    return sendJson(res, 200, { ok: true, content: siteContent(), contact: contactSettings() });
+    db.prepare("DELETE FROM settings WHERE key IN ('site_content_json','contact_settings_json','categories_json')").run();
+    return sendJson(res, 200, { ok: true, content: siteContent(), contact: contactSettings(), categories: categorySettings() });
   }
   if (pathname === "/api/inquiries" && method === "POST") {
     if (inquiryRateLimited(req)) return sendError(res, 429, "Too many requests. Please wait a little and try again, or contact us on WhatsApp.");

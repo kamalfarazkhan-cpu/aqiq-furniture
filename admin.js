@@ -55,7 +55,7 @@ async function loadContent(){
     if(isAdmin()){
       const [p,j,st]=await Promise.all([api("/api/admin/products"),api("/api/admin/projects"),api("/api/admin/site-settings")]);
       content.products=p.products; content.projects=j.projects;
-      siteSettings=st; renderSettingsForms(); loadEmployees();
+      siteSettings=st; renderSettingsForms(); renderAdminCategories(); loadEmployees();
     }
     renderAll(); loadMail();
   }catch(e){ notify(e.message,"error"); }
@@ -185,6 +185,46 @@ function renderInquiries(){
       </div>
     </article>`).join(""):`<p class="empty-note">${t("noInquiries")}</p>`;
 }
+
+/* ---------- Categories manager (server) ---------- */
+const slugCatAdmin=v=>String(v||"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"category";
+function adminCats(){ if(!siteSettings.categories) siteSettings.categories={furniture:[{id:"living",en:"Living",ar:"المعيشة"},{id:"bedroom",en:"Bedroom",ar:"النوم"},{id:"dining",en:"Dining",ar:"الطعام"}],designs:[{id:"living",en:"Living",ar:"المعيشة"},{id:"bedroom",en:"Bedroom",ar:"النوم"},{id:"kitchen",en:"Kitchen",ar:"المطبخ"},{id:"office",en:"Office",ar:"المكتب"}]}; return siteSettings.categories; }
+function catOptions(group,current){ const cur=slugCatAdmin(current); return adminCats()[group].map(c=>`<option value="${esc(c.id)}" ${c.id===cur?"selected":""}>${esc(c.en)} / ${esc(c.ar||c.en)}</option>`).join(""); }
+function adminCatCount(group,id){ return group==="furniture" ? content.products.filter(p=>slugCatAdmin(p.category)===id).length : content.projects.filter(p=>slugCatAdmin(p.type)===id).length; }
+function renderAdminCategories(){
+  const box=document.querySelector("#admin-category-manager"); if(!box) return;
+  const groupHtml=(group,title)=>`<h3 class="content-group-title">${title}</h3>
+    <form data-admin-cat-add="${group}" style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:14px">
+      <label>Name (English)<input name="en" required placeholder="e.g. Office" /></label>
+      <label>Name (Arabic)<input name="ar" dir="rtl" placeholder="المكتب" /></label>
+      <button class="button button-gold" type="submit">Add category</button></form>`+
+    adminCats()[group].map((c,i)=>{const n=adminCatCount(group,c.id);return `<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;padding:10px 0;border-top:1px solid var(--rule)">
+      <label>English<input data-admin-cat-en="${group}:${c.id}" value="${esc(c.en)}" /></label>
+      <label>Arabic<input data-admin-cat-ar="${group}:${c.id}" dir="rtl" value="${esc(c.ar||"")}" /></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="button button-outline" data-admin-cat-save="${group}:${c.id}">Save</button>
+      <button type="button" class="button button-outline" data-admin-cat-up="${group}:${c.id}" ${i===0?"disabled":""}>↑</button>
+      <button type="button" class="button button-outline" data-admin-cat-down="${group}:${c.id}" ${i===adminCats()[group].length-1?"disabled":""}>↓</button>
+      ${n?`<span class="current-file">${n} item(s) — move them first to delete</span>`:`<button type="button" class="delete-action" data-admin-cat-delete="${group}:${c.id}">Delete</button>`}</div></div>`;}).join("");
+  box.innerHTML=groupHtml("furniture","Furniture categories")+groupHtml("designs","Design categories");
+}
+async function persistAdminCategories(){ await saveSettings("#categories-error"); }
+document.addEventListener("submit",async e=>{
+  const form=e.target.closest?.("[data-admin-cat-add]"); if(!form) return; e.preventDefault();
+  const group=form.dataset.adminCatAdd, en=form.elements.en.value.trim(), ar=form.elements.ar.value.trim();
+  if(!en) return; let id=slugCatAdmin(en),base=id,n=2;
+  while(adminCats()[group].some(c=>c.id===id)){id=base+"-"+n;n++;}
+  adminCats()[group].push({id,en,ar:ar||en}); await persistAdminCategories();
+});
+document.addEventListener("click",async e=>{
+  const btn=e.target.closest?.("[data-admin-cat-save],[data-admin-cat-up],[data-admin-cat-down],[data-admin-cat-delete]"); if(!btn) return;
+  const attr=["data-admin-cat-save","data-admin-cat-up","data-admin-cat-down","data-admin-cat-delete"].find(a=>btn.hasAttribute(a));
+  const [group,id]=btn.getAttribute(attr).split(":"); const list=adminCats()[group]; const idx=list.findIndex(c=>c.id===id); if(idx<0) return;
+  if(attr.endsWith("save")){ const en=document.querySelector(`[data-admin-cat-en="${group}:${id}"]`).value.trim(); const ar=document.querySelector(`[data-admin-cat-ar="${group}:${id}"]`).value.trim(); if(!en) return; list[idx].en=en; list[idx].ar=ar||en; }
+  else if(attr.endsWith("up")||attr.endsWith("down")){ const j=idx+(attr.endsWith("up")?-1:1); if(j<0||j>=list.length) return; [list[idx],list[j]]=[list[j],list[idx]]; }
+  else { if(list.length<=1||adminCatCount(group,id)>0) return; siteSettings.categories[group]=list.filter(c=>c.id!==id); }
+  await persistAdminCategories();
+});
+
 /* ---------- Edit website text + contact settings ---------- */
 const CONTENT_GROUPS=[
   ["Announcement & hero",[["announcement","Announcement bar"],["heroEyebrow","Hero eyebrow"],["heroHeadline","Hero headline",1],["heroDescription","Hero description",1],["heroCtaExplore","Hero button 1"],["heroCtaDesigns","Hero button 2"],["heroCtaPhoto","Hero link"]]],
@@ -226,7 +266,7 @@ function renderSettingsForms(){
   const contactForm=document.querySelector("#contact-form");
   if(contactForm){
     contactForm.innerHTML=CONTACT_FIELDS_UI.map(([field])=>`
-      <label>${esc(t("contactField_"+field))}<input data-contact-field="${field}" value="${esc(siteSettings.contact[field]||"")}" maxlength="300" /></label>`).join("");
+      <label>${esc(t("contactField_"+field))}<input data-contact-field="${field}" value="${esc(siteSettings.contact[field]||"")}" maxlength="300" />${field==="whatsapp"?'<span class="current-file">Used by “Order via WhatsApp” buttons on products and in the bag. Include country code.</span>':""}</label>`).join("");
   }
   document.querySelectorAll("[data-content-lang]").forEach(btn=>{
     btn.classList.toggle("is-active",btn.dataset.contentLang===contentLang);
@@ -237,8 +277,8 @@ async function saveSettings(errorSelector){
   const err=document.querySelector(errorSelector); if(err) err.textContent="";
   try{
     siteSettings=await api("/api/admin/site-settings",{method:"PUT",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({content:siteSettings.content,contact:siteSettings.contact})});
-    renderSettingsForms();
+      body:JSON.stringify({content:siteSettings.content,contact:siteSettings.contact,categories:siteSettings.categories})});
+    renderSettingsForms(); renderAdminCategories(); renderAll();
     notify(t("settingsSaved"));
   }catch(error){ if(err) err.textContent=error.message; else notify(error.message); }
 }
@@ -340,7 +380,7 @@ function productForm(item=null){
   return `
     <label>${t("pieceName")}<input name="name" value="${esc(item?.name||"")}" required maxlength="120" /></label>
     <div class="form-row">
-      <label>${t("category")}<select name="category">${options(["Living","Bedroom","Dining","Kitchen","Office"],item?.category||"Living")}</select></label>
+      <label>${t("category")}<select name="category">${catOptions("furniture",item?.category||"living")}</select></label>
       <label>${t("priceSar")}<input name="price" type="number" min="0" step="1" value="${Number(item?.price||0)}" required /></label>
     </div>
     <label>${t("shortDetail")}<input name="detail" value="${esc(item?.detail||"")}" maxlength="160" placeholder="${esc(t("detailPlaceholder"))}" /></label>
@@ -383,7 +423,7 @@ function projectForm(item=null){
   return `
     <label>${t("designTitle")}<input name="title" value="${esc(item?.title||"")}" required maxlength="140" /></label>
     <div class="form-row">
-      <label>${t("roomType")}<select name="type">${options(["Living Room","Bedroom","Kitchen","Office","Dining"],item?.type||"Living Room")}</select></label>
+      <label>${t("roomType")}<select name="type">${catOptions("designs",item?.type||"living")}</select></label>
       <label>${t("location")}<input name="location" value="${esc(item?.location||"")}" maxlength="160" /></label>
     </div>
     <label>${t("summary")}<textarea name="summary" rows="3" maxlength="1200">${esc(item?.summary||"")}</textarea></label>
@@ -440,10 +480,10 @@ document.querySelectorAll(".admin-nav button").forEach(btn=>btn.addEventListener
   document.querySelectorAll(".admin-nav button").forEach(b=>b.classList.toggle("is-active",b===btn));
   document.querySelectorAll(".admin-view").forEach(v=>v.classList.remove("is-active"));
   document.querySelector(`#${activeView}-view`)?.classList.add("is-active");
-  const names={mail:["Company mail","Mail",""],employees:["Team","Employees",""],products:[t("collection"),t("furniture"),t("addFurnitureArrow")],projects:[t("portfolio"),t("designsRenders"),t("addDesignArrow")],inquiries:[t("clientRequests"),t("inquiries"),""],content:[t("website"),t("editWebsiteText"),""],contact:[t("website"),t("contactLocation"),""],settings:[t("site"),t("settingsHelp"),""]};
+  const names={mail:["Company mail","Mail",""],employees:["Team","Employees",""],products:[t("collection"),t("furniture"),t("addFurnitureArrow")],projects:[t("portfolio"),t("designsRenders"),t("addDesignArrow")],inquiries:[t("clientRequests"),t("inquiries"),""],categories:["Website","Categories",""],content:[t("website"),t("editWebsiteText"),""],contact:[t("website"),t("contactLocation"),""],settings:[t("site"),t("settingsHelp"),""]};
   document.querySelector("#admin-eyebrow").textContent=names[activeView][0];
   document.querySelector("#admin-title").textContent=names[activeView][1];
-  const add=document.querySelector("#add-button"); add.hidden=["settings","inquiries","content","contact","mail","employees"].includes(activeView); add.textContent=names[activeView][2];
+  const add=document.querySelector("#add-button"); add.hidden=["settings","inquiries","content","contact","mail","employees","categories"].includes(activeView); if(activeView==="categories")renderAdminCategories(); add.textContent=names[activeView][2];
 }));
 document.querySelector("#add-button").addEventListener("click",()=>{ if(activeView==="products")showProductForm(); if(activeView==="projects")showProjectForm(); });
 document.querySelector("#quick-actions")?.addEventListener("click",e=>{

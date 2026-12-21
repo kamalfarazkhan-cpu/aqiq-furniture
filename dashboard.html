@@ -146,6 +146,9 @@
     </div>
     <div class="dash-tabs" role="tablist" aria-label="Dashboard sections">
       <button class="dash-tab active" type="button" role="tab" id="tabBtnMain" aria-controls="dashMainPanel" aria-selected="true" data-dash-tab="main" data-admin-only data-i18n="tabMain">Designs &amp; Products</button>
+      <button class="dash-tab" type="button" role="tab" id="tabBtnCategories" aria-controls="dashCategoriesPanel" aria-selected="false" data-dash-tab="categories" data-admin-only data-i18n="tabCategories">Categories</button>
+      <button class="dash-tab" type="button" role="tab" id="tabBtnOffers" aria-controls="dashOffersPanel" aria-selected="false" data-dash-tab="offers" data-admin-only data-i18n="tabOffers">Offers</button>
+      <button class="dash-tab" type="button" role="tab" id="tabBtnReviews" aria-controls="dashReviewsPanel" aria-selected="false" data-dash-tab="reviews" data-admin-only><span data-i18n="tabReviews">Reviews</span><span class="inq-badge" id="revBadge" hidden>0</span></button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnInquiries" aria-controls="dashInqPanel" aria-selected="false" data-dash-tab="inquiries"><span data-i18n="tabInquiries">Inquiries</span><span class="inq-badge" id="inqBadge" hidden>0</span></button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnMail" aria-controls="dashMailPanel" aria-selected="false" data-dash-tab="mail"><span data-i18n="tabMail">Mail</span><span class="inq-badge" id="mailBadge" hidden>0</span></button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnEmployees" aria-controls="dashEmployeesPanel" aria-selected="false" data-dash-tab="employees" data-admin-only data-i18n="tabEmployees">Employees</button>
@@ -156,12 +159,14 @@
     <p class="dash-sec-sub" data-i18n="uploadDesignText">Add a title, room and summary, then upload your 3D render images. The design appears in the gallery on the website right away.</p>
     <form id="designForm">
       <div class="add-grid">
-        <label class="field"><span data-i18n="designTitle">Design title</span><input id="designTitle" data-i18n-aria="designTitle" aria-label="Design title" data-i18n-ph="designTitlePh" placeholder="e.g. Marble &amp; Gold Living Room" required></label>
+        <label class="field"><span data-i18n="designTitle">Design title (English)</span><input id="designTitle" aria-label="Design title" placeholder="e.g. Marble &amp; Gold Living Room" required></label>
+        <label class="field"><span data-i18n="designTitleAr">Design title (Arabic, auto)</span><input id="designTitleAr" dir="rtl" aria-label="Design title Arabic"></label>
         <label class="field"><span data-i18n="roomType">Room type</span>
           <select id="designRoom" data-i18n-aria="roomType" aria-label="Room type"><option value="Living" data-i18n="living">Living</option><option value="Bedroom" data-i18n="bedroom">Bedroom</option><option value="Kitchen" data-i18n="kitchen">Kitchen</option><option value="Office" data-i18n="office">Office</option></select></label>
         <label class="field"><span data-i18n="status">Status</span>
           <select id="designStatus" data-i18n-aria="status" aria-label="Status"><option value="published" data-i18n="published">Published</option><option value="hidden" data-i18n="hidden">Hidden</option></select></label>
-        <label class="field wide"><span data-i18n="summary">Summary</span><textarea id="designSummary" rows="3" data-i18n-aria="summary" aria-label="Summary" data-i18n-ph="summaryPh" placeholder="A few words about this design — materials, mood, finishes…"></textarea></label>
+        <label class="field wide"><span data-i18n="summary">Summary (English)</span><textarea id="designSummary" rows="3" aria-label="Summary" placeholder="A few words about this design — materials, mood, finishes…"></textarea></label>
+        <label class="field wide"><span data-i18n="summaryAr">Summary (Arabic, auto)</span><textarea id="designSummaryAr" rows="3" dir="rtl" aria-label="Summary Arabic"></textarea></label>
         <div class="field wide"><span data-i18n="renderImages">3D render images</span>
           <label class="upload-box" id="uploadBox" for="designFiles">
             <svg class="up-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
@@ -199,7 +204,9 @@
       </div>
       <div class="form-btns">
         <button class="btn btn-gold" type="submit" id="designSubmit" data-i18n="publishDesign">Publish design</button>
+        <button class="ctrl-btn" type="button" data-auto-translate="designTitle:designTitleAr,designSummary:designSummaryAr" data-i18n="autoTranslate">Auto-translate to Arabic</button>
         <button class="ctrl-btn" type="button" id="cancelEditBtn" data-i18n="cancelEdit" hidden>Cancel editing</button>
+      </div><p class="translate-status" data-translate-status></p><div class="form-btns" hidden>
       </div>
       <p class="form-err" id="designErr" role="alert"></p>
     </form>
@@ -212,7 +219,10 @@
     <p class="dash-sec-sub" data-i18n="addProductText">Name, room, price in SAR and a photo link. It will appear in the shop right away.</p>
     <form id="addForm">
       <div class="add-grid">
-        <label class="field"><span data-i18n="prodName">Product name</span><input id="addName" data-i18n-aria="prodName" aria-label="Product name" required placeholder="e.g. Marble Side Table"></label>
+        <label class="field"><span data-i18n="prodName">Product name (English)</span><input id="addName" aria-label="Product name" required placeholder="e.g. Marble Side Table"></label>
+        <label class="field"><span data-i18n="prodNameAr">Product name (Arabic, auto)</span><input id="addNameAr" dir="rtl" aria-label="Product name Arabic"></label>
+        <label class="field wide"><span data-i18n="prodDesc">Description (English)</span><textarea id="addDesc" rows="2" aria-label="Product description"></textarea></label>
+        <label class="field wide"><span data-i18n="prodDescAr">Description (Arabic, auto)</span><textarea id="addDescAr" rows="2" dir="rtl" aria-label="Product description Arabic"></textarea></label>
         <label class="field"><span data-i18n="category">Category</span>
           <select id="addCat" data-i18n-aria="category" aria-label="Category"><option value="Living" data-i18n="living">Living</option><option value="Bedroom" data-i18n="bedroom">Bedroom</option><option value="Dining" data-i18n="dining">Dining</option></select></label>
         <label class="field"><span data-i18n="priceSar">Price (SAR)</span><input id="addPrice" data-i18n-aria="priceSar" aria-label="Price (SAR)" type="number" min="1" step="1" required placeholder="2500"></label>
@@ -242,9 +252,54 @@
           </div>
         </div>
       </div>
-      <button class="btn btn-gold" type="submit" data-i18n="addBtn">Add to shop</button>
+      <div class="form-btns"><button class="btn btn-gold" type="submit" data-i18n="addBtn">Add to shop</button><button class="ctrl-btn" type="button" data-auto-translate="addName:addNameAr,addDesc:addDescAr" data-i18n="autoTranslate">Auto-translate to Arabic</button></div><p class="translate-status" data-translate-status></p>
       <p class="form-err" id="addErr" role="alert"></p>
     </form>
+    </div>
+        <div id="dashCategoriesPanel" role="tabpanel" aria-labelledby="tabBtnCategories" hidden>
+      <h4 class="dash-sec" data-i18n="catManageTitle">Categories &amp; subcategories</h4>
+      <p class="dash-sec-sub" data-i18n="catManageText">Create the filter tabs shown on the website. Add, rename, reorder or delete furniture and design categories in English and Arabic.</p>
+      <div id="categoryManager"></div>
+      <p class="form-err" id="categoryErr" role="alert"></p>
+    </div>
+        <div id="dashOffersPanel" role="tabpanel" aria-labelledby="tabBtnOffers" hidden>
+      <h4 class="dash-sec" data-i18n="offersManage">Offers &amp; discounts</h4>
+      <p class="dash-sec-sub" data-i18n="offersManageText">Create offers in English — Arabic is auto-translated on save if left empty (needs internet; please review). Active offers show on the website with sale prices.</p>
+      <form id="offerForm"><div class="add-grid">
+        <label class="field"><span data-i18n="offerTitle">Offer title (English) *</span><input id="offerTitle" required maxlength="120" placeholder="e.g. Winter Sale"></label>
+        <label class="field"><span data-i18n="offerTitleAr">Offer title (Arabic, auto)</span><input id="offerTitleAr" dir="rtl" maxlength="120"></label>
+        <label class="field wide"><span data-i18n="offerDesc">Description (English)</span><textarea id="offerDesc" rows="2" maxlength="400"></textarea></label>
+        <label class="field wide"><span data-i18n="offerDescAr">Description (Arabic, auto)</span><textarea id="offerDescAr" rows="2" dir="rtl" maxlength="400"></textarea></label>
+        <label class="field"><span data-i18n="offerProduct">Product</span><select id="offerProduct"><option value="all">All products</option></select></label>
+        <label class="field"><span data-i18n="offerPercent">Discount %</span><input id="offerPercent" type="number" min="1" max="90" step="1" placeholder="20"></label>
+        <label class="field"><span data-i18n="offerSalePrice">…or sale price (SAR, single product)</span><input id="offerSalePrice" type="number" min="1" step="1"></label>
+        <label class="field"><span data-i18n="offerBadge">Badge text</span><input id="offerBadge" maxlength="30" placeholder="20% OFF"></label>
+        <label class="field"><span data-i18n="offerStart">Start date (optional)</span><input id="offerStart" type="date"></label>
+        <label class="field"><span data-i18n="offerEnd">End date (optional)</span><input id="offerEnd" type="date"></label>
+        <label class="field"><span data-i18n="status">Status</span><select id="offerActive"><option value="1">Active</option><option value="0">Inactive</option></select></label>
+      </div>
+      <div class="form-btns"><button class="btn btn-gold" type="submit" id="offerSubmit" data-i18n="offerSave">Save offer</button>
+      <button class="ctrl-btn" type="button" data-auto-translate="offerTitle:offerTitleAr,offerDesc:offerDescAr" data-i18n="autoTranslate">Auto-translate to Arabic</button>
+      <button class="ctrl-btn" type="button" id="offerCancel" hidden data-i18n="cancelEdit">Cancel editing</button></div>
+      <p class="translate-status" data-translate-status></p><p class="form-err" id="offerErr" role="alert"></p></form>
+      <div id="offerList"></div>
+    </div>
+    <div id="dashReviewsPanel" role="tabpanel" aria-labelledby="tabBtnReviews" hidden>
+      <h4 class="dash-sec" data-i18n="reviewsManage">Customer reviews</h4>
+      <p class="dash-sec-sub" data-i18n="reviewsManageText">Approve client reviews before they show on the website. Add or edit reviews in English — Arabic auto-translates on save if empty.</p>
+      <form id="reviewAdminForm"><div class="add-grid">
+        <label class="field"><span data-i18n="reviewName">Customer name *</span><input id="admRevName" required maxlength="80"></label>
+        <label class="field"><span data-i18n="reviewRating">Rating *</span><select id="admRevRating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></label>
+        <label class="field"><span data-i18n="reviewProduct">Product (optional)</span><select id="admRevProduct"><option value="">—</option></select></label>
+        <label class="field"><span data-i18n="status">Status</span><select id="admRevStatus"><option value="published">Published</option><option value="pending">Pending</option><option value="hidden">Hidden</option></select></label>
+        <label class="field wide"><span data-i18n="reviewText">Review (English) *</span><textarea id="admRevText" rows="3" required maxlength="800"></textarea></label>
+        <label class="field wide"><span data-i18n="reviewTextAr">Review (Arabic, auto)</span><textarea id="admRevTextAr" rows="3" dir="rtl" maxlength="800"></textarea></label>
+      </div>
+      <div class="form-btns"><button class="btn btn-gold" type="submit" id="admRevSubmit" data-i18n="reviewSave">Save review</button>
+      <button class="ctrl-btn" type="button" data-auto-translate="admRevText:admRevTextAr" data-i18n="autoTranslate">Auto-translate to Arabic</button>
+      <button class="ctrl-btn" type="button" id="admRevCancel" hidden data-i18n="cancelEdit">Cancel editing</button></div>
+      <p class="translate-status" data-translate-status></p><p class="form-err" id="admRevErr" role="alert"></p></form>
+      <div id="reviewAdminList"></div>
     </div>
     <div id="dashInqPanel" role="tabpanel" aria-labelledby="tabBtnInquiries" hidden>
       <h4 class="dash-sec" data-i18n="inqManage">Client inquiries</h4>
@@ -317,6 +372,7 @@
         <div class="text-field-group" id="textFieldsAr" hidden></div>
         <div class="form-btns">
           <button class="btn btn-gold" type="submit" data-i18n="saveText">Save website text</button>
+          <button class="ctrl-btn" type="button" id="autoTranslateTextBtn" data-i18n="autoTranslate">Auto-translate to Arabic</button>
           <button class="ctrl-btn" type="button" id="resetTextBtn" data-i18n="resetText">Reset text to default</button>
         </div>
         <p class="form-err" id="siteTextErr" role="alert"></p>
@@ -327,7 +383,7 @@
         <div class="add-grid">
           <label class="field"><span data-i18n="bizName">Business name</span><input id="cBusiness" data-i18n-aria="bizName" aria-label="Business name"></label>
           <label class="field"><span data-i18n="cPhone">Phone</span><input id="cPhone" data-i18n-aria="cPhone" aria-label="Phone" type="tel" dir="ltr" placeholder="+966 11 xxx xxxx"></label>
-          <label class="field"><span data-i18n="cWhats">WhatsApp number</span><input id="cWhats" data-i18n-aria="cWhats" aria-label="WhatsApp number" type="tel" dir="ltr" placeholder="+966 5x xxx xxxx"></label>
+          <label class="field"><span data-i18n="cWhats">WhatsApp number</span><input id="cWhats" data-i18n-aria="cWhats" aria-label="WhatsApp number" type="tel" dir="ltr" placeholder="+966 5x xxx xxxx"><small class="field-hint" data-i18n="cWhatsHint">Used by the “Order via WhatsApp” buttons on every product and in the bag. Include country code, e.g. +966 5x xxx xxxx.</small></label>
           <label class="field"><span data-i18n="cEmail">Email</span><input id="cEmail" data-i18n-aria="cEmail" aria-label="Email" type="email" dir="ltr"></label>
           <label class="field wide"><span data-i18n="cAddress">Address</span><input id="cAddress" data-i18n-aria="cAddress" aria-label="Address" data-i18n-ph="cAddressPh" placeholder="Street, district"></label>
           <label class="field"><span data-i18n="inqCity">City</span><input id="cCity" data-i18n-aria="inqCity" aria-label="City"></label>

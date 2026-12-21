@@ -124,7 +124,7 @@
       <p data-i18n="colText">Honest wood, deep cushions, gentle curves — finished with a whisper of gold. Tap any piece to preview it up close.</p>
     </div>
     <div class="toolbar" data-reveal style="--d:110ms">
-      <div class="filters" role="group" aria-label="Filter by room">
+      <div class="filters" id="furnitureFilters" role="group" aria-label="Filter by room">
         <button class="chip active" type="button" aria-pressed="true" data-filter="All" data-i18n="allPieces">All Pieces</button>
         <button class="chip" type="button" aria-pressed="false" data-filter="Living" data-i18n="living">Living</button>
         <button class="chip" type="button" aria-pressed="false" data-filter="Bedroom" data-i18n="bedroom">Bedroom</button>
@@ -140,13 +140,19 @@
   </div></section>
 
 
+  <section id="offers" style="padding-top:0" aria-labelledby="offersHeading" hidden><div class="wrap">
+    <div class="sec-head" data-reveal><div><p class="eyebrow" data-i18n="offersEyebrow">Limited Offers</p><h2 id="offersHeading" data-i18n-html="offersTitle">Special <em>offers.</em></h2></div>
+    <p data-i18n="offersText">Seasonal savings on signature pieces — sale prices in SAR, applied automatically in your bag.</p></div>
+    <div class="offers-grid" id="offersGrid"></div>
+  </div></section>
+
   <section id="designs" style="padding-top:0" aria-labelledby="designsHeading"><div class="wrap">
     <div class="sec-head" data-reveal>
       <div><p class="eyebrow" data-i18n="designsEyebrow">Designs &amp; 3D Renders</p><h2 id="designsHeading" data-i18n-html="designsTitle">New designs,<br><em>rendered beautifully.</em></h2></div>
       <p data-i18n="designsText">Browse interior designs and 3D renders from the AQIQ atelier — living rooms, bedrooms, kitchens and offices. Tap any design to preview every render up close.</p>
     </div>
     <div class="toolbar" data-reveal style="--d:110ms">
-      <div class="filters" role="group" aria-label="Filter designs by room">
+      <div class="filters" id="designFilters" role="group" aria-label="Filter designs by room">
         <button class="chip active" type="button" aria-pressed="true" data-design-filter="All" data-i18n="allDesigns">All Designs</button>
         <button class="chip" type="button" aria-pressed="false" data-design-filter="Living" data-i18n="living">Living</button>
         <button class="chip" type="button" aria-pressed="false" data-design-filter="Bedroom" data-i18n="bedroom">Bedroom</button>
@@ -239,6 +245,23 @@
     </div>
   </div></section>
 
+  <section id="reviews" style="padding-top:0" aria-labelledby="reviewsHeading"><div class="wrap">
+    <div class="sec-head" data-reveal><div><p class="eyebrow" data-i18n="reviewsEyebrow">Customer Reviews</p><h2 id="reviewsHeading" data-i18n-html="reviewsTitle">Loved in <em>real homes.</em></h2></div>
+    <p id="reviewsAverage"></p></div>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+    <form id="reviewForm" class="review-form">
+      <h3 data-i18n="reviewWrite">Write a review</h3>
+      <div class="add-grid">
+        <label class="field"><span data-i18n="reviewName">Your name *</span><input id="revName" required maxlength="80"></label>
+        <label class="field"><span data-i18n="reviewRating">Rating *</span><select id="revRating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></label>
+        <label class="field"><span data-i18n="reviewProduct">Product (optional)</span><select id="revProduct"><option value="">—</option></select></label>
+        <label class="field wide"><span data-i18n="reviewText">Your review *</span><textarea id="revText" rows="3" required maxlength="800"></textarea></label>
+      </div>
+      <button class="btn btn-gold" type="submit" data-i18n="reviewSend">Send review</button>
+      <p class="form-err" id="reviewErr" role="alert"></p><p class="review-ok" id="reviewOk" hidden></p>
+    </form>
+  </div></section>
+
   <section id="story" aria-labelledby="storyHeading"><div class="wrap">
     <div class="story" id="showroom">
       <div class="ph" data-reveal="left"><img class="parallax-img" src="" data-asset="i9" width="1600" height="900" loading="lazy" decoding="async" alt="Inside the AQIQ showroom — dark walls, warm light, curated furniture"></div>
@@ -324,6 +347,7 @@
     <div class="subtotal"><span class="lbl" data-i18n="subtotal">Subtotal</span><span class="val" id="subtotal">SAR 0</span></div>
     <p data-i18n="drawerNote">White-glove delivery &amp; placement included. Taxes calculated at confirmation.</p>
     <button class="btn btn-gold" id="checkoutBtn" data-i18n="checkout">Request These Pieces</button>
+    <button class="btn wa-btn" id="orderWhatsBtn" type="button"><span aria-hidden="true">✆</span> <span data-i18n="orderWhats">Order via WhatsApp</span></button>
   </div>
 </aside>
 
@@ -335,6 +359,7 @@
       <p class="eyebrow" id="mCat"></p><h3 id="mName"></h3><p class="detail" id="mDetail"></p><div class="rule"></div>
       <p class="desc" id="mDesc"></p><div class="price" id="mPrice"></div>
       <button class="btn btn-gold" id="mAdd" style="justify-content:center" data-i18n="addBag">Add to Bag</button>
+      <button class="btn wa-btn" id="mWhats" type="button" style="justify-content:center;margin-top:12px"><span aria-hidden="true">✆</span> <span data-i18n="orderWhats">Order via WhatsApp</span></button>
       <button class="btn btn-ghost" id="mView3d" style="justify-content:center;margin-top:12px" data-i18n="view3d" hidden>View in 3D</button><p style="color:var(--faint);font-size:13px;margin-top:16px;text-align:center" data-i18n="modalNote">White-glove delivery · 10-year craft warranty</p>
     </div>
   </div>

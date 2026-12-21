@@ -188,6 +188,7 @@ body{background:var(--bg)}
       <button type="button" data-view="mail">Mail <span class="nav-badge" id="mail-badge" hidden>0</span></button>
       <button type="button" data-view="employees" data-admin-only>Employees</button>
       <button type="button" data-view="inquiries">Inquiries <span class="nav-badge" id="inquiries-badge" hidden>0</span></button>
+      <button type="button" data-view="categories" data-admin-only>Categories</button>
       <button type="button" data-view="content" data-admin-only>Edit Website Text</button>
       <button type="button" data-view="contact" data-admin-only>Contact &amp; Location</button>
       <button type="button" data-view="settings">Settings &amp; help</button>
@@ -249,6 +250,14 @@ body{background:var(--bg)}
         </label>
       </div>
       <div class="inquiry-list" id="inquiries-list"></div>
+    </section>
+    <section class="admin-view" id="categories-view">
+      <div class="settings-card settings-wide">
+        <p class="eyebrow">Categories &amp; subcategories</p>
+        <p>Create the filter tabs for furniture and designs (English + Arabic). Rename, reorder, or delete unused categories. Categories in use must be emptied first (move items in Furniture/Designs).</p>
+        <div id="admin-category-manager"></div>
+        <p class="login-error" id="categories-error" role="alert"></p>
+      </div>
     </section>
     <section class="admin-view" id="content-view">
       <div class="settings-card settings-wide">

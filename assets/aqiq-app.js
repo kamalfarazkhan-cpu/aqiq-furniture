@@ -42,10 +42,321 @@ var LANG=document.documentElement.lang==="ar"?"ar":"en";
 var THEME=document.documentElement.dataset.theme==="light"?"light":"dark";
 function t(k){if(SITE_TEXT[LANG]&&SITE_TEXT[LANG][k])return SITE_TEXT[LANG][k];return (I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;}
 function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function catName(c){return LANG==="ar"?({"Living":"المعيشة","Bedroom":"النوم","Dining":"الطعام"}[c]||c):c;}
+/* ---------- Dashboard-managed categories + WhatsApp ordering ---------- */
+Object.assign(I18N.en,{"tabCategories":"Categories","catManageTitle":"Categories & subcategories","catManageText":"Create the filter tabs shown on the website. Add, rename, reorder or delete furniture and design categories in English and Arabic.","catFurniture":"Furniture categories","catFurnitureSub":"Tabs in the Collection section (All Pieces + these).","catDesigns":"Design categories","catDesignsSub":"Tabs in the Designs & 3D Renders section (All Designs + these).","catNameEn":"Name (English)","catNameAr":"Name (Arabic)","catAdd":"Add category","catSave":"Save","catMoveUp":"Move up","catMoveDown":"Move down","catItems":"items","catItem":"item","catInUse":"In use — move its items to another category, then delete:","catMoveDelete":"Move items & delete","catDeleteConfirm":"Delete this category?","catErrName":"Please add an English category name.","catAddedToast":"Category added — its tab is now on the website ✦","catSavedToast":"Category saved ✦","catDeletedToast":"Category deleted ✦","catMovedToast":"Items moved and category deleted ✦","catLastErr":"Keep at least one category in each group.","orderWhats":"Order via WhatsApp","whatsNotSet":"WhatsApp number not set yet — add it in Dashboard → Contact settings.","cWhatsHint":"Used by the “Order via WhatsApp” buttons on every product and in the bag. Include country code, e.g. +966 5x xxx xxxx.","whatsHello":"Hello AQIQ, I would like to order:","whatsBagHello":"Hello AQIQ, I would like to order these pieces:","whatsCategory":"Category","whatsPrice":"Price","whatsTotal":"Total","whatsLink":"Product link","whatsConfirm":"Please confirm availability and delivery. Thank you."});
+Object.assign(I18N.ar,{"tabCategories":"الفئات","catManageTitle":"الفئات والفئات الفرعية","catManageText":"أنشئ تبويبات التصفية الظاهرة في الموقع. أضف أو أعد تسمية أو رتّب أو احذف فئات الأثاث والتصاميم بالعربية والإنجليزية.","catFurniture":"فئات الأثاث","catFurnitureSub":"تبويبات قسم المجموعة (كل القطع + هذه الفئات).","catDesigns":"فئات التصاميم","catDesignsSub":"تبويبات قسم التصاميم والعروض ثلاثية الأبعاد (كل التصاميم + هذه الفئات).","catNameEn":"الاسم (بالإنجليزية)","catNameAr":"الاسم (بالعربية)","catAdd":"إضافة فئة","catSave":"حفظ","catMoveUp":"نقل لأعلى","catMoveDown":"نقل لأسفل","catItems":"عنصر","catItem":"عنصر","catInUse":"مستخدمة — انقل عناصرها إلى فئة أخرى ثم احذفها:","catMoveDelete":"نقل العناصر والحذف","catDeleteConfirm":"حذف هذه الفئة؟","catErrName":"يرجى إضافة اسم الفئة بالإنجليزية.","catAddedToast":"أُضيفت الفئة — تبويبها الآن في الموقع ✦","catSavedToast":"تم حفظ الفئة ✦","catDeletedToast":"تم حذف الفئة ✦","catMovedToast":"نُقلت العناصر وحُذفت الفئة ✦","catLastErr":"اترك فئة واحدة على الأقل في كل مجموعة.","orderWhats":"اطلب عبر واتساب","whatsNotSet":"رقم واتساب غير مضبوط بعد — أضفه من لوحة التحكم ← إعدادات التواصل.","cWhatsHint":"يُستخدم في أزرار «اطلب عبر واتساب» على كل منتج وفي الحقيبة. أضف رمز الدولة، مثل ‎+966 5x xxx xxxx‎.","whatsHello":"مرحباً عقيق، أود طلب:","whatsBagHello":"مرحباً عقيق، أود طلب هذه القطع:","whatsCategory":"الفئة","whatsPrice":"السعر","whatsTotal":"المجموع","whatsLink":"رابط المنتج","whatsConfirm":"يرجى تأكيد التوفر والتوصيل. شكراً لكم."});
+var DEFAULT_CATEGORIES={
+ furniture:[{id:"living",en:"Living",ar:"المعيشة"},{id:"bedroom",en:"Bedroom",ar:"النوم"},{id:"dining",en:"Dining",ar:"الطعام"}],
+ designs:[{id:"living",en:"Living",ar:"المعيشة"},{id:"bedroom",en:"Bedroom",ar:"النوم"},{id:"kitchen",en:"Kitchen",ar:"المطبخ"},{id:"office",en:"Office",ar:"المكتب"}]};
+var CATEGORIES=JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+function slugCat(v){return String(v||"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"category";}
+(function loadCategories(){try{var raw=JSON.parse(localStorage.getItem("aqiq-categories-v1")||"null");
+ if(raw)["furniture","designs"].forEach(function(g){if(Array.isArray(raw[g])&&raw[g].length&&raw[g].every(function(c){return c&&c.id&&c.en;}))CATEGORIES[g]=raw[g].map(function(c){return{id:slugCat(c.id),en:String(c.en),ar:String(c.ar||c.en)};});});}catch(e){}})();
+function saveCategories(){try{localStorage.setItem("aqiq-categories-v1",JSON.stringify(CATEGORIES));}catch(e){}}
+function findCat(group,value){var id=slugCat(value);var list=CATEGORIES[group]||[];for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null;}
+function catLabelFor(group,value){var c=findCat(group,value);if(c)return LANG==="ar"?(c.ar||c.en):c.en;
+ var key=slugCat(value);var legacy={living:"living",bedroom:"bedroom",dining:"dining",kitchen:"kitchen",office:"office"}[key];
+ return legacy?t(legacy):String(value||"");}
+function catCount(group,id){
+ if(group==="furniture")return (typeof PRODUCTS!=="undefined"?PRODUCTS:[]).filter(function(p){return slugCat(p.category)===id;}).length;
+ return (typeof DESIGNS!=="undefined"?DESIGNS:[]).filter(function(d){return slugCat(d.room)===id;}).length;}
+function renderFilterTabs(){
+ var fc=document.getElementById("furnitureFilters"),dc=document.getElementById("designFilters");
+ if(fc){var cur=(typeof filter!=="undefined"&&filter)?filter:"All";
+  fc.innerHTML='<button class="chip'+(cur==="All"?" active":"")+'" type="button" aria-pressed="'+String(cur==="All")+'" data-filter="All">'+esc(t("allPieces"))+'</button>'+
+   CATEGORIES.furniture.map(function(c){var on=cur===c.id;return '<button class="chip'+(on?" active":"")+'" type="button" aria-pressed="'+String(on)+'" data-filter="'+esc(c.id)+'">'+esc(catLabelFor("furniture",c.id))+'</button>';}).join("");}
+ if(dc){var dcur=(typeof designFilter!=="undefined"&&designFilter)?designFilter:"All";
+  dc.innerHTML='<button class="chip'+(dcur==="All"?" active":"")+'" type="button" aria-pressed="'+String(dcur==="All")+'" data-design-filter="All">'+esc(t("allDesigns"))+'</button>'+
+   CATEGORIES.designs.map(function(c){var on=dcur===c.id;return '<button class="chip'+(on?" active":"")+'" type="button" aria-pressed="'+String(on)+'" data-design-filter="'+esc(c.id)+'">'+esc(catLabelFor("designs",c.id))+'</button>';}).join("");}
+}
+function populateCategorySelects(){
+ [["addCat","furniture"],["designRoom","designs"]].forEach(function(pair){
+  var sel=document.getElementById(pair[0]);if(!sel)return;
+  var cur=slugCat(sel.value);
+  sel.innerHTML=CATEGORIES[pair[1]].map(function(c){return '<option value="'+esc(c.id)+'">'+esc(catLabelFor(pair[1],c.id))+'</option>';}).join("");
+  if(findCat(pair[1],cur))sel.value=cur;
+ });
+}
+function catGroupHtml(group,titleKey,subKey){
+ var rows=CATEGORIES[group].map(function(c,i){
+  var n=catCount(group,c.id);
+  var others=CATEGORIES[group].filter(function(x){return x.id!==c.id;});
+  var reassign=n?'<span class="cat-reassign"><span>'+esc(t("catInUse"))+'</span><select data-cat-reassign-select="'+group+":"+c.id+'" aria-label="'+esc(t("catMoveDelete"))+'">'+others.map(function(o){return '<option value="'+esc(o.id)+'">'+esc(catLabelFor(group,o.id))+'</option>';}).join("")+'</select><button class="ctrl-btn" type="button" data-cat-move-delete="'+group+":"+c.id+'">'+esc(t("catMoveDelete"))+'</button></span>':"";
+  return '<div class="cat-row" data-cat-row="'+group+":"+c.id+'">'+
+   '<label><span>'+esc(t("catNameEn"))+'</span><input data-cat-en value="'+esc(c.en)+'" dir="ltr"></label>'+
+   '<label><span>'+esc(t("catNameAr"))+'</span><input data-cat-ar value="'+esc(c.ar||"")+'" dir="rtl"></label>'+
+   '<div class="cat-actions"><button class="ctrl-btn" type="button" data-cat-save="'+group+":"+c.id+'">'+esc(t("catSave"))+'</button>'+
+   '<button class="ctrl-btn" type="button" data-cat-up="'+group+":"+c.id+'" aria-label="'+esc(t("catMoveUp"))+'" '+(i===0?"disabled":"")+'>↑</button>'+
+   '<button class="ctrl-btn" type="button" data-cat-down="'+group+":"+c.id+'" aria-label="'+esc(t("catMoveDown"))+'" '+(i===CATEGORIES[group].length-1?"disabled":"")+'>↓</button>'+
+   (n?"":'<button class="del-btn" type="button" data-cat-delete="'+group+":"+c.id+'">'+esc(t("delete"))+'</button>')+'</div>'+
+   '<div class="cat-meta"><span><b>'+n+'</b> '+esc(n===1?t("catItem"):t("catItems"))+'</span>'+reassign+'</div></div>';
+ }).join("");
+ return '<section class="cat-group"><h5>'+esc(t(titleKey))+'</h5><p class="cat-sub">'+esc(t(subKey))+'</p>'+
+  '<form class="cat-add" data-cat-add="'+group+'"><label><span>'+esc(t("catNameEn"))+'</span><input name="en" dir="ltr" placeholder="e.g. Office" required></label>'+
+  '<label><span>'+esc(t("catNameAr"))+'</span><input name="ar" dir="rtl" placeholder="مثال: المكتب"></label>'+
+  '<button class="btn btn-gold" type="submit">'+esc(t("catAdd"))+'</button></form>'+rows+'</section>';
+}
+function renderCategoryManager(){
+ var box=document.getElementById("categoryManager");if(!box)return;
+ box.innerHTML=catGroupHtml("furniture","catFurniture","catFurnitureSub")+catGroupHtml("designs","catDesigns","catDesignsSub");
+}
+function refreshCategoryUI(){
+ saveCategories();renderFilterTabs();populateCategorySelects();renderCategoryManager();
+ if(typeof renderGrid==="function")renderGrid();
+ if(typeof renderDesigns==="function")renderDesigns();
+ if(typeof renderDashboard==="function"&&!aqiqEl("dashCard").hidden)renderDashboard();
+}
+function catErr(msg){var e=document.getElementById("categoryErr");if(e)e.textContent=msg||"";if(msg)toast(esc(msg));}
+document.addEventListener("submit",async function(e){
+ var form=e.target.closest?e.target.closest("[data-cat-add]"):null;if(!form)return;
+ e.preventDefault();
+ var group=form.dataset.catAdd,en=form.elements.en.value.trim(),ar=form.elements.ar.value.trim();
+ if(!en){catErr(t("catErrName"));return;}
+ var base=slugCat(en),id=base,n=2;
+ while(findCat(group,id)){id=base+"-"+n;n++;}
+ var arAuto=false;
+ if(!ar&&typeof translateEnAr==="function"){try{ar=await translateEnAr(en);arAuto=!!ar;}catch(err){ar="";}}
+ CATEGORIES[group].push({id:id,en:en,ar:ar||en,arSource:arAuto?en:""});catErr("");
+ refreshCategoryUI();toast(t("catAddedToast"));
+});
+document.addEventListener("click",async function(e){
+ var btn=e.target.closest?e.target.closest("[data-cat-save],[data-cat-up],[data-cat-down],[data-cat-delete],[data-cat-move-delete]"):null;
+ if(!btn)return;
+ var attr=btn.hasAttribute("data-cat-save")?"data-cat-save":btn.hasAttribute("data-cat-up")?"data-cat-up":btn.hasAttribute("data-cat-down")?"data-cat-down":btn.hasAttribute("data-cat-delete")?"data-cat-delete":"data-cat-move-delete";
+ var parts=btn.getAttribute(attr).split(":"),group=parts[0],id=parts[1];
+ var list=CATEGORIES[group],idx=-1;
+ list.forEach(function(c,i){if(c.id===id)idx=i;});
+ if(idx<0)return;
+ if(attr==="data-cat-save"){
+  var row=btn.closest("[data-cat-row]");
+  var en=row.querySelector("[data-cat-en]").value.trim(),ar=row.querySelector("[data-cat-ar]").value.trim();
+  if(!en){catErr(t("catErrName"));return;}
+  var oldEn=list[idx].en;list[idx].en=en;
+  if((!ar||ar===oldEn||list[idx].arSource===oldEn)&&en!==oldEn&&typeof translateEnAr==="function"){try{var arNew=await translateEnAr(en);if(arNew){ar=arNew;list[idx].arSource=en;}}catch(err){}}
+  list[idx].ar=ar||en;catErr("");refreshCategoryUI();toast(t("catSavedToast"));return;
+ }
+ if(attr==="data-cat-up"||attr==="data-cat-down"){
+  var j=idx+(attr==="data-cat-up"?-1:1);
+  if(j<0||j>=list.length)return;
+  var tmp=list[idx];list[idx]=list[j];list[j]=tmp;refreshCategoryUI();return;
+ }
+ if(list.length<=1){catErr(t("catLastErr"));return;}
+ if(attr==="data-cat-move-delete"){
+  var sel=document.querySelector('[data-cat-reassign-select="'+group+":"+id+'"]');
+  var target=sel?sel.value:(list.filter(function(c){return c.id!==id;})[0]||{}).id;
+  if(!target)return;
+  if(group==="furniture"){PRODUCTS.forEach(function(p){if(slugCat(p.category)===id)p.category=target;});saveProducts();}
+  else{DESIGNS.forEach(function(d){if(slugCat(d.room)===id)d.room=target;});saveDesigns();}
+  if(typeof filter!=="undefined"&&filter===id)filter="All";
+  if(typeof designFilter!=="undefined"&&designFilter===id)designFilter="All";
+  CATEGORIES[group]=list.filter(function(c){return c.id!==id;});
+  refreshCategoryUI();toast(t("catMovedToast"));return;
+ }
+ if(catCount(group,id)>0)return;
+ CATEGORIES[group]=list.filter(function(c){return c.id!==id;});
+ if(typeof filter!=="undefined"&&filter===id)filter="All";
+ if(typeof designFilter!=="undefined"&&designFilter===id)designFilter="All";
+ refreshCategoryUI();toast(t("catDeletedToast"));
+});
+/* WhatsApp ordering */
+function waDigits(){
+ var num="";
+ try{var c=JSON.parse(localStorage.getItem("aqiq-contact-v1")||"null");if(c&&c.whatsapp)num=c.whatsapp;}catch(e){}
+ if(!num&&typeof CONTACT!=="undefined"&&CONTACT&&CONTACT.whatsapp)num=CONTACT.whatsapp;
+ return String(num||"").replace(/\D/g,"");
+}
+function waOpen(message){
+ var digits=waDigits();
+ if(digits.length<7){
+  toast(esc(t("whatsNotSet")));
+  var contact=document.getElementById("contact");
+  if(contact)contact.scrollIntoView({behavior:"smooth"});
+  return false;
+ }
+ window.open("https://wa.me/"+digits+"?text="+encodeURIComponent(message),"_blank","noopener");
+ return true;
+}
+function waProductMessage(p){
+ return t("whatsHello")+"\n\n"+prodName(p)+"\n"+t("whatsCategory")+": "+catLabelFor("furniture",p.category)+"\n"+t("whatsPrice")+": "+money(salePrice(p))+"\n"+t("whatsLink")+": "+window.location.href.split("#")[0]+"#collection\n\n"+t("whatsConfirm");
+}
+function waBagMessage(){
+ var lines=Object.keys(cart).map(function(id){var p=byId[id];return "• "+prodName(p)+" × "+cart[id]+" — "+money(salePrice(p)*cart[id])+" ("+catLabelFor("furniture",p.category)+")";});
+ return t("whatsBagHello")+"\n\n"+lines.join("\n")+"\n\n"+t("whatsTotal")+": "+money(cartTotal())+"\n"+t("whatsLink")+": "+window.location.href.split("#")[0]+"\n\n"+t("whatsConfirm");
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest("[data-whats-product]"):null;
+ if(b){var p=byId[b.dataset.whatsProduct];if(p)waOpen(waProductMessage(p));return;}
+ if(e.target.closest&&e.target.closest("#mWhats")){var mp=byId[modalId];if(mp)waOpen(waProductMessage(mp));return;}
+ if(e.target.closest&&e.target.closest("#orderWhatsBtn")){if(cartCount())waOpen(waBagMessage());}
+});
+/* ---------- Offers, reviews, auto-Arabic translation ---------- */
+Object.assign(I18N.en,{"tabOffers":"Offers","tabReviews":"Reviews","offersEyebrow":"Limited Offers","offersTitle":"Special <em>offers.</em>","offersText":"Seasonal savings on signature pieces — sale prices in SAR, applied automatically in your bag.","offersManage":"Offers & discounts","offersManageText":"Create offers in English — Arabic is auto-translated on save if left empty (needs internet; please review). Active offers show on the website with sale prices.","offerTitle":"Offer title (English) *","offerTitleAr":"Offer title (Arabic, auto)","offerDesc":"Description (English)","offerDescAr":"Description (Arabic, auto)","offerProduct":"Product","offerAllProducts":"All products","offerPercent":"Discount %","offerSalePrice":"…or sale price (SAR, single product)","offerBadge":"Badge text","offerStart":"Start date (optional)","offerEnd":"End date (optional)","offerSave":"Save offer","offerErr":"Add a title and a discount % (1–90) or a sale price.","offerSavedToast":"Offer saved — the website is updated ✦","offerDeletedToast":"Offer deleted ✦","offerEndsIn":"Ends in","offerDay":"day","offerDays":"days","offerToday":"Ends today","reviewsEyebrow":"Customer Reviews","reviewsTitle":"Loved in <em>real homes.</em>","reviewsAverage":"Average {avg} / 5 from {count} reviews","reviewsManage":"Customer reviews","reviewsManageText":"Approve client reviews before they show on the website. Add or edit reviews in English — Arabic auto-translates on save if empty.","reviewWrite":"Write a review","reviewName":"Your name *","reviewRating":"Rating *","reviewProduct":"Product (optional)","reviewText":"Your review *","reviewTextAr":"Review (Arabic, auto)","reviewSend":"Send review","reviewSave":"Save review","reviewErr":"Please add your name and your review.","reviewPendingOk":"Thank you — your review was received and will appear after approval ✦","reviewSavedToast":"Review saved ✦","reviewDeletedToast":"Review deleted ✦","reviewApprove":"Approve","reviewHide":"Hide","reviewPending":"Pending","autoTranslate":"Auto-translate to Arabic","translating":"Translating to Arabic…","translatedOk":"Arabic auto-translated — please review before publishing.","translateFail":"Auto-translation failed — check your internet connection, or type the Arabic manually.","designTitleAr":"Design title (Arabic, auto)","summaryAr":"Summary (Arabic, auto)","prodNameAr":"Product name (Arabic, auto)","prodDesc":"Description (English)","prodDescAr":"Description (Arabic, auto)"});
+Object.assign(I18N.ar,{"tabOffers":"العروض","tabReviews":"التقييمات","offersEyebrow":"عروض محدودة","offersTitle":"عروض <em>خاصة.</em>","offersText":"توفير موسمي على القطع المميزة — أسعار مخفضة بالريال السعودي تُطبق تلقائياً في حقيبتك.","offersManage":"العروض والخصومات","offersManageText":"أنشئ العروض بالإنجليزية — تُترجم العربية تلقائياً عند الحفظ إذا تُركت فارغة (تحتاج إنترنت؛ يرجى المراجعة).","offerTitle":"عنوان العرض (بالإنجليزية) *","offerTitleAr":"عنوان العرض (بالعربية، تلقائي)","offerDesc":"الوصف (بالإنجليزية)","offerDescAr":"الوصف (بالعربية، تلقائي)","offerProduct":"المنتج","offerAllProducts":"كل المنتجات","offerPercent":"نسبة الخصم %","offerSalePrice":"…أو سعر البيع (SAR، لمنتج واحد)","offerBadge":"نص الشارة","offerStart":"تاريخ البدء (اختياري)","offerEnd":"تاريخ الانتهاء (اختياري)","offerSave":"حفظ العرض","offerErr":"أضف عنواناً ونسبة خصم (1–90) أو سعر بيع.","offerSavedToast":"تم حفظ العرض — الموقع محدّث ✦","offerDeletedToast":"تم حذف العرض ✦","offerEndsIn":"ينتهي خلال","offerDay":"يوم","offerDays":"أيام","offerToday":"ينتهي اليوم","reviewsEyebrow":"تقييمات العملاء","reviewsTitle":"محبوبة في <em>بيوت حقيقية.</em>","reviewsAverage":"المتوسط {avg} / 5 من {count} تقييم","reviewsManage":"تقييمات العملاء","reviewsManageText":"اعتمد تقييمات العملاء قبل ظهورها في الموقع. أضف أو عدّل بالإنجليزية — تُترجم العربية تلقائياً عند الحفظ إذا كانت فارغة.","reviewWrite":"اكتب تقييماً","reviewName":"اسمك *","reviewRating":"التقييم *","reviewProduct":"المنتج (اختياري)","reviewText":"تقييمك *","reviewTextAr":"التقييم (بالعربية، تلقائي)","reviewSend":"إرسال التقييم","reviewSave":"حفظ التقييم","reviewErr":"يرجى إضافة اسمك وتقييمك.","reviewPendingOk":"شكراً — استلمنا تقييمك وسيظهر بعد الاعتماد ✦","reviewSavedToast":"تم حفظ التقييم ✦","reviewDeletedToast":"تم حذف التقييم ✦","reviewApprove":"اعتماد","reviewHide":"إخفاء","reviewPending":"قيد المراجعة","autoTranslate":"ترجمة تلقائية إلى العربية","translating":"جارٍ الترجمة إلى العربية…","translatedOk":"تمت الترجمة التلقائية — يرجى المراجعة قبل النشر.","translateFail":"فشلت الترجمة التلقائية — تحقق من الإنترنت أو اكتب العربية يدوياً.","designTitleAr":"عنوان التصميم (بالعربية، تلقائي)","summaryAr":"الملخص (بالعربية، تلقائي)","prodNameAr":"اسم المنتج (بالعربية، تلقائي)","prodDesc":"الوصف (بالإنجليزية)","prodDescAr":"الوصف (بالعربية، تلقائي)"});
+var OFFERS=[];
+try{var _of=JSON.parse(localStorage.getItem("aqiq-offers-v1")||"[]");if(Array.isArray(_of))OFFERS=_of.filter(function(o){return o&&o.id&&o.title;});}catch(e){}
+function saveOffers(){try{localStorage.setItem("aqiq-offers-v1",JSON.stringify(OFFERS));}catch(e){}}
+var DEFAULT_REVIEWS=[
+ {id:"sample-review-1",name:"Sara A.",rating:5,productId:"sunday-sofa",text:"The Sunday Sofa changed our living room — deep, comfortable and beautifully finished. Delivery was white-glove from start to finish.",textAr:"غيّرت أريكة الأحد غرفة معيشتنا — عميقة ومريحة وبتشطيب جميل. كان التوصيل فاخراً من البداية إلى النهاية.",status:"published",sample:true},
+ {id:"sample-review-2",name:"Mohammed K.",rating:5,productId:"slow-morning-bed",text:"Excellent craftsmanship and the 3D preview helped us choose with confidence. Highly recommended.",textAr:"حرفية ممتازة والمعاينة ثلاثية الأبعاد ساعدتنا على الاختيار بثقة. أنصح بهم بشدة.",status:"published",sample:true},
+ {id:"sample-review-3",name:"Layla R.",rating:4,productId:"",text:"Elegant designs and a calm, professional team. Our dining room finally feels complete.",textAr:"تصاميم أنيقة وفريق هادئ ومحترف. أصبحت غرفة الطعام لدينا مكتملة أخيراً.",status:"published",sample:true}];
+var REVIEWS=JSON.parse(JSON.stringify(DEFAULT_REVIEWS));
+try{var _rv=JSON.parse(localStorage.getItem("aqiq-reviews-v1")||"null");if(Array.isArray(_rv))REVIEWS=_rv.filter(function(r){return r&&r.id&&r.name&&r.text;});}catch(e){}
+function saveReviews(){try{localStorage.setItem("aqiq-reviews-v1",JSON.stringify(REVIEWS));}catch(e){}}
+function offerActiveNow(o){
+ if(!o||o.active===false)return false;
+ var now=new Date();now.setHours(0,0,0,0);
+ if(o.start&&new Date(o.start+"T00:00:00")>now)return false;
+ if(o.end&&new Date(o.end+"T23:59:59")<new Date())return false;
+ return true;
+}
+function offerFor(p){
+ var best=null,bestPrice=p.price;
+ OFFERS.forEach(function(o){
+  if(!offerActiveNow(o))return;
+  if(o.productId&&o.productId!=="all"&&o.productId!==p.id)return;
+  var price=o.salePrice&&o.productId===p.id?Math.round(o.salePrice):Math.round(p.price*(100-(+o.percent||0))/100);
+  if(price>0&&price<bestPrice){bestPrice=price;best=o;}
+ });
+ return best?{offer:best,price:bestPrice,percent:Math.round((1-bestPrice/p.price)*100)}:null;
+}
+function salePrice(p){var o=offerFor(p);return o?o.price:Math.round(p.price);}
+function priceHtml(p){
+ var o=offerFor(p);
+ if(!o)return money(p.price);
+ var badge=o.offer.badge||(o.percent+"% OFF");
+ return '<span class="was">'+money(p.price)+'</span>'+money(o.price)+'<span class="off-badge">'+esc(badge)+'</span>';
+}
+function prodName(p){return LANG==="ar"&&p.nameAr?p.nameAr:p.name;}
+function offerTitleOf(o){return LANG==="ar"&&o.titleAr?o.titleAr:o.title;}
+function offerDescOf(o){return LANG==="ar"&&o.descAr?o.descAr:(o.desc||"");}
+function offerCountdown(o){
+ if(!o.end)return "";
+ var ms=new Date(o.end+"T23:59:59")-new Date();
+ if(ms<0)return "";
+ var days=Math.ceil(ms/86400000);
+ return days<=1?t("offerToday"):t("offerEndsIn")+" "+days+" "+t("offerDays");
+}
+function renderOffers(){
+ var sec=document.getElementById("offers"),grid=document.getElementById("offersGrid");
+ if(!sec||!grid)return;
+ var list=OFFERS.filter(offerActiveNow);
+ sec.hidden=!list.length;
+ grid.innerHTML=list.map(function(o){
+  var prod=o.productId&&o.productId!=="all"&&typeof byId!=="undefined"?byId[o.productId]:null;
+  var badge=o.badge||(o.percent?o.percent+"% OFF":"");
+  return '<article class="offer-card"><span class="offer-badge">'+esc(badge)+'</span><h3>'+esc(offerTitleOf(o))+'</h3>'+
+   (offerDescOf(o)?'<p>'+esc(offerDescOf(o))+'</p>':'')+
+   (prod?'<p class="price">'+esc(prodName(prod))+' · '+priceHtml(prod)+'</p>':'<p>'+esc(t("offerAllProducts"))+'</p>')+
+   (offerCountdown(o)?'<p class="offer-count">⏳ '+esc(offerCountdown(o))+'</p>':'')+'</article>';
+ }).join("");
+}
+function starsHtml(n){var s="";for(var i=1;i<=5;i++)s+=i<=Math.round(n)?"★":"☆";return '<span class="review-stars" aria-label="'+n+'/5">'+s+'</span>';}
+function renderReviews(){
+ var badge0=document.getElementById("revBadge");
+ if(badge0){var pend0=REVIEWS.filter(function(r){return r.status==="pending";}).length;badge0.textContent=pend0;badge0.hidden=!pend0;}
+ var grid=document.getElementById("reviewsGrid");if(!grid)return;
+ var list=REVIEWS.filter(function(r){return r.status==="published";});
+ var avg=list.length?(list.reduce(function(s,r){return s+(+r.rating||0);},0)/list.length):0;
+ var avgEl=document.getElementById("reviewsAverage");
+ if(avgEl)avgEl.textContent=list.length?t("reviewsAverage").replace("{avg}",avg.toFixed(1)).replace("{count}",list.length):"";
+ grid.innerHTML=list.map(function(r){
+  var prod=r.productId&&typeof byId!=="undefined"?byId[r.productId]:null;
+  return '<article class="review-card">'+starsHtml(+r.rating||5)+'<h3>'+esc(r.name)+'</h3><p>'+esc(LANG==="ar"&&r.textAr?r.textAr:r.text)+'</p>'+
+   (prod?'<p class="meta">'+esc(prodName(prod))+'</p>':'')+'</article>';
+ }).join("");
+ var sel=document.getElementById("revProduct");
+ if(sel&&typeof PRODUCTS!=="undefined"){var cur=sel.value;
+  sel.innerHTML='<option value="">—</option>'+PRODUCTS.filter(function(p){return !p.hidden;}).map(function(p){return '<option value="'+esc(p.id)+'">'+esc(prodName(p))+'</option>';}).join("");
+  sel.value=cur;}
+ var badge=document.getElementById("revBadge");
+ if(badge){var pend=REVIEWS.filter(function(r){return r.status==="pending";}).length;badge.textContent=pend;badge.hidden=!pend;}
+}
+var editingOfferId=null,editingReviewId=null;
+function populateOfferReviewSelects(){
+ [["offerProduct",true],["admRevProduct",false]].forEach(function(pair){
+  var sel=document.getElementById(pair[0]);if(!sel||typeof PRODUCTS==="undefined")return;
+  var cur=sel.value;
+  sel.innerHTML=(pair[1]?'<option value="all">'+esc(t("offerAllProducts"))+'</option>':'<option value="">—</option>')+
+   PRODUCTS.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(prodName(p))+'</option>';}).join("");
+  if(cur)sel.value=cur;
+ });
+}
+function renderOfferAdmin(){
+ var box=document.getElementById("offerList");if(!box)return;
+ populateOfferReviewSelects();
+ box.innerHTML=OFFERS.length?OFFERS.map(function(o){
+  var prod=o.productId&&o.productId!=="all"&&byId[o.productId]?prodName(byId[o.productId]):t("offerAllProducts");
+  return '<div class="dash-row"><div><h4>'+esc(offerTitleOf(o))+'</h4><p class="meta">'+esc(prod)+' · '+esc(o.badge||((o.percent||"")+"% OFF"))+' · '+esc(offerActiveNow(o)?"Active":"Inactive")+(o.end?" · → "+esc(o.end):"")+'</p></div>'+
+   '<span class="row-actions"><button class="ctrl-btn" type="button" data-offer-edit="'+esc(o.id)+'">Edit</button>'+
+   '<button class="ctrl-btn" type="button" data-offer-toggle="'+esc(o.id)+'">'+(o.active===false?"Activate":"Deactivate")+'</button>'+
+   '<button class="del-btn" type="button" data-offer-delete="'+esc(o.id)+'">'+esc(t("delete"))+'</button></span></div>';
+ }).join(""):'<div class="empty"><span class="serif">'+esc(t("offersManage"))+'</span></div>';
+}
+function renderReviewAdmin(){
+ var box=document.getElementById("reviewAdminList");if(!box)return;
+ populateOfferReviewSelects();renderReviews();
+ box.innerHTML=REVIEWS.length?REVIEWS.map(function(r){
+  return '<div class="dash-row"><div>'+starsHtml(+r.rating||5)+'<h4>'+esc(r.name)+'</h4><p class="meta">'+esc(r.status)+(r.sample?" · sample":"")+'</p><p>'+esc(LANG==="ar"&&r.textAr?r.textAr:r.text)+'</p></div>'+
+   '<span class="row-actions">'+(r.status!=="published"?'<button class="ctrl-btn" type="button" data-review-approve="'+esc(r.id)+'">'+esc(t("reviewApprove"))+'</button>':'<button class="ctrl-btn" type="button" data-review-hide="'+esc(r.id)+'">'+esc(t("reviewHide"))+'</button>')+
+   '<button class="ctrl-btn" type="button" data-review-edit="'+esc(r.id)+'">Edit</button>'+
+   '<button class="del-btn" type="button" data-review-delete="'+esc(r.id)+'">'+esc(t("delete"))+'</button></span></div>';
+ }).join(""):'<div class="empty"><span class="serif">'+esc(t("reviewsManage"))+'</span></div>';
+}
+function refreshOffersReviews(){
+ saveOffers();saveReviews();renderOffers();renderReviews();renderOfferAdmin();renderReviewAdmin();
+ if(typeof renderGrid==="function")renderGrid();
+ if(typeof renderCart==="function")renderCart();
+}
+/* Auto-translate EN -> AR (MyMemory free API, cached) */
+var TRANSLATE_CACHE={};
+try{TRANSLATE_CACHE=JSON.parse(localStorage.getItem("aqiq-translate-cache-v1")||"{}")||{};}catch(e){}
+function translateEnAr(text){
+ text=String(text||"").trim();
+ if(!text)return Promise.resolve("");
+ if(TRANSLATE_CACHE[text])return Promise.resolve(TRANSLATE_CACHE[text]);
+ var url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(text.slice(0,500))+"&langpair=en|ar";
+ return fetch(url).then(function(r){if(!r.ok)throw new Error("translate");return r.json();}).then(function(data){
+  var out=data&&data.responseData&&data.responseData.translatedText;
+  if(!out||/QUERY LENGTH LIMIT|INVALID|NO QUERY/i.test(out))throw new Error("translate");
+  TRANSLATE_CACHE[text]=out;
+  try{localStorage.setItem("aqiq-translate-cache-v1",JSON.stringify(TRANSLATE_CACHE));}catch(e){}
+  return out;
+ });
+}
+function setTranslateStatus(scope,msg){
+ var el=scope?scope.querySelector("[data-translate-status]"):null;
+ if(!el)el=document.querySelector("[data-translate-status]");
+ if(el)el.textContent=msg||"";
+}
+function autoFillArabic(pairs,scope,force){
+ /* pairs: [[enText, arElement], ...] — fills empty AR (or all when force) */
+ var jobs=pairs.filter(function(pr){return pr[0]&&pr[1]&&(force||!pr[1].value.trim());});
+ if(!jobs.length)return Promise.resolve(true);
+ setTranslateStatus(scope,t("translating"));
+ return Promise.all(jobs.map(function(pr){
+  return translateEnAr(pr[0]).then(function(ar){if(ar)pr[1].value=ar;return true;}).catch(function(){return false;});
+ })).then(function(results){
+  var ok=results.every(Boolean);
+  setTranslateStatus(scope,ok?t("translatedOk"):t("translateFail"));
+  return ok;
+ });
+}
+document.addEventListener("click",function(e){
+ var btn=e.target.closest?e.target.closest("[data-auto-translate]"):null;
+ if(!btn)return;
+ var scope=btn.closest("form")||btn.closest("[role=tabpanel]")||document;
+ var pairs=btn.dataset.autoTranslate.split(",").map(function(pair){
+  var ids=pair.split(":");
+  var src=document.getElementById(ids[0]),dst=document.getElementById(ids[1]);
+  return [src?src.value.trim():"",dst];
+ });
+ autoFillArabic(pairs,scope,true);
+});
+
+function catName(c){return catLabelFor("furniture",c);}
 function badgeName(b){return LANG==="ar"?(BADGE_AR[b]||b):b;}
-function detailOf(p){if(LANG==="ar"&&AR_PRODUCTS[p.id])return AR_PRODUCTS[p.id].detail;return p.detail||t("customDetail");}
-function descOf(p){if(LANG==="ar"&&AR_PRODUCTS[p.id])return AR_PRODUCTS[p.id].desc;return p.description||t("customDesc");}
+function detailOf(p){if(LANG==="ar"&&p.detailAr)return p.detailAr;if(LANG==="ar"&&AR_PRODUCTS[p.id])return AR_PRODUCTS[p.id].detail;return p.detail||t("customDetail");}
+function descOf(p){if(LANG==="ar"&&p.descAr)return p.descAr;if(LANG==="ar"&&AR_PRODUCTS[p.id])return AR_PRODUCTS[p.id].desc;return p.desc||p.description||"";}
 var DEFAULT_PRODUCTS=JSON.parse(JSON.stringify(PRODUCTS));
 function saveProducts(){try{localStorage.setItem("aqiq-products-v1",JSON.stringify(PRODUCTS));}catch(e){}}
 (function loadProducts(){try{var raw=localStorage.getItem("aqiq-products-v1");if(!raw)return;var arr=JSON.parse(raw);
@@ -58,25 +369,25 @@ var filter="All",query="",cart={},modalId=null;
 var grid=aqiqEl("grid"),resultLine=aqiqEl("resultLine");
 function renderGrid(){
   grid.setAttribute("aria-busy","false");
-  var list=PRODUCTS.filter(function(p){return !p.hidden&&(filter==="All"||p.category===filter)&&(p.name+" "+p.category+" "+catName(p.category)+" "+(p.detail||"")+" "+(p.description||"")+" "+detailOf(p)+" "+descOf(p)).toLowerCase().indexOf(query)>-1;});
+  var list=PRODUCTS.filter(function(p){return !p.hidden&&(filter==="All"||slugCat(p.category)===filter)&&(p.name+" "+p.category+" "+catName(p.category)+" "+(findCat("furniture",p.category)?findCat("furniture",p.category).en+" "+findCat("furniture",p.category).ar:"")+" "+(p.detail||"")+" "+(p.description||"")+" "+detailOf(p)+" "+descOf(p)).toLowerCase().indexOf(query)>-1;});
   resultLine.textContent=list.length+" "+(list.length===1?t("piece"):t("pieces"))+(filter!=="All"?" · "+catName(filter):"")+(query?" · \u201C"+query+"\u201D":"");
   if(!list.length){grid.innerHTML='<div class="empty"><span class="empty-ic" aria-hidden="true">✦</span><span class="serif">'+esc(t("emptyTitle"))+'</span>'+esc(t("emptyText"))+'<br><button class="ctrl-btn empty-action" type="button" data-clear-collection>'+esc(t("clearFilters"))+'</button></div>';return;}
   grid.innerHTML=list.map(function(p,i){
     return '<article class="card" data-reveal style="--d:'+((i%4)*100)+'ms"><button class="ph" data-preview="'+esc(p.id)+'" aria-label="'+esc(t("preview"))+' '+esc(p.name)+'"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;assets/sofa.jpg&quot;">'+(p.badge?'<span class="badge">'+esc(badgeName(p.badge))+'</span>':'')+(hasModel3d(p)?'<span class="badge-3d">3D</span>':'')+'</button>'+
     '<div class="body"><span class="cat-name">'+esc(catName(p.category))+'</span><h3>'+esc(p.name)+'</h3><p class="detail">'+esc(detailOf(p))+'</p><p class="desc">'+esc(descOf(p))+'</p>'+
-    '<div class="foot"><span class="price">'+money(p.price)+'</span>'+(hasModel3d(p)?'<button class="view3d-btn" type="button" data-view3d-product="'+esc(p.id)+'">'+esc(t("view3d"))+'</button>':'')+'<button class="add-btn" data-add="'+esc(p.id)+'">'+esc(t("addBag"))+'</button></div></div></article>';
+    '<div class="foot"><span class="price">'+priceHtml(p)+'</span>'+(hasModel3d(p)?'<button class="view3d-btn" type="button" data-view3d-product="'+esc(p.id)+'">'+esc(t("view3d"))+'</button>':'')+'<button class="add-btn" data-add="'+esc(p.id)+'">'+esc(t("addBag"))+'</button></div><div class="wa-row"><button class="wa-btn" type="button" data-whats-product="'+esc(p.id)+'"><span aria-hidden="true">✆</span> '+esc(t("orderWhats"))+'</button></div></div></article>';
   }).join("");
   observeReveals(grid);
 }
-function setFilter(f){filter=f;document.querySelectorAll(".chip[data-filter]").forEach(function(c){var on=c.dataset.filter===f;c.classList.toggle("active",on);c.setAttribute("aria-pressed",String(on));});renderGrid();}
-document.querySelectorAll(".chip[data-filter]").forEach(function(c){c.addEventListener("click",function(){setFilter(c.dataset.filter);});});
+function setFilter(f){filter=f==="All"?"All":slugCat(f);document.querySelectorAll(".chip[data-filter]").forEach(function(c){var on=c.dataset.filter===f;c.classList.toggle("active",on);c.setAttribute("aria-pressed",String(on));});renderGrid();}
+document.addEventListener("click",function(e){var c=e.target.closest?e.target.closest(".chip[data-filter]"):null;if(c)setFilter(c.dataset.filter);});
 aqiqEl("search").addEventListener("input",function(e){query=e.target.value.trim().toLowerCase();renderGrid();});
 document.querySelectorAll("[data-goto]").forEach(function(el){el.addEventListener("click",function(){setFilter(el.dataset.goto);aqiqEl("collection").scrollIntoView({behavior:"smooth"});});});
 var toastTimer;
 function toast(html){var t=aqiqEl("toast");t.innerHTML='<span class="toast-ic" aria-hidden="true">✦</span><span>'+html+'</span>';t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
 var drawer=aqiqEl("drawer"),scrim=aqiqEl("scrim");
 function cartCount(){return Object.keys(cart).reduce(function(s,k){return s+cart[k];},0);}
-function cartTotal(){return Object.keys(cart).reduce(function(s,k){return s+byId[k].price*cart[k];},0);}
+function cartTotal(){return Object.keys(cart).reduce(function(sum,id){var p=byId[id];return p?sum+salePrice(p)*cart[id]:sum;},0);}
 function renderCart(){
   var n=cartCount();
   var bc=aqiqEl("bagCount");if(bc.textContent!=String(n)){bc.textContent=n;bc.classList.remove("pop");void bc.offsetWidth;bc.classList.add("pop");}
@@ -84,9 +395,9 @@ function renderCart(){
   var box=aqiqEl("drawerItems");
   if(!n){box.innerHTML='<div class="drawer-empty"><span class="serif">'+esc(t("bagEmptyTitle"))+'</span>'+esc(t("bagEmptyText"))+'<br><button class="ctrl-btn empty-action" type="button" data-browse-collection>'+esc(t("browseCollection"))+'</button></div>';}
   else{box.innerHTML=Object.keys(cart).map(function(id){var p=byId[id],q=cart[id];
-    return '<div class="cart-item"><img src="'+esc(p.image)+'" width="76" height="92" loading="lazy" decoding="async" alt="'+esc(p.name)+'" onerror="this.onerror=null;this.src=&quot;assets/sofa.jpg&quot;"><div><h4>'+esc(p.name)+'</h4><p class="unit">'+esc(catName(p.category))+' · '+money(p.price)+' '+esc(t("each"))+'</p>'+
+    return '<div class="cart-item"><img src="'+esc(p.image)+'" width="76" height="92" loading="lazy" decoding="async" alt="'+esc(p.name)+'" onerror="this.onerror=null;this.src=&quot;assets/sofa.jpg&quot;"><div><h4>'+esc(p.name)+'</h4><p class="unit">'+esc(catName(p.category))+' · '+priceHtml(p)+' '+esc(t("each"))+'</p>'+
     '<span class="qty"><button data-dec="'+id+'" aria-label="Decrease quantity">−</button><span>'+q+'</span><button data-inc="'+id+'" aria-label="Increase quantity">+</button></span><br>'+
-    '<button class="remove" data-remove="'+esc(id)+'">'+esc(t("remove"))+'</button></div><div class="line-price">'+money(p.price*q)+'</div></div>';}).join("");}
+    '<button class="remove" data-remove="'+esc(id)+'">'+esc(t("remove"))+'</button></div><div class="line-price">'+money(salePrice(p)*q)+'</div></div>';}).join("");}
   aqiqEl("subtotal").textContent=money(cartTotal());
   aqiqEl("drawerFoot").style.display=n?"":"none";
 }
@@ -106,7 +417,7 @@ document.addEventListener("click",function(e){
 });
 aqiqEl("checkoutBtn").addEventListener("click",function(){
   if(!cartCount())return;
-  var lines=Object.keys(cart).map(function(id){var p=byId[id];return "• "+p.name+" × "+cart[id]+" — "+money(p.price*cart[id]);});
+  var lines=Object.keys(cart).map(function(id){var p=byId[id];return "• "+prodName(p)+" × "+cart[id]+" — "+money(salePrice(p)*cart[id]);});
   var body="Hello AQIQ,\n\nI would like to request these pieces:\n\n"+lines.join("\n")+"\n\nSubtotal: "+money(cartTotal())+"\n\nPlease confirm availability and delivery.\n\nThank you.";
   window.location.href="mailto:hello@aqiq.example?subject="+encodeURIComponent("AQIQ — piece request ("+money(cartTotal())+")")+"&body="+encodeURIComponent(body);
   toast(t("conciergeToast"));
@@ -115,10 +426,10 @@ var modal=aqiqEl("modal");
 function openModal(id){var p=byId[id];if(!p)return;rememberFocus("modal",modal);modalId=id;
   var img=aqiqEl("mImg");img.src=p.image;img.alt=p.name;
   aqiqEl("mCat").textContent=catName(p.category)+(p.badge?" · "+badgeName(p.badge):"");
-  aqiqEl("mName").textContent=p.name;
+  aqiqEl("mName").textContent=prodName(p);
   aqiqEl("mDetail").textContent=detailOf(p);
   aqiqEl("mDesc").textContent=descOf(p);
-  aqiqEl("mPrice").textContent=money(p.price);
+  aqiqEl("mPrice").innerHTML=priceHtml(p);
   aqiqEl("mView3d").hidden=!hasModel3d(p);
   modal.classList.add("open");scrim.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";aqiqEl("closeModal").focus({preventScroll:true});}
 function closeModal(){var was=modal.classList.contains("open");modal.classList.remove("open");modal.setAttribute("aria-hidden","true");if(!drawer.classList.contains("open")&&!aqiqEl("legalModal").classList.contains("open")){scrim.classList.remove("open");document.body.style.overflow="";}if(was)restoreFocus("modal");}
@@ -153,9 +464,10 @@ function modelMetaText(model){
   return parts.filter(Boolean).join(" · ");
 }
 function backdropForRoom(room){
-  if(room==="Bedroom")return "Bedroom";
-  if(room==="Kitchen"||room==="Dining")return "Kitchen";
-  if(room==="Office")return "Office";
+  var r=slugCat(room);
+  if(r==="bedroom")return "Bedroom";
+  if(r==="kitchen"||r==="dining")return "Kitchen";
+  if(r==="office")return "Office";
   return "Living";
 }
 
@@ -872,7 +1184,7 @@ function saveDesigns(){try{localStorage.setItem("aqiq-designs-v1",JSON.stringify
 (function loadDesigns(){try{var raw=localStorage.getItem("aqiq-designs-v1");if(!raw)return;var arr=JSON.parse(raw);
  if(Array.isArray(arr)&&arr.every(function(d){return d&&d.id&&d.title&&Array.isArray(d.images)&&d.images.length;}))DESIGNS=arr;}catch(e){}})();
 function designById(id){for(var i=0;i<DESIGNS.length;i++)if(DESIGNS[i].id===id)return DESIGNS[i];return null;}
-function roomName(r){return t(String(r||"Living").toLowerCase());}
+function roomName(r){return catLabelFor("designs",r||"living");}
 function designTitleOf(d){return (LANG==="ar"&&d.titleAr)?d.titleAr:d.title;}
 function designSummaryOf(d){return (LANG==="ar"&&d.summaryAr)?d.summaryAr:(d.summary||"");}
 function renderCount(d){return d.images.length+" "+(d.images.length===1?t("render"):t("renders"));}
@@ -880,7 +1192,7 @@ var designFilter="All";
 function renderDesigns(){
   var grid=aqiqEl("designGrid");if(!grid)return;
   grid.setAttribute("aria-busy","false");
-  var list=DESIGNS.filter(function(d){return !d.hidden&&(designFilter==="All"||d.room===designFilter);});
+  var list=DESIGNS.filter(function(d){return !d.hidden&&(designFilter==="All"||slugCat(d.room)===designFilter);});
   aqiqEl("designResult").textContent=list.length+" "+(list.length===1?t("design"):t("designs"))+" · "+(designFilter==="All"?t("allDesigns"):roomName(designFilter));
   if(!list.length){grid.innerHTML='<div class="empty"><span class="empty-ic" aria-hidden="true">✦</span><span class="serif">'+esc(t("noDesignsTitle"))+'</span>'+esc(t("noDesignsText"))+'<br><button class="ctrl-btn empty-action" type="button" data-clear-designs>'+esc(t("viewAllDesigns"))+'</button></div>';return;}
   grid.innerHTML=list.map(function(d,i){
@@ -893,12 +1205,10 @@ function renderDesigns(){
   }).join("");
   if(typeof observeReveals==="function")observeReveals(grid);
 }
-document.querySelectorAll("[data-design-filter]").forEach(function(c){
-  c.addEventListener("click",function(){
-    designFilter=c.dataset.designFilter;
-    document.querySelectorAll("[data-design-filter]").forEach(function(x){x.classList.toggle("active",x===c);x.setAttribute("aria-pressed",String(x===c));});
-    renderDesigns();
-  });
+document.addEventListener("click",function(e){
+  var c=e.target.closest?e.target.closest("[data-design-filter]"):null;if(!c)return;
+  designFilter=c.dataset.designFilter==="All"?"All":slugCat(c.dataset.designFilter);
+  renderFilterTabs();renderDesigns();
 });
 /* lightbox preview */
 var lightbox=aqiqEl("lightbox"),lbDesign=null,lbIndex=0;
@@ -1080,6 +1390,8 @@ aqiqEl("designForm").addEventListener("submit",async function(e){
   if(!images.length)images=[{Living:window.__AQIQ_ASSETS.i3,Bedroom:window.__AQIQ_ASSETS.i2,Kitchen:window.__AQIQ_ASSETS.i1,Office:window.__AQIQ_ASSETS.i8}[room]||window.__AQIQ_ASSETS.i3];
   if(images.length>12){err.textContent=t("errTooMany");return;}
   err.textContent="";
+  await autoFillArabic([[title,aqiqEl("designTitleAr")],[summary,aqiqEl("designSummaryAr")]],this,false);
+  var titleAr=aqiqEl("designTitleAr").value.trim(),summaryAr=aqiqEl("designSummaryAr").value.trim();
   var designBtn=aqiqEl("designSubmit");
   designBtn.disabled=true;designBtn.textContent=t("saving");
   var wasEditing=!!editingDesignId,savedTitle=title;
@@ -1094,11 +1406,9 @@ aqiqEl("designForm").addEventListener("submit",async function(e){
   var ok=commitDesigns(function(){
     if(editingDesignId){
       var d=designById(editingDesignId);if(!d)return;
-      if(editingOriginal&&title!==editingOriginal.title){delete d.titleAr;}
-      if(editingOriginal&&summary!==editingOriginal.summary){delete d.summaryAr;}
-      d.title=title;d.room=room;d.summary=summary;d.images=images;d.hidden=hidden;d.model3d=modelToSave;
+      d.title=title;d.titleAr=titleAr;d.room=room;d.summary=summary;d.summaryAr=summaryAr;d.images=images;d.hidden=hidden;d.model3d=modelToSave;
     }else{
-      DESIGNS.unshift({id:newDesignId,title:title,room:room,summary:summary,images:images,hidden:hidden,custom:true,model3d:modelToSave});
+      DESIGNS.unshift({id:newDesignId,title:title,titleAr:titleAr,room:room,summary:summary,summaryAr:summaryAr,images:images,hidden:hidden,custom:true,model3d:modelToSave});
     }
   });
   designBtn.disabled=false;
@@ -1133,8 +1443,10 @@ aqiqEl("designList").addEventListener("click",function(e){
     editingDesignId=d.id;
     editingOriginal={title:d.title,summary:d.summary||""};
     aqiqEl("designTitle").value=d.title;
-    aqiqEl("designRoom").value=d.room;
+    populateCategorySelects();aqiqEl("designRoom").value=slugCat(d.room);
+    aqiqEl("designTitleAr").value=d.titleAr||"";
     aqiqEl("designSummary").value=d.summary||"";
+    aqiqEl("designSummaryAr").value=d.summaryAr||"";
     aqiqEl("designStatus").value=d.hidden?"hidden":"published";
     pendingImages=d.images.filter(function(src){return !/^https?:\/\//i.test(src);});
     aqiqEl("designUrls").value=d.images.filter(function(src){return /^https?:\/\//i.test(src);}).join("\n");
@@ -1505,7 +1817,7 @@ function applyLang(lang,persist){
   aqiqEl("dashBtn").setAttribute("aria-label",LANG==="ar"?"دخول لوحة التحكم":"Dashboard login");
   applyTheme(THEME,false);
   if(typeof updateSlideCaption==="function")updateSlideCaption();
-  buildMarquee();renderGrid();renderCart();
+  buildMarquee();renderFilterTabs();populateCategorySelects();renderCategoryManager();renderOffers();renderReviews();renderOfferAdmin();renderReviewAdmin();renderGrid();renderCart();
   renderDesigns();renderInquiries();applyContact();
   refreshViewerLang();renderPendingModel("design");renderPendingModel("product");
   if(lbDesign)renderLightbox();
@@ -1802,7 +2114,7 @@ function applyPermissions(){
 function switchDashTab(which){
   var me=currentUser();
   if(!me)return;
-  var adminOnly={main:1,employees:1,content:1};
+  var adminOnly={main:1,employees:1,content:1,categories:1,offers:1,reviews:1};
   if(adminOnly[which]&&me.role!=="admin")which="mail";
   document.querySelectorAll("[data-dash-tab]").forEach(function(x){
     var on=x.dataset.dashTab===which;
@@ -1810,11 +2122,17 @@ function switchDashTab(which){
     x.setAttribute("aria-selected",String(on));
   });
   aqiqEl("dashMainPanel").hidden=which!=="main";
+  aqiqEl("dashCategoriesPanel").hidden=which!=="categories";
+  aqiqEl("dashOffersPanel").hidden=which!=="offers";
+  aqiqEl("dashReviewsPanel").hidden=which!=="reviews";
   aqiqEl("dashInqPanel").hidden=which!=="inquiries";
   aqiqEl("dashMailPanel").hidden=which!=="mail";
   aqiqEl("dashEmployeesPanel").hidden=which!=="employees";
   aqiqEl("dashContentPanel").hidden=which!=="content";
   if(which==="content"){renderSiteTextFields();fillContactForm();}
+  if(which==="categories")renderCategoryManager();
+  if(which==="offers")renderOfferAdmin();
+  if(which==="reviews")renderReviewAdmin();
   if(which==="inquiries")renderInquiries();
   if(which==="mail")renderMail();
   if(which==="employees")renderEmployees();
@@ -2089,7 +2407,7 @@ function renderDashboardStats(){
 }
 function renderDashboard(){
   applyPermissions();
-  renderDashboardStats();renderInquiries();renderMail();
+  renderDashboardStats();renderInquiries();renderMail();populateCategorySelects();renderCategoryManager();renderOfferAdmin();renderReviewAdmin();
   if(isAdminUser()){renderDesignList();renderEmployees();}else{return;}
   aqiqEl("dashList").innerHTML=!PRODUCTS.length?'<div class="empty"><span class="empty-ic" aria-hidden="true">✦</span><span class="serif">'+esc(t("emptyTitle"))+'</span>'+esc(t("addProductText"))+'</div>':PRODUCTS.map(function(p){
     return '<div class="dash-row'+(p.hidden?" is-hidden":"")+'">'+
@@ -2131,7 +2449,8 @@ aqiqEl("addForm").addEventListener("submit",async function(e){e.preventDefault()
   if(pendingProductModel&&pendingProductModel.file){
     productModel=await storeModelFile("product-"+newProductId,pendingProductModel.file);
   }
-  PRODUCTS.push({id:newProductId,name:name,category:cat,detail:"",description:"",price:price,
+  await autoFillArabic([[name,aqiqEl("addNameAr")],[aqiqEl("addDesc").value.trim(),aqiqEl("addDescAr")]],this,false);
+  PRODUCTS.push({id:newProductId,name:name,nameAr:aqiqEl("addNameAr").value.trim(),category:cat,detail:"",description:aqiqEl("addDesc").value.trim(),descAr:aqiqEl("addDescAr").value.trim(),price:price,
     image:photo||window.__AQIQ_ASSETS.i0,badge:"",custom:true,hidden:false,model3d:productModel});
   saveProducts();refreshShop();renderDashboard();this.reset();clearPendingModel("product");
   if(addBtn){addBtn.disabled=false;addBtn.textContent=t("addBtn");}
@@ -2175,8 +2494,15 @@ document.querySelectorAll("[data-text-lang]").forEach(function(b){
     aqiqEl("textFieldsAr").hidden=b.dataset.textLang!=="ar";
   });
 });
-aqiqEl("siteTextForm").addEventListener("submit",function(e){
+aqiqEl("siteTextForm").addEventListener("submit",async function(e){
   e.preventDefault();
+  var pairs=[];
+  this.querySelectorAll('[data-text-lang="en"]').forEach(function(enEl){
+    var key=enEl.dataset.textKey,enVal=enEl.value.trim();
+    var arEl=document.querySelector('[data-text-lang="ar"][data-text-key="'+key+'"]');
+    if(arEl&&enVal&&enVal!==I18N.en[key]&&(!arEl.value.trim()||arEl.value.trim()===I18N.ar[key]))pairs.push([enVal,arEl]);
+  });
+  if(pairs.length)await autoFillArabic(pairs,this,true);
   var next={en:{},ar:{}};
   this.querySelectorAll("[data-text-key]").forEach(function(el){
     var lang=el.dataset.textLang,key=el.dataset.textKey,val=el.value.trim();
@@ -2274,7 +2600,7 @@ aqiqEl("contactForm").addEventListener("submit",function(e){
   try{localStorage.setItem("aqiq-contact-v1",JSON.stringify(CONTACT));}catch(err){
     aqiqEl("contactErr").textContent=t("errStorage");return;}
   aqiqEl("contactErr").textContent="";
-  applyContact();
+  applyContact();renderGrid();renderCart();
   toast(t("contactSavedToast"));
 });
 
@@ -2382,12 +2708,7 @@ document.addEventListener("click",function(e){
     setFilter("All");searchEl.focus();return;
   }
   if(e.target.closest("[data-clear-designs]")){
-    designFilter="All";
-    document.querySelectorAll("[data-design-filter]").forEach(function(x){
-      var on=x.dataset.designFilter==="All";
-      x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on));
-    });
-    renderDesigns();return;
+    designFilter="All";renderFilterTabs();renderDesigns();return;
   }
   if(e.target.closest("[data-browse-collection]")){
     closeDrawer();
@@ -2524,3 +2845,113 @@ applyTheme(THEME,false);
 applyLang(LANG,false);
 if(window.__aqiqHydrate)window.__aqiqHydrate();
 if(DASH_PAGE)openDashboard();
+
+/* ---------- Offers & reviews forms ---------- */
+(function(){
+ var offerForm=document.getElementById("offerForm");
+ if(offerForm){
+  offerForm.addEventListener("submit",async function(e){
+   e.preventDefault();
+   var err=document.getElementById("offerErr");
+   var title=document.getElementById("offerTitle").value.trim();
+   var percent=+document.getElementById("offerPercent").value||0;
+   var salePriceVal=+document.getElementById("offerSalePrice").value||0;
+   var productId=document.getElementById("offerProduct").value||"all";
+   if(!title||(!percent&&!salePriceVal)||percent>90){err.textContent=t("offerErr");return;}
+   err.textContent="";
+   await autoFillArabic([[title,document.getElementById("offerTitleAr")],
+    [document.getElementById("offerDesc").value.trim(),document.getElementById("offerDescAr")]],offerForm,false);
+   var data={title:title,titleAr:document.getElementById("offerTitleAr").value.trim(),
+    desc:document.getElementById("offerDesc").value.trim(),descAr:document.getElementById("offerDescAr").value.trim(),
+    productId:productId,percent:percent||null,salePrice:(salePriceVal&&productId!=="all")?salePriceVal:null,
+    badge:document.getElementById("offerBadge").value.trim()||(percent?percent+"% OFF":""),
+    start:document.getElementById("offerStart").value||"",end:document.getElementById("offerEnd").value||"",
+    active:document.getElementById("offerActive").value==="1"};
+   if(editingOfferId){var o=OFFERS.filter(function(x){return x.id===editingOfferId;})[0];if(o)Object.assign(o,data);}
+   else OFFERS.unshift(Object.assign({id:"offer-"+Date.now()},data));
+   editingOfferId=null;offerForm.reset();document.getElementById("offerCancel").hidden=true;
+   refreshOffersReviews();toast(t("offerSavedToast"));
+  });
+  document.getElementById("offerCancel").addEventListener("click",function(){
+   editingOfferId=null;offerForm.reset();this.hidden=true;});
+  document.getElementById("offerList").addEventListener("click",function(e){
+   var edit=e.target.closest("[data-offer-edit]"),tog=e.target.closest("[data-offer-toggle]"),del=e.target.closest("[data-offer-delete]");
+   if(edit){var o=OFFERS.filter(function(x){return x.id===edit.dataset.offerEdit;})[0];if(!o)return;
+    editingOfferId=o.id;populateOfferReviewSelects();
+    document.getElementById("offerTitle").value=o.title;document.getElementById("offerTitleAr").value=o.titleAr||"";
+    document.getElementById("offerDesc").value=o.desc||"";document.getElementById("offerDescAr").value=o.descAr||"";
+    document.getElementById("offerProduct").value=o.productId||"all";
+    document.getElementById("offerPercent").value=o.percent||"";document.getElementById("offerSalePrice").value=o.salePrice||"";
+    document.getElementById("offerBadge").value=o.badge||"";document.getElementById("offerStart").value=o.start||"";
+    document.getElementById("offerEnd").value=o.end||"";document.getElementById("offerActive").value=o.active===false?"0":"1";
+    document.getElementById("offerCancel").hidden=false;offerForm.scrollIntoView({behavior:"smooth"});return;}
+   if(tog){var o2=OFFERS.filter(function(x){return x.id===tog.dataset.offerToggle;})[0];
+    if(o2){o2.active=o2.active===false;refreshOffersReviews();}return;}
+   if(del){OFFERS=OFFERS.filter(function(x){return x.id!==del.dataset.offerDelete;});
+    refreshOffersReviews();toast(t("offerDeletedToast"));}
+  });
+ }
+ var admForm=document.getElementById("reviewAdminForm");
+ if(admForm){
+  admForm.addEventListener("submit",async function(e){
+   e.preventDefault();
+   var err=document.getElementById("admRevErr");
+   var name=document.getElementById("admRevName").value.trim(),text=document.getElementById("admRevText").value.trim();
+   if(!name||!text){err.textContent=t("reviewErr");return;}
+   err.textContent="";
+   await autoFillArabic([[text,document.getElementById("admRevTextAr")]],admForm,false);
+   var data={name:name,rating:+document.getElementById("admRevRating").value||5,
+    productId:document.getElementById("admRevProduct").value||"",text:text,
+    textAr:document.getElementById("admRevTextAr").value.trim(),
+    status:document.getElementById("admRevStatus").value};
+   if(editingReviewId){var r=REVIEWS.filter(function(x){return x.id===editingReviewId;})[0];
+    if(r){Object.assign(r,data);delete r.sample;}}
+   else REVIEWS.unshift(Object.assign({id:"review-"+Date.now()},data));
+   editingReviewId=null;admForm.reset();document.getElementById("admRevCancel").hidden=true;
+   refreshOffersReviews();toast(t("reviewSavedToast"));
+  });
+  document.getElementById("admRevCancel").addEventListener("click",function(){
+   editingReviewId=null;admForm.reset();this.hidden=true;});
+  document.getElementById("reviewAdminList").addEventListener("click",function(e){
+   var ap=e.target.closest("[data-review-approve]"),hi=e.target.closest("[data-review-hide]"),
+       ed=e.target.closest("[data-review-edit]"),del=e.target.closest("[data-review-delete]");
+   function find(id){return REVIEWS.filter(function(x){return x.id===id;})[0];}
+   if(ap){var r=find(ap.dataset.reviewApprove);if(r)r.status="published";refreshOffersReviews();return;}
+   if(hi){var r2=find(hi.dataset.reviewHide);if(r2)r2.status="hidden";refreshOffersReviews();return;}
+   if(ed){var r3=find(ed.dataset.reviewEdit);if(!r3)return;editingReviewId=r3.id;populateOfferReviewSelects();
+    document.getElementById("admRevName").value=r3.name;document.getElementById("admRevRating").value=String(r3.rating||5);
+    document.getElementById("admRevProduct").value=r3.productId||"";document.getElementById("admRevStatus").value=r3.status;
+    document.getElementById("admRevText").value=r3.text;document.getElementById("admRevTextAr").value=r3.textAr||"";
+    document.getElementById("admRevCancel").hidden=false;admForm.scrollIntoView({behavior:"smooth"});return;}
+   if(del){REVIEWS=REVIEWS.filter(function(x){return x.id!==del.dataset.reviewDelete;});
+    refreshOffersReviews();toast(t("reviewDeletedToast"));}
+  });
+ }
+ var clientForm=document.getElementById("reviewForm");
+ if(clientForm){
+  clientForm.addEventListener("submit",function(e){
+   e.preventDefault();
+   var name=document.getElementById("revName").value.trim(),text=document.getElementById("revText").value.trim();
+   var err=document.getElementById("reviewErr"),ok=document.getElementById("reviewOk");
+   if(!name||!text){err.textContent=t("reviewErr");return;}
+   err.textContent="";
+   REVIEWS.unshift({id:"review-"+Date.now(),name:name,rating:+document.getElementById("revRating").value||5,
+    productId:document.getElementById("revProduct").value||"",text:text,textAr:"",status:"pending"});
+   saveReviews();renderReviews();clientForm.reset();
+   ok.textContent=t("reviewPendingOk");ok.hidden=false;
+  });
+ }
+ var textBtn=document.getElementById("autoTranslateTextBtn");
+ if(textBtn){
+  textBtn.addEventListener("click",async function(){
+   var form=document.getElementById("siteTextForm");
+   var pairs=[];
+   form.querySelectorAll('[data-text-lang="en"]').forEach(function(enEl){
+    var arEl=form.querySelector('[data-text-lang="ar"][data-text-key="'+enEl.dataset.textKey+'"]');
+    if(arEl)pairs.push([enEl.value.trim(),arEl]);
+   });
+   await autoFillArabic(pairs,form,true);
+  });
+ }
+ renderOffers();renderReviews();
+})();
