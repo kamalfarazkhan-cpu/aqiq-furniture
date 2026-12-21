@@ -322,6 +322,49 @@ function faqSettings() { return sanitizeFaqs(storedJson("faqs_json") ?? DEFAULT_
 
 function reviewSettings() { return sanitizeReviews(storedJson("reviews_json") ?? DEFAULT_REVIEWS); }
 
+function cleanDocDate(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : ""; }
+function cleanMoney(v, max = 100000000) { const n = Math.round((+v || 0) * 100) / 100; return Math.min(max, Math.max(0, n)); }
+function sanitizeDocuments(list) {
+  if (!Array.isArray(list)) return [];
+  return list.slice(0, 1000).filter(d => d && typeof d === "object").map(d => ({
+    id: cleanPlainText(d.id, 80) || `doc-${Math.random().toString(36).slice(2, 9)}`,
+    type: d.type === "quotation" ? "quotation" : "invoice",
+    number: cleanPlainText(d.number, 40),
+    date: cleanDocDate(d.date), dueDate: cleanDocDate(d.dueDate),
+    status: ["Draft","Sent","Paid","Partial","Overdue","Accepted","Rejected","Expired"].includes(d.status) ? d.status : "Draft",
+    client: {
+      name: cleanPlainText(d.client?.name, 120), phone: cleanPlainText(d.client?.phone, 40),
+      email: cleanPlainText(d.client?.email, 160), address: cleanPlainText(d.client?.address, 300),
+    },
+    items: (Array.isArray(d.items) ? d.items : []).slice(0, 200).map(it => ({
+      desc: cleanPlainText(it?.desc, 300), descAr: cleanPlainText(it?.descAr, 300),
+      qty: Math.min(100000, Math.max(0, +it?.qty || 0)),
+      price: cleanMoney(it?.price),
+      discount: Math.min(100, Math.max(0, +it?.discount || 0)),
+    })).filter(it => it.desc && it.qty > 0),
+    delivery: cleanMoney(d.delivery),
+    vatRate: Math.min(100, Math.max(0, +d.vatRate || 0)),
+    paid: cleanMoney(d.paid),
+    notes: cleanPlainText(d.notes, 1000), terms: cleanPlainText(d.terms, 3000),
+    createdAt: cleanPlainText(d.createdAt, 40), updatedAt: cleanPlainText(d.updatedAt, 40),
+  })).filter(d => d.number && d.client.name && d.items.length);
+}
+const DOC_SETTINGS_TEXT = ["company","companyAr","logoText","address","addressAr","phone","whatsapp","email","website","vatNumber","crNumber","bankName","iban","accountName","invoiceTitle","invoiceTitleAr","quotationTitle","quotationTitleAr","invoiceFooter","invoiceFooterAr","quotationFooter","quotationFooterAr","terms","termsAr","invoicePrefix","quotationPrefix","currency","signatureName","signatureTitle","signatureTitleAr"];
+function sanitizeDocSettings(input) {
+  const src = input && typeof input === "object" ? input : {};
+  const out = {};
+  for (const f of DOC_SETTINGS_TEXT) out[f] = cleanPlainText(src[f] ?? "", f.includes("terms") || f.includes("Footer") ? 3000 : 300);
+  out.nextInvoice = Math.max(1, Math.round(+src.nextInvoice || 1));
+  out.nextQuotation = Math.max(1, Math.round(+src.nextQuotation || 1));
+  out.defaultVat = Math.min(100, Math.max(0, +src.defaultVat || 0));
+  if (!out.currency) out.currency = "SAR";
+  if (!out.invoicePrefix) out.invoicePrefix = "INV-";
+  if (!out.quotationPrefix) out.quotationPrefix = "QUO-";
+  return out;
+}
+function documentSettings() { return sanitizeDocuments(storedJson("documents_json") || []); }
+function docSettings() { return sanitizeDocSettings(storedJson("doc_settings_json") || {}); }
+
 function validateSiteSettings(body) {
   const contentIn = body?.content, contactIn = body?.contact;
   if (!contentIn || typeof contentIn !== "object" || !contactIn || typeof contactIn !== "object") {
@@ -355,7 +398,7 @@ function validateSiteSettings(body) {
     }
     contact[field] = url.toString();
   }
-  return { content, contact, categories: body?.categories ? sanitizeCategories(body.categories) : categorySettings(), offers: Array.isArray(body?.offers) ? sanitizeOffers(body.offers) : offerSettings(), reviews: Array.isArray(body?.reviews) ? sanitizeReviews(body.reviews) : reviewSettings(), faqs: Array.isArray(body?.faqs) ? sanitizeFaqs(body.faqs) : faqSettings() };
+  return { content, contact, categories: body?.categories ? sanitizeCategories(body.categories) : categorySettings(), offers: Array.isArray(body?.offers) ? sanitizeOffers(body.offers) : offerSettings(), reviews: Array.isArray(body?.reviews) ? sanitizeReviews(body.reviews) : reviewSettings(), faqs: Array.isArray(body?.faqs) ? sanitizeFaqs(body.faqs) : faqSettings(), documents: Array.isArray(body?.documents) ? sanitizeDocuments(body.documents) : documentSettings(), docSettings: body?.docSettings ? sanitizeDocSettings(body.docSettings) : docSettings() };
 }
 
 // The bundled 360 demo sofa was removed at the owner's request. On upgrade,
@@ -1181,11 +1224,11 @@ async function handleApi(req, res, pathname) {
 
   if (pathname === "/api/admin/site-settings" && method === "GET") {
     if (!requireAuth(req, res)) return;
-    return sendJson(res, 200, { content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings(), faqs: faqSettings() });
+    return sendJson(res, 200, { content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings(), faqs: faqSettings(), documents: documentSettings(), docSettings: docSettings() });
   }
   if (pathname === "/api/admin/site-settings" && ["PUT", "PATCH"].includes(method)) {
     if (!requireAdmin(req, res)) return;
-    const { content, contact, categories, offers, reviews, faqs } = validateSiteSettings(await parseJson(req));
+    const { content, contact, categories, offers, reviews, faqs, documents, docSettings: docCfg } = validateSiteSettings(await parseJson(req));
     const upsert = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value");
     db.exec("BEGIN IMMEDIATE");
     try {
@@ -1195,9 +1238,11 @@ async function handleApi(req, res, pathname) {
       upsert.run("offers_json", JSON.stringify(offers));
       upsert.run("reviews_json", JSON.stringify(reviews));
       upsert.run("faqs_json", JSON.stringify(faqs));
+      upsert.run("documents_json", JSON.stringify(documents));
+      upsert.run("doc_settings_json", JSON.stringify(docCfg));
       db.exec("COMMIT");
     } catch (error) { try { db.exec("ROLLBACK"); } catch {} throw error; }
-    return sendJson(res, 200, { ok: true, content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings(), faqs: faqSettings() });
+    return sendJson(res, 200, { ok: true, content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings(), faqs: faqSettings(), documents: documentSettings(), docSettings: docSettings() });
   }
   if (pathname === "/api/admin/site-settings/reset" && method === "POST") {
     if (!requireAdmin(req, res)) return;

@@ -150,6 +150,7 @@
       <button class="dash-tab" type="button" role="tab" id="tabBtnOffers" aria-controls="dashOffersPanel" aria-selected="false" data-dash-tab="offers" data-admin-only data-i18n="tabOffers">Offers</button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnReviews" aria-controls="dashReviewsPanel" aria-selected="false" data-dash-tab="reviews" data-admin-only><span data-i18n="tabReviews">Reviews</span><span class="inq-badge" id="revBadge" hidden>0</span></button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnFaq" aria-controls="dashFaqPanel" aria-selected="false" data-dash-tab="faq" data-admin-only data-i18n="tabFaq">FAQ</button>
+      <button class="dash-tab" type="button" role="tab" id="tabBtnDocs" aria-controls="dashDocsPanel" aria-selected="false" data-dash-tab="docs" data-admin-only data-i18n="tabDocs">Invoices &amp; Quotations</button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnInquiries" aria-controls="dashInqPanel" aria-selected="false" data-dash-tab="inquiries"><span data-i18n="tabInquiries">Inquiries</span><span class="inq-badge" id="inqBadge" hidden>0</span></button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnMail" aria-controls="dashMailPanel" aria-selected="false" data-dash-tab="mail"><span data-i18n="tabMail">Mail</span><span class="inq-badge" id="mailBadge" hidden>0</span></button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnEmployees" aria-controls="dashEmployeesPanel" aria-selected="false" data-dash-tab="employees" data-admin-only data-i18n="tabEmployees">Employees</button>
@@ -317,6 +318,19 @@
       <button class="ctrl-btn" type="button" id="faqCancel" hidden data-i18n="cancelEdit">Cancel editing</button></div>
       <p class="translate-status" data-translate-status></p><p class="form-err" id="faqErr" role="alert"></p></form>
       <div id="faqAdminList"></div>
+    </div>
+    <div id="dashDocsPanel" role="tabpanel" aria-labelledby="tabBtnDocs" hidden>
+      <h4 class="dash-sec" data-i18n="docsTitle">Invoices &amp; quotations</h4>
+      <p class="dash-sec-sub" data-i18n="docsText">Create quotations and invoices in SAR, convert a quotation to an invoice, preview the A4 document and download it as PDF or HTML. Company details, terms, VAT and bank details are editable in Settings.</p>
+      <div class="mail-subtabs doc-subtabs" role="tablist" aria-label="Invoices and quotations">
+        <button class="mail-subtab active" type="button" role="tab" aria-selected="true" data-doc-view="invoice"><span aria-hidden="true">🧾</span><span data-i18n="docInvoices">Invoices</span><span class="fcount" id="docCountInvoice">0</span></button>
+        <button class="mail-subtab" type="button" role="tab" aria-selected="false" data-doc-view="quotation"><span aria-hidden="true">📋</span><span data-i18n="docQuotations">Quotations</span><span class="fcount" id="docCountQuotation">0</span></button>
+        <button class="mail-subtab" type="button" role="tab" aria-selected="false" data-doc-view="settings"><span aria-hidden="true">⚙</span><span data-i18n="docSettings">Settings</span></button>
+      </div>
+      <div id="docListWrap"></div>
+      <div id="docEditorWrap" hidden></div>
+      <div id="docSettingsWrap" hidden></div>
+      <div id="docPreviewWrap" hidden></div>
     </div>
     <div id="dashInqPanel" role="tabpanel" aria-labelledby="tabBtnInquiries" hidden>
       <h4 class="dash-sec" data-i18n="inqManage">Client inquiries</h4>

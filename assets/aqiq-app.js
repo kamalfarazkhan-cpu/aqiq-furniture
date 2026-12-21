@@ -2164,7 +2164,7 @@ function applyPermissions(){
 function switchDashTab(which){
   var me=currentUser();
   if(!me)return;
-  var adminOnly={main:1,employees:1,content:1,categories:1,offers:1,reviews:1,faq:1};
+  var adminOnly={main:1,employees:1,content:1,categories:1,offers:1,reviews:1,faq:1,docs:1};
   if(adminOnly[which]&&me.role!=="admin")which="mail";
   document.querySelectorAll("[data-dash-tab]").forEach(function(x){
     var on=x.dataset.dashTab===which;
@@ -2176,6 +2176,7 @@ function switchDashTab(which){
   aqiqEl("dashOffersPanel").hidden=which!=="offers";
   aqiqEl("dashReviewsPanel").hidden=which!=="reviews";
   aqiqEl("dashFaqPanel").hidden=which!=="faq";
+  aqiqEl("dashDocsPanel").hidden=which!=="docs";
   aqiqEl("dashInqPanel").hidden=which!=="inquiries";
   aqiqEl("dashMailPanel").hidden=which!=="mail";
   aqiqEl("dashEmployeesPanel").hidden=which!=="employees";
@@ -2185,6 +2186,7 @@ function switchDashTab(which){
   if(which==="offers")renderOfferAdmin();
   if(which==="reviews")renderReviewAdmin();
   if(which==="faq")renderFaqAdmin();
+  if(which==="docs"&&window.renderDocs)window.renderDocs();
   if(which==="inquiries")renderInquiries();
   if(which==="mail")renderMail();
   if(which==="employees")renderEmployees();
@@ -3049,4 +3051,487 @@ if(DASH_PAGE)openDashboard();
  }
  renderFaqs();renderFaqAdmin();
  renderOffers();renderReviews();
+})();
+
+/* ---------- Invoices & quotations (dashboard) ---------- */
+Object.assign(I18N.en,{"tabDocs":"Invoices & Quotations","docsTitle":"Invoices & quotations","docsText":"Create quotations and invoices in SAR, convert a quotation to an invoice, preview the A4 document and download it as PDF or HTML. Company details, terms, VAT and bank details are editable in Settings.","docInvoices":"Invoices","docQuotations":"Quotations","docSettings":"Settings","docNewInvoice":"New invoice","docNewQuotation":"New quotation","docEmptyInvoice":"No invoices yet. Create your first invoice.","docEmptyQuotation":"No quotations yet. Create your first quotation.","docNumber":"Number","docDate":"Date","docDue":"Due date","docValid":"Valid until","docClient":"Client name *","docClientPhone":"Client phone / WhatsApp","docClientEmail":"Client email","docClientAddress":"Client address","docStatus":"Status","docItems":"Items","docAddProduct":"Add from products","docAddCustom":"Add custom item","docDesc":"Description (English)","docDescAr":"Description (Arabic, auto)","docQty":"Qty","docUnitPrice":"Unit price (SAR)","docDiscPct":"Discount %","docLineTotal":"Line total","docSubtotal":"Subtotal","docDiscount":"Discount","docDelivery":"Delivery charge (SAR)","docVat":"VAT %","docVatAmount":"VAT","docTotal":"Total","docPaid":"Amount paid (SAR)","docBalance":"Balance due","docNotes":"Notes","docTermsDoc":"Terms for this document (optional, overrides settings)","docSave":"Save document","docCancel":"Cancel","docPreview":"Preview","docEdit":"Edit","docDuplicate":"Duplicate","docConvert":"Convert to invoice","docDownloadPdf":"Download PDF","docDownloadHtml":"Download HTML","docWhatsShare":"WhatsApp to client","docPrintHint":"In the print window choose “Save as PDF”.","docSavedToast":"Document saved ✦","docDeletedToast":"Document deleted ✦","docConvertedToast":"Quotation converted to invoice ✦","docErrClient":"Please add the client name and at least one item with a price.","docFromInquiry":"Fill client from inquiry","docChooseInquiry":"Choose an inquiry…","docDocLang":"Document language","docSettingsTitle":"Invoice & quotation settings","docSettingsText":"Every word and detail on the printed document comes from here. Write English — Arabic auto-translates on save if left empty (needs internet; please review).","dsCompany":"Company name (English)","dsCompanyAr":"Company name (Arabic, auto)","dsLogo":"Logo text","dsAddress":"Company address (English)","dsAddressAr":"Company address (Arabic, auto)","dsPhone":"Phone","dsWhats":"WhatsApp","dsEmail":"Email","dsWebsite":"Website","dsVatNo":"VAT number","dsCrNo":"CR number","dsBank":"Bank name","dsIban":"IBAN","dsAccount":"Account name","dsInvTitle":"Invoice title (English)","dsInvTitleAr":"Invoice title (Arabic, auto)","dsQuoTitle":"Quotation title (English)","dsQuoTitleAr":"Quotation title (Arabic, auto)","dsInvFooter":"Invoice footer text (English)","dsInvFooterAr":"Invoice footer text (Arabic, auto)","dsQuoFooter":"Quotation footer text (English)","dsQuoFooterAr":"Quotation footer text (Arabic, auto)","dsTerms":"Terms & conditions (English)","dsTermsAr":"Terms & conditions (Arabic, auto)","dsInvPrefix":"Invoice prefix","dsQuoPrefix":"Quotation prefix","dsNextInv":"Next invoice number","dsNextQuo":"Next quotation number","dsVat":"Default VAT %","dsCurrency":"Currency","dsSignName":"Signature name","dsSignTitle":"Signature title (English)","dsSignTitleAr":"Signature title (Arabic, auto)","dsSave":"Save settings","dsSavedToast":"Document settings saved ✦","docBilledTo":"Billed to","docPreparedFor":"Prepared for","docItemCol":"Item","docQtyCol":"Qty","docPriceCol":"Unit price","docDiscCol":"Disc.","docAmountCol":"Amount","docBankDetails":"Bank details","docSignature":"Signature","docThankYou":"Thank you for choosing AQIQ.","docTermsLabel":"Terms & conditions","docStatusDraft":"Draft","docStatusSent":"Sent","docStatusPaid":"Paid","docStatusPartial":"Partially paid","docStatusOverdue":"Overdue","docStatusAccepted":"Accepted","docStatusRejected":"Rejected","docStatusExpired":"Expired","docWhatsMsg":"Hello {client}, here is your {kind} {number} from AQIQ Furniture & Designs. Total: {total}. Please let us know if you have any questions. Thank you.","docKindInvoice":"invoice","docKindQuotation":"quotation"});
+Object.assign(I18N.ar,{"tabDocs":"الفواتير وعروض الأسعار","docsTitle":"الفواتير وعروض الأسعار","docsText":"أنشئ عروض أسعار وفواتير بالريال السعودي، وحوّل عرض السعر إلى فاتورة، وعاين المستند بحجم A4 ونزّله PDF أو HTML. بيانات الشركة والشروط والضريبة والبنك قابلة للتعديل في الإعدادات.","docInvoices":"الفواتير","docQuotations":"عروض الأسعار","docSettings":"الإعدادات","docNewInvoice":"فاتورة جديدة","docNewQuotation":"عرض سعر جديد","docEmptyInvoice":"لا توجد فواتير بعد. أنشئ أول فاتورة.","docEmptyQuotation":"لا توجد عروض أسعار بعد. أنشئ أول عرض سعر.","docNumber":"الرقم","docDate":"التاريخ","docDue":"تاريخ الاستحقاق","docValid":"صالح حتى","docClient":"اسم العميل *","docClientPhone":"هاتف العميل / واتساب","docClientEmail":"بريد العميل","docClientAddress":"عنوان العميل","docStatus":"الحالة","docItems":"البنود","docAddProduct":"إضافة من المنتجات","docAddCustom":"إضافة بند مخصص","docDesc":"الوصف (بالإنجليزية)","docDescAr":"الوصف (بالعربية، تلقائي)","docQty":"الكمية","docUnitPrice":"سعر الوحدة (SAR)","docDiscPct":"الخصم %","docLineTotal":"إجمالي البند","docSubtotal":"المجموع الفرعي","docDiscount":"الخصم","docDelivery":"رسوم التوصيل (SAR)","docVat":"ضريبة القيمة المضافة %","docVatAmount":"الضريبة","docTotal":"الإجمالي","docPaid":"المبلغ المدفوع (SAR)","docBalance":"المبلغ المتبقي","docNotes":"ملاحظات","docTermsDoc":"شروط هذا المستند (اختياري، يتجاوز الإعدادات)","docSave":"حفظ المستند","docCancel":"إلغاء","docPreview":"معاينة","docEdit":"تعديل","docDuplicate":"نسخ","docConvert":"تحويل إلى فاتورة","docDownloadPdf":"تنزيل PDF","docDownloadHtml":"تنزيل HTML","docWhatsShare":"واتساب للعميل","docPrintHint":"في نافذة الطباعة اختر «حفظ بتنسيق PDF».","docSavedToast":"تم حفظ المستند ✦","docDeletedToast":"تم حذف المستند ✦","docConvertedToast":"تم تحويل عرض السعر إلى فاتورة ✦","docErrClient":"يرجى إضافة اسم العميل وبند واحد على الأقل بسعر.","docFromInquiry":"تعبئة العميل من طلب","docChooseInquiry":"اختر طلباً…","docDocLang":"لغة المستند","docSettingsTitle":"إعدادات الفواتير وعروض الأسعار","docSettingsText":"كل كلمة وتفصيل في المستند المطبوع يأتي من هنا. اكتب بالإنجليزية — تُترجم العربية تلقائياً عند الحفظ إذا تُركت فارغة (تحتاج إنترنت؛ يرجى المراجعة).","dsCompany":"اسم الشركة (بالإنجليزية)","dsCompanyAr":"اسم الشركة (بالعربية، تلقائي)","dsLogo":"نص الشعار","dsAddress":"عنوان الشركة (بالإنجليزية)","dsAddressAr":"عنوان الشركة (بالعربية، تلقائي)","dsPhone":"الهاتف","dsWhats":"واتساب","dsEmail":"البريد الإلكتروني","dsWebsite":"الموقع","dsVatNo":"الرقم الضريبي","dsCrNo":"رقم السجل التجاري","dsBank":"اسم البنك","dsIban":"الآيبان IBAN","dsAccount":"اسم الحساب","dsInvTitle":"عنوان الفاتورة (بالإنجليزية)","dsInvTitleAr":"عنوان الفاتورة (بالعربية، تلقائي)","dsQuoTitle":"عنوان عرض السعر (بالإنجليزية)","dsQuoTitleAr":"عنوان عرض السعر (بالعربية، تلقائي)","dsInvFooter":"نص تذييل الفاتورة (بالإنجليزية)","dsInvFooterAr":"نص تذييل الفاتورة (بالعربية، تلقائي)","dsQuoFooter":"نص تذييل عرض السعر (بالإنجليزية)","dsQuoFooterAr":"نص تذييل عرض السعر (بالعربية، تلقائي)","dsTerms":"الشروط والأحكام (بالإنجليزية)","dsTermsAr":"الشروط والأحكام (بالعربية، تلقائي)","dsInvPrefix":"بادئة الفاتورة","dsQuoPrefix":"بادئة عرض السعر","dsNextInv":"رقم الفاتورة التالي","dsNextQuo":"رقم عرض السعر التالي","dsVat":"نسبة الضريبة الافتراضية %","dsCurrency":"العملة","dsSignName":"اسم التوقيع","dsSignTitle":"مسمى التوقيع (بالإنجليزية)","dsSignTitleAr":"مسمى التوقيع (بالعربية، تلقائي)","dsSave":"حفظ الإعدادات","dsSavedToast":"تم حفظ إعدادات المستندات ✦","docBilledTo":"فاتورة إلى","docPreparedFor":"مُعدّ لـ","docItemCol":"البند","docQtyCol":"الكمية","docPriceCol":"سعر الوحدة","docDiscCol":"الخصم","docAmountCol":"المبلغ","docBankDetails":"بيانات البنك","docSignature":"التوقيع","docThankYou":"شكراً لاختياركم عقيق.","docTermsLabel":"الشروط والأحكام","docStatusDraft":"مسودة","docStatusSent":"تم الإرسال","docStatusPaid":"مدفوعة","docStatusPartial":"مدفوعة جزئياً","docStatusOverdue":"متأخرة","docStatusAccepted":"مقبول","docStatusRejected":"مرفوض","docStatusExpired":"منتهي","docWhatsMsg":"مرحباً {client}، إليك {kind} رقم {number} من عقيق للأثاث والتصميم. الإجمالي: {total}. أخبرنا إن كان لديك أي استفسار. شكراً لك.","docKindInvoice":"فاتورة","docKindQuotation":"عرض سعر"});
+
+(function(){
+var DOC_STATUSES={invoice:["Draft","Sent","Paid","Partial","Overdue"],quotation:["Draft","Sent","Accepted","Rejected","Expired"]};
+function docDefaultSettings(){
+ var c=(typeof CONTACT!=="undefined"&&CONTACT)?CONTACT:{};
+ return {company:c.business||"AQIQ Furniture & Designs",companyAr:"عقيق للأثاث والتصميم",logoText:"A.QIQ",
+  address:[c.address,c.city].filter(Boolean).join(", "),addressAr:"",phone:c.phone||"",whatsapp:c.whatsapp||"",
+  email:c.email||"",website:"",vatNumber:"",crNumber:"",bankName:"",iban:"",accountName:"",
+  invoiceTitle:"Tax Invoice",invoiceTitleAr:"فاتورة ضريبية",quotationTitle:"Quotation",quotationTitleAr:"عرض سعر",
+  invoiceFooter:"Thank you for choosing AQIQ. We hope you live beautifully with your new pieces.",
+  invoiceFooterAr:"شكراً لاختياركم عقيق. نتمنى أن تعيشوا بجمال مع قطعكم الجديدة.",
+  quotationFooter:"This quotation is valid until the date shown above. Prices are in Saudi Riyal (SAR).",
+  quotationFooterAr:"هذا العرض صالح حتى التاريخ الموضح أعلاه. الأسعار بالريال السعودي.",
+  terms:"1. A deposit confirms the order; the balance is due on delivery unless agreed otherwise.\n2. Delivery and installation are scheduled with our team after confirmation.\n3. Custom-made pieces cannot be returned unless there is a manufacturing defect.\n4. Our pieces carry a ten-year craft warranty on frames, joinery and finishes.",
+  termsAr:"١. يؤكد العربون الطلب؛ ويستحق الرصيد عند التسليم ما لم يُتفق على غير ذلك.\n٢. يتم جدولة التوصيل والتركيب مع فريقنا بعد التأكيد.\n٣. لا يمكن إرجاع القطع المصنوعة حسب الطلب إلا في حال وجود عيب تصنيع.\n٤. تتمتع قطعنا بضمان حرفي لمدة عشر سنوات على الهياكل والوصلات والتشطيبات.",
+  invoicePrefix:"INV-",quotationPrefix:"QUO-",nextInvoice:1,nextQuotation:1,defaultVat:15,currency:"SAR",
+  signatureName:"",signatureTitle:"AQIQ Furniture & Designs",signatureTitleAr:"عقيق للأثاث والتصميم"};
+}
+var DOC_SETTINGS=docDefaultSettings();
+try{var _ds=JSON.parse(localStorage.getItem("aqiq-doc-settings-v1")||"null");if(_ds&&typeof _ds==="object")Object.assign(DOC_SETTINGS,_ds);}catch(e){}
+var DOCUMENTS=[];
+try{var _dc=JSON.parse(localStorage.getItem("aqiq-documents-v1")||"[]");if(Array.isArray(_dc))DOCUMENTS=_dc.filter(function(d){return d&&d.id&&d.type&&Array.isArray(d.items);});}catch(e){}
+function saveDocs(){try{localStorage.setItem("aqiq-documents-v1",JSON.stringify(DOCUMENTS));}catch(e){}}
+function saveDocSettings(){try{localStorage.setItem("aqiq-doc-settings-v1",JSON.stringify(DOC_SETTINGS));}catch(e){}}
+var docView="invoice",editingDocId=null,docDraftItems=[],previewDocId=null,previewLang=null;
+function r2(n){return Math.round((+n||0)*100)/100;}
+function docMoney(n){return (DOC_SETTINGS.currency||"SAR")+" "+r2(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function docTotals(d){
+ var sub=0,disc=0;
+ (d.items||[]).forEach(function(it){var gross=(+it.qty||0)*(+it.price||0);sub+=gross;disc+=gross*Math.min(100,Math.max(0,+it.discount||0))/100;});
+ var delivery=Math.max(0,+d.delivery||0);
+ var taxable=Math.max(0,sub-disc+delivery);
+ var vat=r2(taxable*Math.max(0,+d.vatRate||0)/100);
+ var total=r2(taxable+vat),paid=r2(Math.max(0,+d.paid||0));
+ return {subtotal:r2(sub),discount:r2(disc),delivery:r2(delivery),taxable:r2(taxable),vat:vat,total:total,paid:paid,balance:r2(Math.max(0,total-paid))};
+}
+function docStatusLabel(s){return t("docStatus"+s)||s;}
+function nextDocNumber(type){
+ var s=DOC_SETTINGS,prefix=type==="invoice"?(s.invoicePrefix||"INV-"):(s.quotationPrefix||"QUO-");
+ var n=type==="invoice"?(+s.nextInvoice||1):(+s.nextQuotation||1);
+ return prefix+String(n).padStart(4,"0");
+}
+function bumpDocNumber(type){
+ if(type==="invoice")DOC_SETTINGS.nextInvoice=(+DOC_SETTINGS.nextInvoice||1)+1;
+ else DOC_SETTINGS.nextQuotation=(+DOC_SETTINGS.nextQuotation||1)+1;
+ saveDocSettings();
+}
+function todayStr(offsetDays){var d=new Date();d.setDate(d.getDate()+(offsetDays||0));return d.toISOString().slice(0,10);}
+function newDoc(type){
+ return {id:"doc-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),type:type,number:nextDocNumber(type),
+  date:todayStr(0),dueDate:todayStr(type==="invoice"?14:30),status:"Draft",
+  client:{name:"",phone:"",email:"",address:""},items:[{desc:"",descAr:"",qty:1,price:0,discount:0}],
+  delivery:0,vatRate:+DOC_SETTINGS.defaultVat||0,paid:0,notes:"",terms:"",createdAt:new Date().toISOString()};
+}
+function findDoc(id){return DOCUMENTS.filter(function(d){return d.id===id;})[0]||null;}
+
+function renderDocs(){
+ var panel=document.getElementById("dashDocsPanel");if(!panel)return;
+ var ci=document.getElementById("docCountInvoice"),cq=document.getElementById("docCountQuotation");
+ if(ci)ci.textContent=DOCUMENTS.filter(function(d){return d.type==="invoice";}).length;
+ if(cq)cq.textContent=DOCUMENTS.filter(function(d){return d.type==="quotation";}).length;
+ document.querySelectorAll("[data-doc-view]").forEach(function(b){
+  var on=b.dataset.docView===docView;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on));});
+ var list=document.getElementById("docListWrap"),ed=document.getElementById("docEditorWrap"),
+     st=document.getElementById("docSettingsWrap"),pv=document.getElementById("docPreviewWrap");
+ if(docView==="settings"){list.hidden=true;ed.hidden=true;pv.hidden=true;st.hidden=false;renderDocSettings();return;}
+ st.hidden=true;
+ if(editingDocId!==null){list.hidden=true;pv.hidden=true;ed.hidden=false;return;}
+ if(previewDocId){list.hidden=true;ed.hidden=true;pv.hidden=false;renderDocPreview();return;}
+ ed.hidden=true;pv.hidden=true;list.hidden=false;renderDocList();
+}
+window.renderDocs=renderDocs;
+
+function renderDocList(){
+ var box=document.getElementById("docListWrap");if(!box)return;
+ var type=docView,list=DOCUMENTS.filter(function(d){return d.type===type;});
+ var head='<div class="form-btns" style="margin:14px 0"><button class="btn btn-gold" type="button" data-doc-new="'+type+'">'+esc(t(type==="invoice"?"docNewInvoice":"docNewQuotation"))+'</button></div>';
+ if(!list.length){box.innerHTML=head+'<div class="empty"><span class="empty-ic" aria-hidden="true">✦</span><span class="serif">'+esc(t(type==="invoice"?"docEmptyInvoice":"docEmptyQuotation"))+'</span></div>';return;}
+ box.innerHTML=head+list.map(function(d){
+  var tot=docTotals(d);
+  var meta=[esc(d.date||""),esc(t(type==="invoice"?"docDue":"docValid"))+": "+esc(d.dueDate||"—"),docMoney(tot.total)];
+  if(type==="invoice")meta.push(esc(t("docBalance"))+": "+docMoney(tot.balance));
+  return '<div class="dash-row doc-row"><div><h4><span dir="ltr">'+esc(d.number)+'</span> · '+esc(d.client&&d.client.name||"—")+'</h4>'+
+   '<p class="meta">'+meta.join(" · ")+'</p></div>'+
+   '<span class="status-pill status-'+esc(String(d.status||"Draft").toLowerCase())+'">'+esc(docStatusLabel(d.status))+'</span>'+
+   '<span class="row-actions">'+
+   '<button class="ctrl-btn" type="button" data-doc-preview="'+esc(d.id)+'">'+esc(t("docPreview"))+'</button>'+
+   '<button class="ctrl-btn" type="button" data-doc-edit="'+esc(d.id)+'">'+esc(t("docEdit"))+'</button>'+
+   '<button class="ctrl-btn" type="button" data-doc-duplicate="'+esc(d.id)+'">'+esc(t("docDuplicate"))+'</button>'+
+   (type==="quotation"?'<button class="ctrl-btn" type="button" data-doc-convert="'+esc(d.id)+'">'+esc(t("docConvert"))+'</button>':"")+
+   '<button class="del-btn" type="button" data-doc-delete="'+esc(d.id)+'">'+esc(t("delete"))+'</button></span></div>';
+ }).join("");
+}
+
+function docField(id,label,value,attrs){
+ return '<label class="field"><span>'+esc(label)+'</span><input id="'+id+'" value="'+esc(value==null?"":value)+'" '+(attrs||"")+"></label>";
+}
+function renderDocEditor(d){
+ var box=document.getElementById("docEditorWrap");if(!box)return;
+ docDraftItems=JSON.parse(JSON.stringify(d.items&&d.items.length?d.items:[{desc:"",descAr:"",qty:1,price:0,discount:0}]));
+ var statuses=DOC_STATUSES[d.type].map(function(s){return '<option value="'+s+'"'+(d.status===s?" selected":"")+'>'+esc(docStatusLabel(s))+'</option>';}).join("");
+ var prodOpts=(typeof PRODUCTS!=="undefined"?PRODUCTS:[]).map(function(p){return '<option value="'+esc(p.id)+'">'+esc(prodName(p))+" — "+docMoney(salePrice(p))+"</option>";}).join("");
+ var inqOpts=(typeof INQUIRIES!=="undefined"?INQUIRIES:[]).map(function(q){return '<option value="'+esc(q.id)+'">'+esc(q.name)+" · "+esc(q.phone||"")+"</option>";}).join("");
+ box.innerHTML='<form id="docForm"><div class="add-grid">'+
+  docField("docNumber",t("docNumber"),d.number,'dir="ltr"')+
+  docField("docDate",t("docDate"),d.date,'type="date"')+
+  docField("docDue",t(d.type==="invoice"?"docDue":"docValid"),d.dueDate,'type="date"')+
+  '<label class="field"><span>'+esc(t("docStatus"))+'</span><select id="docStatus">'+statuses+"</select></label>"+
+  (inqOpts?'<label class="field wide"><span>'+esc(t("docFromInquiry"))+'</span><select id="docInquiry"><option value="">'+esc(t("docChooseInquiry"))+"</option>"+inqOpts+"</select></label>":"")+
+  docField("docClientName",t("docClient"),d.client.name)+
+  docField("docClientPhone",t("docClientPhone"),d.client.phone,'type="tel" dir="ltr"')+
+  docField("docClientEmail",t("docClientEmail"),d.client.email,'type="email" dir="ltr"')+
+  '<label class="field wide"><span>'+esc(t("docClientAddress"))+'</span><input id="docClientAddress" value="'+esc(d.client.address||"")+'"></label>'+
+  "</div>"+
+  '<h4 class="dash-sec">'+esc(t("docItems"))+"</h4>"+
+  '<div class="form-btns"><label class="field" style="flex:1 1 260px"><span>'+esc(t("docAddProduct"))+'</span><select id="docProductPick">'+prodOpts+'</select></label>'+
+  '<button class="ctrl-btn" type="button" id="docAddProductBtn">+ '+esc(t("docAddProduct"))+"</button>"+
+  '<button class="ctrl-btn" type="button" id="docAddCustomBtn">+ '+esc(t("docAddCustom"))+"</button></div>"+
+  '<div id="docItemsWrap"></div>'+
+  '<div class="add-grid" style="margin-top:14px">'+
+  docField("docDelivery",t("docDelivery"),d.delivery,'type="number" min="0" step="0.01"')+
+  docField("docVatRate",t("docVat"),d.vatRate,'type="number" min="0" max="100" step="0.01"')+
+  (d.type==="invoice"?docField("docPaid",t("docPaid"),d.paid,'type="number" min="0" step="0.01"'):"")+
+  '<label class="field wide"><span>'+esc(t("docNotes"))+'</span><textarea id="docNotes" rows="2">'+esc(d.notes||"")+"</textarea></label>"+
+  '<label class="field wide"><span>'+esc(t("docTermsDoc"))+'</span><textarea id="docTerms" rows="3">'+esc(d.terms||"")+"</textarea></label>"+
+  "</div>"+
+  '<div class="doc-totals" id="docTotalsBox"></div>'+
+  '<div class="form-btns"><button class="btn btn-gold" type="submit">'+esc(t("docSave"))+"</button>"+
+  '<button class="ctrl-btn" type="button" id="docAutoArBtn">'+esc(t("autoTranslate"))+"</button>"+
+  '<button class="ctrl-btn" type="button" id="docCancelBtn">'+esc(t("docCancel"))+"</button></div>"+
+  '<p class="translate-status" data-translate-status></p><p class="form-err" id="docErr" role="alert"></p></form>';
+ renderDocItems();updateDocTotalsBox(d.type);
+ var inqSel=document.getElementById("docInquiry");
+ if(inqSel)inqSel.addEventListener("change",function(){
+  var q=(typeof INQUIRIES!=="undefined"?INQUIRIES:[]).filter(function(x){return x.id===this.value;})[0];if(!q)return;
+  document.getElementById("docClientName").value=q.name||"";
+  document.getElementById("docClientPhone").value=q.phone||"";
+  document.getElementById("docClientEmail").value=q.email||"";
+  document.getElementById("docClientAddress").value=q.city||"";
+ });
+ document.getElementById("docAddProductBtn").addEventListener("click",function(){
+  var p=(typeof byId!=="undefined")?byId[document.getElementById("docProductPick").value]:null;if(!p)return;
+  docDraftItems.push({desc:p.name,descAr:p.nameAr||"",qty:1,price:salePrice(p),discount:0});
+  renderDocItems();updateDocTotalsBox(d.type);
+ });
+ document.getElementById("docAddCustomBtn").addEventListener("click",function(){
+  docDraftItems.push({desc:"",descAr:"",qty:1,price:0,discount:0});renderDocItems();updateDocTotalsBox(d.type);
+ });
+ document.getElementById("docCancelBtn").addEventListener("click",function(){editingDocId=null;renderDocs();});
+ document.getElementById("docAutoArBtn").addEventListener("click",function(){autoTranslateDocItems(true);});
+ ["docDelivery","docVatRate","docPaid"].forEach(function(id){
+  var el=document.getElementById(id);if(el)el.addEventListener("input",function(){updateDocTotalsBox(d.type);});});
+ document.getElementById("docForm").addEventListener("submit",function(e){e.preventDefault();saveDocFromForm(d);});
+}
+function renderDocItems(){
+ var wrap=document.getElementById("docItemsWrap");if(!wrap)return;
+ wrap.innerHTML=docDraftItems.map(function(it,i){
+  var line=r2((+it.qty||0)*(+it.price||0)*(1-Math.min(100,Math.max(0,+it.discount||0))/100));
+  return '<div class="doc-item-row" data-doc-item="'+i+'">'+
+   '<label class="field doc-item-desc"><span>'+esc(t("docDesc"))+'</span><input data-it="desc" value="'+esc(it.desc||"")+'"></label>'+
+   '<label class="field doc-item-desc"><span>'+esc(t("docDescAr"))+'</span><input data-it="descAr" dir="rtl" value="'+esc(it.descAr||"")+'"></label>'+
+   '<label class="field"><span>'+esc(t("docQty"))+'</span><input data-it="qty" type="number" min="0" step="0.01" value="'+esc(it.qty)+'"></label>'+
+   '<label class="field"><span>'+esc(t("docUnitPrice"))+'</span><input data-it="price" type="number" min="0" step="0.01" value="'+esc(it.price)+'"></label>'+
+   '<label class="field"><span>'+esc(t("docDiscPct"))+'</span><input data-it="discount" type="number" min="0" max="100" step="0.01" value="'+esc(it.discount||0)+'"></label>'+
+   '<div class="field"><span>'+esc(t("docLineTotal"))+'</span><strong class="doc-line-total" dir="ltr">'+docMoney(line)+"</strong></div>"+
+   '<button class="del-btn" type="button" data-doc-item-remove="'+i+'" aria-label="'+esc(t("delete"))+'">✕</button></div>';
+ }).join("");
+ wrap.querySelectorAll("[data-doc-item]").forEach(function(row){
+  var i=+row.dataset.docItem;
+  row.querySelectorAll("[data-it]").forEach(function(inp){
+   inp.addEventListener("input",function(){
+    var k=inp.dataset.it;
+    docDraftItems[i][k]=(k==="desc"||k==="descAr")?inp.value:(+inp.value||0);
+    var it=docDraftItems[i];
+    var lt=row.querySelector(".doc-line-total");
+    if(lt)lt.textContent=docMoney(r2((+it.qty||0)*(+it.price||0)*(1-Math.min(100,Math.max(0,+it.discount||0))/100)));
+    var cur=editingDocId&&editingDocId!=="new"?findDoc(editingDocId):null;
+    updateDocTotalsBox(cur?cur.type:docView);
+   });
+  });
+ });
+ wrap.querySelectorAll("[data-doc-item-remove]").forEach(function(b){
+  b.addEventListener("click",function(){
+   docDraftItems.splice(+b.dataset.docItemRemove,1);
+   if(!docDraftItems.length)docDraftItems.push({desc:"",descAr:"",qty:1,price:0,discount:0});
+   renderDocItems();updateDocTotalsBox(docView);
+  });
+ });
+}
+function draftTotals(type){
+ var del=document.getElementById("docDelivery"),vat=document.getElementById("docVatRate"),paid=document.getElementById("docPaid");
+ return docTotals({items:docDraftItems,delivery:del?+del.value||0:0,vatRate:vat?+vat.value||0:0,paid:paid?+paid.value||0:0});
+}
+function updateDocTotalsBox(type){
+ var box=document.getElementById("docTotalsBox");if(!box)return;
+ var tot=draftTotals(type),vatEl=document.getElementById("docVatRate");
+ box.innerHTML=
+  '<div><span>'+esc(t("docSubtotal"))+'</span><b dir="ltr">'+docMoney(tot.subtotal)+"</b></div>"+
+  (tot.discount?'<div><span>'+esc(t("docDiscount"))+'</span><b dir="ltr">− '+docMoney(tot.discount)+"</b></div>":"")+
+  (tot.delivery?'<div><span>'+esc(t("docDelivery"))+'</span><b dir="ltr">'+docMoney(tot.delivery)+"</b></div>":"")+
+  '<div><span>'+esc(t("docVatAmount"))+" ("+esc(vatEl?vatEl.value:0)+"%)</span><b dir=\"ltr\">"+docMoney(tot.vat)+"</b></div>"+
+  '<div class="doc-grand"><span>'+esc(t("docTotal"))+'</span><b dir="ltr">'+docMoney(tot.total)+"</b></div>"+
+  (type==="invoice"?'<div><span>'+esc(t("docPaid"))+'</span><b dir="ltr">'+docMoney(tot.paid)+"</b></div>"+
+   '<div><span>'+esc(t("docBalance"))+'</span><b dir="ltr">'+docMoney(tot.balance)+"</b></div>":"");
+}
+function autoTranslateDocItems(force){
+ var form=document.getElementById("docForm");
+ var rows=document.querySelectorAll("[data-doc-item]");
+ var pairs=[];
+ rows.forEach(function(row,i){
+  var en=row.querySelector('[data-it="desc"]'),ar=row.querySelector('[data-it="descAr"]');
+  if(en&&ar)pairs.push([en.value.trim(),ar]);
+ });
+ return autoFillArabic(pairs,form,!!force).then(function(){
+  rows.forEach(function(row,i){
+   var ar=row.querySelector('[data-it="descAr"]');
+   if(ar&&docDraftItems[i])docDraftItems[i].descAr=ar.value;
+  });
+ });
+}
+async function saveDocFromForm(d){
+ var err=document.getElementById("docErr");
+ var name=document.getElementById("docClientName").value.trim();
+ var items=docDraftItems.filter(function(it){return (it.desc||"").trim()&&(+it.price||0)>0&&(+it.qty||0)>0;});
+ if(!name||!items.length){err.textContent=t("docErrClient");return;}
+ err.textContent="";
+ await autoTranslateDocItems(false);
+ items=docDraftItems.filter(function(it){return (it.desc||"").trim()&&(+it.price||0)>0&&(+it.qty||0)>0;});
+ var isNew=editingDocId==="new";
+ var doc=isNew?d:(findDoc(editingDocId)||d);
+ doc.type=d.type;
+ doc.number=document.getElementById("docNumber").value.trim()||doc.number;
+ doc.date=document.getElementById("docDate").value||todayStr(0);
+ doc.dueDate=document.getElementById("docDue").value||"";
+ doc.status=document.getElementById("docStatus").value;
+ doc.client={name:name,phone:document.getElementById("docClientPhone").value.trim(),
+  email:document.getElementById("docClientEmail").value.trim(),
+  address:document.getElementById("docClientAddress").value.trim()};
+ doc.items=items.map(function(it){return {desc:it.desc.trim(),descAr:(it.descAr||"").trim(),qty:+it.qty||1,price:r2(it.price),discount:Math.min(100,Math.max(0,+it.discount||0))};});
+ doc.delivery=r2(document.getElementById("docDelivery").value);
+ doc.vatRate=Math.min(100,Math.max(0,+document.getElementById("docVatRate").value||0));
+ var paidEl=document.getElementById("docPaid");doc.paid=paidEl?r2(paidEl.value):0;
+ doc.notes=document.getElementById("docNotes").value.trim();
+ doc.terms=document.getElementById("docTerms").value.trim();
+ doc.updatedAt=new Date().toISOString();
+ if(isNew){DOCUMENTS.unshift(doc);bumpDocNumber(doc.type);}
+ saveDocs();editingDocId=null;docView=doc.type;previewDocId=doc.id;previewLang=null;
+ renderDocs();toast(t("docSavedToast"));
+}
+
+/* ----- Settings ----- */
+var DOC_SETTING_FIELDS=[
+ ["company","dsCompany"],["companyAr","dsCompanyAr","rtl"],["logoText","dsLogo"],
+ ["address","dsAddress"],["addressAr","dsAddressAr","rtl"],["phone","dsPhone","ltr"],
+ ["whatsapp","dsWhats","ltr"],["email","dsEmail","ltr"],["website","dsWebsite","ltr"],
+ ["vatNumber","dsVatNo","ltr"],["crNumber","dsCrNo","ltr"],["bankName","dsBank"],
+ ["iban","dsIban","ltr"],["accountName","dsAccount"],
+ ["invoiceTitle","dsInvTitle"],["invoiceTitleAr","dsInvTitleAr","rtl"],
+ ["quotationTitle","dsQuoTitle"],["quotationTitleAr","dsQuoTitleAr","rtl"],
+ ["invoicePrefix","dsInvPrefix","ltr"],["quotationPrefix","dsQuoPrefix","ltr"],
+ ["nextInvoice","dsNextInv","number"],["nextQuotation","dsNextQuo","number"],
+ ["defaultVat","dsVat","number"],["currency","dsCurrency","ltr"],
+ ["signatureName","dsSignName"],["signatureTitle","dsSignTitle"],["signatureTitleAr","dsSignTitleAr","rtl"]];
+var DOC_SETTING_AREAS=[["invoiceFooter","dsInvFooter"],["invoiceFooterAr","dsInvFooterAr","rtl"],
+ ["quotationFooter","dsQuoFooter"],["quotationFooterAr","dsQuoFooterAr","rtl"],
+ ["terms","dsTerms"],["termsAr","dsTermsAr","rtl"]];
+function renderDocSettings(){
+ var box=document.getElementById("docSettingsWrap");if(!box)return;
+ box.innerHTML='<h4 class="dash-sec">'+esc(t("docSettingsTitle"))+'</h4><p class="dash-sec-sub">'+esc(t("docSettingsText"))+"</p>"+
+ '<form id="docSettingsForm"><div class="add-grid">'+
+ DOC_SETTING_FIELDS.map(function(f){
+  var attrs=f[2]==="rtl"?'dir="rtl"':f[2]==="ltr"?'dir="ltr"':f[2]==="number"?'type="number" min="0" step="1" dir="ltr"':"";
+  return '<label class="field"><span>'+esc(t(f[1]))+'</span><input id="ds-'+f[0]+'" value="'+esc(DOC_SETTINGS[f[0]]==null?"":DOC_SETTINGS[f[0]])+'" '+attrs+"></label>";
+ }).join("")+
+ DOC_SETTING_AREAS.map(function(f){
+  return '<label class="field wide"><span>'+esc(t(f[1]))+'</span><textarea id="ds-'+f[0]+'" rows="3" '+(f[2]==="rtl"?'dir="rtl"':"")+">"+esc(DOC_SETTINGS[f[0]]||"")+"</textarea></label>";
+ }).join("")+
+ '</div><div class="form-btns"><button class="btn btn-gold" type="submit">'+esc(t("dsSave"))+"</button>"+
+ '<button class="ctrl-btn" type="button" id="dsAutoArBtn">'+esc(t("autoTranslate"))+"</button></div>"+
+ '<p class="translate-status" data-translate-status></p></form>';
+ function pairs(force){
+  return [["company","companyAr"],["address","addressAr"],["invoiceTitle","invoiceTitleAr"],
+   ["quotationTitle","quotationTitleAr"],["invoiceFooter","invoiceFooterAr"],
+   ["quotationFooter","quotationFooterAr"],["terms","termsAr"],["signatureTitle","signatureTitleAr"]]
+   .map(function(pr){var en=document.getElementById("ds-"+pr[0]),ar=document.getElementById("ds-"+pr[1]);
+    return [en?en.value.trim():"",ar];});
+ }
+ document.getElementById("dsAutoArBtn").addEventListener("click",function(){
+  autoFillArabic(pairs(),document.getElementById("docSettingsForm"),true);});
+ document.getElementById("docSettingsForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  await autoFillArabic(pairs(),this,false);
+  DOC_SETTING_FIELDS.concat(DOC_SETTING_AREAS).forEach(function(f){
+   var el=document.getElementById("ds-"+f[0]);if(!el)return;
+   DOC_SETTINGS[f[0]]=f[2]==="number"?(+el.value||0):el.value.trim();
+  });
+  if(!DOC_SETTINGS.currency)DOC_SETTINGS.currency="SAR";
+  saveDocSettings();toast(t("dsSavedToast"));renderDocs();
+ });
+}
+
+/* ----- A4 document ----- */
+function docText(en,ar,lang){return lang==="ar"&&(ar||"").trim()?ar:en;}
+function docHtml(d,lang,standalone){
+ var s=DOC_SETTINGS,tot=docTotals(d),ar=lang==="ar";
+ var title=d.type==="invoice"?docText(s.invoiceTitle,s.invoiceTitleAr,lang):docText(s.quotationTitle,s.quotationTitleAr,lang);
+ var footer=d.type==="invoice"?docText(s.invoiceFooter,s.invoiceFooterAr,lang):docText(s.quotationFooter,s.quotationFooterAr,lang);
+ var terms=(d.terms||"").trim()||docText(s.terms,s.termsAr,lang);
+ var company=docText(s.company,s.companyAr,lang);
+ var rows=d.items.map(function(it,i){
+  var line=r2((+it.qty||0)*(+it.price||0)*(1-Math.min(100,Math.max(0,+it.discount||0))/100));
+  return "<tr><td>"+(i+1)+"</td><td>"+esc(docText(it.desc,it.descAr,lang))+"</td>"+
+   '<td class="num">'+esc(it.qty)+'</td><td class="num">'+docMoney(it.price)+"</td>"+
+   '<td class="num">'+(+it.discount?esc(it.discount)+"%":"—")+'</td><td class="num">'+docMoney(line)+"</td></tr>";
+ }).join("");
+ var bank=(s.bankName||s.iban||s.accountName)?
+  '<div class="doc-bank"><h4>'+esc(t("docBankDetails"))+"</h4>"+
+  (s.bankName?"<p>"+esc(s.bankName)+"</p>":"")+
+  (s.accountName?"<p>"+esc(s.accountName)+"</p>":"")+
+  (s.iban?'<p dir="ltr">IBAN: '+esc(s.iban)+"</p>":"")+"</div>":"";
+ var html='<div class="a4-doc" dir="'+(ar?"rtl":"ltr")+'" lang="'+lang+'">'+
+  '<div class="a4-head"><div><div class="a4-logo">'+esc(s.logoText||"A.QIQ")+"</div>"+
+  '<div class="a4-company">'+esc(company)+"</div>"+
+  (docText(s.address,s.addressAr,lang)?"<p>"+esc(docText(s.address,s.addressAr,lang))+"</p>":"")+
+  (s.phone?'<p dir="ltr">'+esc(s.phone)+"</p>":"")+
+  (s.whatsapp?'<p dir="ltr">WhatsApp: '+esc(s.whatsapp)+"</p>":"")+
+  (s.email?'<p dir="ltr">'+esc(s.email)+"</p>":"")+
+  (s.website?'<p dir="ltr">'+esc(s.website)+"</p>":"")+
+  (s.vatNumber?"<p>"+esc(t("dsVatNo"))+': <span dir="ltr">'+esc(s.vatNumber)+"</span></p>":"")+
+  (s.crNumber?"<p>"+esc(t("dsCrNo"))+': <span dir="ltr">'+esc(s.crNumber)+"</span></p>":"")+
+  '</div><div class="a4-title"><h1>'+esc(title)+'</h1><p class="a4-num" dir="ltr">'+esc(d.number)+"</p>"+
+  "<p>"+esc(t("docDate"))+": "+esc(d.date||"")+"</p>"+
+  (d.dueDate?"<p>"+esc(t(d.type==="invoice"?"docDue":"docValid"))+": "+esc(d.dueDate)+"</p>":"")+
+  '<p><span class="a4-status">'+esc(docStatusLabel(d.status))+"</span></p></div></div>"+
+  '<div class="a4-client"><h4>'+esc(t(d.type==="invoice"?"docBilledTo":"docPreparedFor"))+"</h4>"+
+  "<p><b>"+esc(d.client.name)+"</b></p>"+
+  (d.client.address?"<p>"+esc(d.client.address)+"</p>":"")+
+  (d.client.phone?'<p dir="ltr">'+esc(d.client.phone)+"</p>":"")+
+  (d.client.email?'<p dir="ltr">'+esc(d.client.email)+"</p>":"")+"</div>"+
+  '<table class="a4-table"><thead><tr><th>#</th><th>'+esc(t("docItemCol"))+"</th><th>"+esc(t("docQtyCol"))+"</th><th>"+esc(t("docPriceCol"))+"</th><th>"+esc(t("docDiscCol"))+"</th><th>"+esc(t("docAmountCol"))+"</th></tr></thead><tbody>"+rows+"</tbody></table>"+
+  '<div class="a4-bottom"><div class="a4-notes">'+
+  (d.notes?"<h4>"+esc(t("docNotes"))+"</h4><p>"+esc(d.notes)+"</p>":"")+bank+
+  (terms?"<h4>"+esc(t("docTermsLabel"))+'</h4><p class="a4-terms">'+esc(terms)+"</p>":"")+
+  '</div><div class="a4-totals">'+
+  "<div><span>"+esc(t("docSubtotal"))+'</span><b dir="ltr">'+docMoney(tot.subtotal)+"</b></div>"+
+  (tot.discount?"<div><span>"+esc(t("docDiscount"))+'</span><b dir="ltr">− '+docMoney(tot.discount)+"</b></div>":"")+
+  (tot.delivery?"<div><span>"+esc(t("docDelivery"))+'</span><b dir="ltr">'+docMoney(tot.delivery)+"</b></div>":"")+
+  "<div><span>"+esc(t("docVatAmount"))+" ("+esc(d.vatRate)+"%)</span><b dir=\"ltr\">"+docMoney(tot.vat)+"</b></div>"+
+  '<div class="a4-grand"><span>'+esc(t("docTotal"))+'</span><b dir="ltr">'+docMoney(tot.total)+"</b></div>"+
+  (d.type==="invoice"?"<div><span>"+esc(t("docPaid"))+'</span><b dir="ltr">'+docMoney(tot.paid)+"</b></div>"+
+   "<div><span>"+esc(t("docBalance"))+'</span><b dir="ltr">'+docMoney(tot.balance)+"</b></div>":"")+
+  "</div></div>"+
+  '<div class="a4-sign"><p>'+esc(t("docSignature"))+'</p><div class="a4-sign-line"></div>'+
+  (s.signatureName?"<p><b>"+esc(s.signatureName)+"</b></p>":"")+
+  (docText(s.signatureTitle,s.signatureTitleAr,lang)?"<p>"+esc(docText(s.signatureTitle,s.signatureTitleAr,lang))+"</p>":"")+"</div>"+
+  '<div class="a4-foot">'+esc(footer)+"</div></div>";
+ if(!standalone)return html;
+ return "<!doctype html><html lang=\""+lang+"\" dir=\""+(ar?"rtl":"ltr")+"\"><head><meta charset=\"utf-8\">"+
+  "<title>"+esc(d.number)+" — "+esc(company)+"</title><style>"+DOC_CSS+"</style></head><body>"+html+"</body></html>";
+}
+var DOC_CSS=
+"body{margin:0;background:#e9e2d2;font-family:Jost,'IBM Plex Sans Arabic',system-ui,sans-serif}"+
+".a4-doc{background:#fffdf7;color:#241d12;width:210mm;min-height:296mm;margin:18px auto;padding:16mm 15mm;box-sizing:border-box;box-shadow:0 12px 44px rgba(0,0,0,.28)}"+
+".a4-head{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid #c9a45c;padding-bottom:16px}"+
+".a4-logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:38px;letter-spacing:.14em;color:#171207}"+
+".a4-company{font-size:15px;font-weight:600;letter-spacing:.06em;color:#8a6d35;margin:2px 0 8px}"+
+".a4-head p{margin:2px 0;font-size:12.5px;color:#5c5142}"+
+".a4-title{text-align:end}.a4-title h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;margin:0;color:#171207}"+
+".a4-num{font-size:16px;font-weight:600;color:#8a6d35}.a4-status{border:1px solid #c9a45c;color:#8a6d35;padding:2px 10px;border-radius:99px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}"+
+".a4-client{margin:20px 0}.a4-client h4,.a4-notes h4{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8a6d35;margin:0 0 8px}"+
+".a4-client p{margin:2px 0;font-size:14px}"+
+".a4-table{width:100%;border-collapse:collapse;margin:10px 0 20px;font-size:13.5px}"+
+".a4-table th{background:#171207;color:#e6c987;text-align:start;padding:10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}"+
+".a4-table td{padding:10px;border-bottom:1px solid #e4d9c2}.a4-table .num{text-align:end;white-space:nowrap}"+
+".a4-bottom{display:flex;gap:28px;justify-content:space-between;align-items:flex-start}"+
+".a4-notes{flex:1;font-size:12.5px;color:#5c5142}.a4-notes p{margin:2px 0 12px;white-space:pre-line}.a4-terms{font-size:11.5px}"+
+".a4-totals{min-width:250px;font-size:14px}.a4-totals div{display:flex;justify-content:space-between;gap:24px;padding:6px 0;border-bottom:1px solid #eee3cb}"+
+".a4-grand{font-size:18px;color:#8a6d35;border-top:2px solid #c9a45c!important;border-bottom:2px solid #c9a45c!important}"+
+".a4-sign{margin-top:44px;width:240px;font-size:13px}.a4-sign-line{border-bottom:1px solid #8a6d35;height:36px;margin-bottom:8px}"+
+".a4-foot{margin-top:34px;border-top:1px solid #e4d9c2;padding-top:12px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:16px;color:#8a6d35}"+
+"@media print{body{background:#fff}.a4-doc{box-shadow:none;margin:0;width:auto;min-height:auto}}"+
+"@page{size:A4;margin:10mm}";
+function renderDocPreview(){
+ var box=document.getElementById("docPreviewWrap");if(!box)return;
+ var d=findDoc(previewDocId);if(!d){previewDocId=null;renderDocs();return;}
+ var lang=previewLang||LANG,tot=docTotals(d);
+ box.innerHTML='<div class="form-btns doc-preview-actions">'+
+  '<button class="ctrl-btn" type="button" data-doc-back>← '+esc(t("docCancel"))+"</button>"+
+  '<label class="field" style="min-width:170px"><span>'+esc(t("docDocLang"))+'</span><select id="docLangSel">'+
+  '<option value="en"'+(lang==="en"?" selected":"")+'>English</option><option value="ar"'+(lang==="ar"?" selected":"")+'>العربية</option></select></label>'+
+  '<button class="btn btn-gold" type="button" data-doc-pdf>'+esc(t("docDownloadPdf"))+"</button>"+
+  '<button class="ctrl-btn" type="button" data-doc-html>'+esc(t("docDownloadHtml"))+"</button>"+
+  '<button class="ctrl-btn" type="button" data-doc-whats>'+esc(t("docWhatsShare"))+"</button>"+
+  '<button class="ctrl-btn" type="button" data-doc-edit="'+esc(d.id)+'">'+esc(t("docEdit"))+"</button></div>"+
+  '<p class="dash-sec-sub">'+esc(t("docPrintHint"))+"</p>"+
+  '<div class="doc-preview-scroll"><div id="docPrintArea">'+docHtml(d,lang,false)+"</div></div>";
+ var sel=document.getElementById("docLangSel");
+ if(sel)sel.addEventListener("change",function(){previewLang=this.value;renderDocPreview();});
+}
+function downloadDocHtml(d,lang){
+ var blob=new Blob([docHtml(d,lang,true)],{type:"text/html;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download=d.number+".html";document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
+}
+function printDoc(d,lang){
+ var w=window.open("","_blank");
+ if(w){
+  w.document.open();w.document.write(docHtml(d,lang,true));w.document.close();
+  w.focus();setTimeout(function(){try{w.print();}catch(e){}},350);
+  return;
+ }
+ var area=document.getElementById("docPrintArea");
+ if(!area){previewDocId=d.id;previewLang=lang;renderDocs();}
+ document.body.classList.add("printing-doc");
+ setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove("printing-doc");},400);},60);
+}
+function whatsDoc(d){
+ var tot=docTotals(d);
+ var msg=t("docWhatsMsg").replace("{client}",d.client.name)
+  .replace("{kind}",t(d.type==="invoice"?"docKindInvoice":"docKindQuotation"))
+  .replace("{number}",d.number).replace("{total}",docMoney(tot.total));
+ var digits=String(d.client.phone||"").replace(/\D/g,"");
+ if(digits.length<7)digits=String(DOC_SETTINGS.whatsapp||"").replace(/\D/g,"");
+ if(digits.length<7&&typeof waDigits==="function")digits=waDigits();
+ if(digits.length<7){toast(esc(t("whatsNotSet")));return;}
+ window.open("https://wa.me/"+digits+"?text="+encodeURIComponent(msg),"_blank","noopener");
+}
+
+/* ----- Panel events ----- */
+var docsPanel=document.getElementById("dashDocsPanel");
+if(docsPanel){
+ docsPanel.addEventListener("click",function(e){
+  var view=e.target.closest("[data-doc-view]");
+  if(view){docView=view.dataset.docView;editingDocId=null;previewDocId=null;renderDocs();return;}
+  var nw=e.target.closest("[data-doc-new]");
+  if(nw){var d=newDoc(nw.dataset.docNew);editingDocId="new";previewDocId=null;
+   document.getElementById("docListWrap").hidden=true;
+   document.getElementById("docPreviewWrap").hidden=true;
+   document.getElementById("docSettingsWrap").hidden=true;
+   document.getElementById("docEditorWrap").hidden=false;
+   renderDocEditor(d);return;}
+  var pv=e.target.closest("[data-doc-preview]");
+  if(pv){previewDocId=pv.dataset.docPreview;previewLang=null;editingDocId=null;renderDocs();return;}
+  var ed=e.target.closest("[data-doc-edit]");
+  if(ed){var doc=findDoc(ed.dataset.docEdit);if(!doc)return;editingDocId=doc.id;previewDocId=null;
+   document.getElementById("docListWrap").hidden=true;
+   document.getElementById("docPreviewWrap").hidden=true;
+   document.getElementById("docEditorWrap").hidden=false;
+   renderDocEditor(JSON.parse(JSON.stringify(doc)));return;}
+  var dup=e.target.closest("[data-doc-duplicate]");
+  if(dup){var src=findDoc(dup.dataset.docDuplicate);if(!src)return;
+   var copy=JSON.parse(JSON.stringify(src));
+   copy.id="doc-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
+   copy.number=nextDocNumber(copy.type);copy.date=todayStr(0);copy.status="Draft";copy.paid=0;
+   DOCUMENTS.unshift(copy);bumpDocNumber(copy.type);saveDocs();renderDocs();toast(t("docSavedToast"));return;}
+  var conv=e.target.closest("[data-doc-convert]");
+  if(conv){var q=findDoc(conv.dataset.docConvert);if(!q)return;
+   var inv=JSON.parse(JSON.stringify(q));
+   inv.id="doc-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
+   inv.type="invoice";inv.number=nextDocNumber("invoice");inv.date=todayStr(0);
+   inv.dueDate=todayStr(14);inv.status="Draft";inv.paid=0;
+   DOCUMENTS.unshift(inv);bumpDocNumber("invoice");saveDocs();
+   docView="invoice";previewDocId=inv.id;previewLang=null;renderDocs();
+   toast(t("docConvertedToast"));return;}
+  var del=e.target.closest("[data-doc-delete]");
+  if(del){DOCUMENTS=DOCUMENTS.filter(function(x){return x.id!==del.dataset.docDelete;});
+   saveDocs();renderDocs();toast(t("docDeletedToast"));return;}
+  if(e.target.closest("[data-doc-back]")){previewDocId=null;renderDocs();return;}
+  var cur=findDoc(previewDocId),lang=previewLang||LANG;
+  if(cur&&e.target.closest("[data-doc-pdf]")){printDoc(cur,lang);return;}
+  if(cur&&e.target.closest("[data-doc-html]")){downloadDocHtml(cur,lang);return;}
+  if(cur&&e.target.closest("[data-doc-whats]")){whatsDoc(cur);return;}
+ });
+ var langBtn=document.getElementById("langBtn");
+ if(langBtn)langBtn.addEventListener("click",function(){setTimeout(function(){if(!docsPanel.hidden)renderDocs();},80);});
+ renderDocs();
+}
 })();
