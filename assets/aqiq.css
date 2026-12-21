@@ -862,3 +862,27 @@ body.dash-page .dash-overlay{position:static;display:block;background:transparen
 body.dash-page .dash-card,body.dash-page .login-card{margin-inline:auto}
 body.dash-page #closeDash,body.dash-page #closeLogin{display:none}
 @media(max-width:640px){body.dash-page .dash-overlay{padding:16px 10px 36px}.dash-page-head .nav{gap:8px}.back-shop-btn{padding:10px 12px;font-size:12px}}
+
+/* ===== Mail dedicated sub-tabs (Inbox/Sent/Starred/Archived/Compose) ===== */
+.mail-subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 4px;border-bottom:1px solid var(--line-soft);padding-bottom:14px}
+.mail-subtab{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);color:var(--muted);padding:11px 18px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;min-height:46px;border-radius:3px;transition:.3s;cursor:pointer;font-family:inherit}
+.mail-subtab:hover{border-color:var(--gold);color:var(--gold2)}
+.mail-subtab.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171207;border-color:transparent;font-weight:600}
+.mail-subtab .fcount{background:rgba(201,164,92,.16);border:1px solid var(--line);color:inherit;border-radius:999px;min-width:24px;height:24px;padding:0 7px;display:inline-grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:0}
+.mail-subtab.active .fcount{background:#171207;color:var(--gold2);border-color:transparent}
+.mail-subtab .mail-unread-badge{background:var(--gold);color:#171207;border-color:transparent}
+.mail-subtab.active .mail-unread-badge{background:#171207;color:var(--gold2)}
+.mail-compose-tab{margin-inline-start:auto;border-color:var(--gold);color:var(--gold2);font-weight:600}
+.mail-compose-tab:hover{background:rgba(201,164,92,.12)}
+.mail-layout{display:block}
+.mail-row{grid-template-columns:14px 30px 1fr auto}
+.mail-star{font-size:19px;line-height:1;color:var(--faint);padding:6px 2px;margin-top:2px;text-align:center;cursor:pointer}
+.mail-star:hover{color:var(--gold2)}
+.mail-star.on{color:var(--gold)}
+@media(max-width:820px){
+ .mail-subtabs{gap:6px}
+ .mail-subtab{flex:1 1 auto;justify-content:center;padding:10px 8px;font-size:10.5px;letter-spacing:.1em}
+ .mail-compose-tab{margin-inline-start:0}
+ .mail-row{grid-template-columns:12px 28px 1fr}
+ .mail-row .when{grid-column:3}
+}

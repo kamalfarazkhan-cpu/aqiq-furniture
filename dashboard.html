@@ -256,8 +256,14 @@
       <h4 class="dash-sec" data-i18n="mailTitle">Company mail</h4>
       <p class="dash-sec-sub" data-i18n="mailText">Free built-in mail for your team — send to one employee, several, or everyone at once. New client inquiries also arrive here for the admin.</p>
       <div class="free-note" data-i18n-html="freeMailNote"><span class="free-badge">Free</span><b>Free built-in company mail (preview).</b> Messages are saved in this browser, so try the full flow here: compose, send to all, sign out, and sign in as an employee to see it in their inbox. Sending/receiving external email (like Gmail addresses) needs the free SMTP / Zoho Mail setup in your real hosted website — the step-by-step guide is included in the download.</div>
+      <div class="mail-subtabs" role="tablist" aria-label="Mail">
+        <button class="mail-subtab active" type="button" role="tab" aria-selected="true" data-mail-folder="inbox"><span aria-hidden="true">✉</span><span data-i18n="mailInbox">Inbox</span><span class="fcount mail-unread-badge" id="mailCountInbox">0</span></button>
+        <button class="mail-subtab" type="button" role="tab" aria-selected="false" data-mail-folder="sent"><span aria-hidden="true">➤</span><span data-i18n="mailSent">Sent</span><span class="fcount" id="mailCountSent">0</span></button>
+        <button class="mail-subtab" type="button" role="tab" aria-selected="false" data-mail-folder="starred"><span aria-hidden="true">★</span><span data-i18n="mailStarred">Starred</span><span class="fcount" id="mailCountStarred">0</span></button>
+        <button class="mail-subtab" type="button" role="tab" aria-selected="false" data-mail-folder="archived"><span aria-hidden="true">▣</span><span data-i18n="mailArchived">Archived</span><span class="fcount" id="mailCountArchived">0</span></button>
+        <button class="mail-subtab mail-compose-tab" type="button" role="tab" aria-selected="false" id="mailComposeBtn"><span aria-hidden="true">✎</span><span data-i18n="mailCompose">Compose</span></button>
+      </div>
       <div class="mail-toolbar">
-        <button class="btn btn-gold" type="button" id="mailComposeBtn" data-i18n="mailCompose">Compose</button>
         <label class="mail-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="mailSearch" type="search" autocomplete="off" enterkeyhint="search" data-i18n-ph="mailSearchPh" placeholder="Search mail…" aria-label="Search mail"></label>
       </div>
       <form id="mailComposeForm" hidden>
@@ -277,15 +283,8 @@
         <p class="form-err" id="mailErr" role="alert"></p>
       </form>
       <div class="mail-layout" id="mailLayout">
-        <div class="mail-folders" role="group" aria-label="Mail folders">
-          <button class="mail-folder active" type="button" data-mail-folder="inbox"><span data-i18n="mailInbox">Inbox</span><span class="fcount" id="mailCountInbox">0</span></button>
-          <button class="mail-folder" type="button" data-mail-folder="sent"><span data-i18n="mailSent">Sent</span><span class="fcount" id="mailCountSent">0</span></button>
-          <button class="mail-folder" type="button" data-mail-folder="archived"><span data-i18n="mailArchived">Archived</span><span class="fcount" id="mailCountArchived">0</span></button>
-        </div>
-        <div>
-          <div class="mail-list" id="mailList"></div>
-          <div class="mail-detail" id="mailDetail" hidden></div>
-        </div>
+        <div class="mail-list" id="mailList"></div>
+        <div class="mail-detail" id="mailDetail" hidden></div>
       </div>
     </div>
     <div id="dashEmployeesPanel" role="tabpanel" aria-labelledby="tabBtnEmployees" hidden>

@@ -36,6 +36,8 @@ Object.assign(I18N.en,{"tabMail": "Mail", "tabEmployees": "Employees", "quickMai
 Object.assign(I18N.ar,{"tabMail": "البريد", "tabEmployees": "الموظفون", "quickMailT": "بريد الشركة", "quickMailP": "الوارد والمرسل ورسائل جديدة", "quickEmployeesT": "الموظفون", "quickEmployeesP": "أضف حسابات الفريق وأدوارهم", "roleAdmin": "مدير", "roleEmployee": "موظف", "loginText": "سجّل الدخول باسم المستخدم وكلمة المرور. للموظفين: استخدموا الحساب الذي أنشأه المدير لكم.", "createText": "زيارتك الأولى؟ أنشئ حساب المدير للوحة تحكم المعاينة هذه، ثم أضف حسابات الموظفين من لوحة التحكم ← الموظفون. كل شيء يُحفظ في هذا المتصفح فقط.", "previewNote": "<b>معاينة فقط:</b> الحسابات والموظفون والبريد محفوظة في متصفحك (localStorage) وليس على خادم. موقعك الحقيقي القابل للتنزيل يحتوي لوحة التحكم الآمنة الكاملة.", "realSiteNote": "<b>لوحة تحكم المعاينة:</b> التصاميم والمنتجات والموظفون والبريد هنا تُحفظ في هذا المتصفح فقط. موقعك الحقيقي القابل للتنزيل يحتوي لوحة التحكم الآمنة الكاملة — ويمكن تشغيله مجاناً (راجع دليل الإطلاق والبريد المجاني في التنزيل).", "freeLoginNote": "<span class=\"free-badge\">مجاني</span><b>بريد الشركة المجاني مدمج.</b> ينشئ المدير حسابات الموظفين من لوحة التحكم ← الموظفون، ثم يسجّل كل موظف الدخول هنا باسم المستخدم وكلمة المرور الخاصين به لاستخدام البريد والطلبات.", "mailTitle": "بريد الشركة", "mailText": "بريد مجاني مدمج لفريقك — أرسل لموظف واحد أو عدة موظفين أو للجميع دفعة واحدة. طلبات العملاء الجديدة تصل هنا أيضاً للمدير.", "freeMailNote": "<span class=\"free-badge\">مجاني</span><b>بريد شركة مجاني مدمج (معاينة).</b> تُحفظ الرسائل في هذا المتصفح، فجرّب العملية كاملة هنا: اكتب رسالة، أرسلها للجميع، سجّل الخروج، ثم ادخل كموظف لتراها في بريده الوارد. إرسال واستقبال البريد الخارجي (مثل عناوين Gmail) يحتاج إعداد SMTP / Zoho Mail المجاني في موقعك الحقيقي — والدليل خطوة بخطوة موجود في التنزيل.", "mailCompose": "رسالة جديدة", "mailSearchPh": "ابحث في البريد…", "mailTo": "إلى", "mailSubject": "الموضوع", "mailBody": "الرسالة", "mailAttach": "المرفقات (اختياري)", "mailAttachHint": "الملفات الصغيرة (حتى 1 ميغابايت لكل ملف) تُرفق في هذه المعاينة؛ الملفات الأكبر تُذكر بالاسم والحجم فقط.", "mailSend": "إرسال", "mailCancel": "إلغاء", "mailInbox": "الوارد", "mailSent": "المرسل", "mailArchived": "المؤرشف", "mailAll": "كل الموظفين / الفريق كاملاً", "mailYou": "أنت", "mailFrom": "من", "mailToLbl": "إلى", "mailDate": "التاريخ", "mailReply": "رد", "mailArchive": "أرشفة", "mailUnarchive": "نقل إلى الوارد", "mailMarkRead": "تعليم كمقروء", "mailMarkUnread": "تعليم كغير مقروء", "mailBack": "العودة إلى القائمة ←", "mailNoSubject": "(بدون موضوع)", "mailEmptyInboxTitle": "بريدك الوارد فارغ.", "mailEmptyInboxText": "ستظهر هنا الرسائل الجديدة من فريقك.", "mailEmptySentTitle": "لا شيء مرسل بعد.", "mailEmptySentText": "اضغط «رسالة جديدة» للكتابة لفريقك.", "mailEmptyArchivedTitle": "لا شيء مؤرشف.", "mailEmptyArchivedText": "الرسائل المؤرشفة ستنتظرك هنا.", "mailNoResultsTitle": "لا توجد رسائل مطابقة.", "mailNoResultsText": "جرّب كلمة بحث مختلفة.", "mailErrRecipients": "يرجى اختيار مستلم واحد على الأقل.", "mailErrBody": "يرجى كتابة موضوع أو رسالة.", "mailSentToast": "تم إرسال الرسالة ✦", "mailDeletedToast": "تم حذف الرسالة ✦", "mailArchivedToast": "تمت أرشفة الرسالة ✦", "mailUnarchivedToast": "أُعيدت إلى الوارد ✦", "mailAttachNameOnly": "الاسم والحجم فقط في المعاينة", "mailDownload": "تنزيل", "mailInquiryKind": "طلب عميل", "mailRe": "رد: ", "mailWrote": "كتب", "statUnreadMail": "بريد غير مقروء", "statEmployees": "الموظفون", "overviewEmployee": "بريد غير مقروء: {unread} · طلبات عملاء جديدة: {inquiries}", "empTitle": "الموظفون", "empText": "أنشئ حساباً لكل موظف. يسجّل الموظفون الدخول باسم المستخدم وكلمة المرور الخاصين بهم ويرون البريد والطلبات؛ والمدير يرى كل شيء.", "freeEmpNote": "<span class=\"free-badge\">مجاني</span><b>حسابات موظفين مجانية (معاينة).</b> تُحفظ الحسابات والبريد في هذا المتصفح لتجربة النظام. في موقعك الحقيقي تعيش على استضافتك المجانية، والبريد الخارجي يستخدم دليل SMTP / Zoho Mail المجاني الموجود في التنزيل.", "empName": "اسم الموظف", "empRole": "الدور", "empAdd": "إضافة موظف", "empListTitle": "فريقك", "empActive": "نشط", "empInactive": "معطّل", "empMainAdmin": "المدير الرئيسي", "empDeactivate": "تعطيل", "empActivate": "تفعيل", "empDeleteConfirm": "اضغط مرة أخرى للحذف", "empErrFill": "يرجى إضافة الاسم واسم المستخدم وكلمة المرور.", "empErrUsername": "اسم المستخدم: 2–32 حرفاً أو رقماً أو نقطة أو شرطة — بدون مسافات.", "empErrTaken": "اسم المستخدم هذا مستخدم من قبل. اختر اسماً آخر.", "empAddedToast": "تم إنشاء حساب الموظف ✦", "empDeletedToast": "تم حذف الموظف ✦", "empDeactivatedToast": "تم تعطيل الموظف — لن يستطيع تسجيل الدخول ✦", "empActivatedToast": "تم تفعيل الموظف ✦", "empEmptyTitle": "لا يوجد موظفون بعد.", "empEmptyText": "أضف أول موظف من الأعلى — سيصله ترحيب في بريده الوارد.", "errDeactivated": "هذا الحساب معطّل. يرجى مراجعة المدير.", "welcomeMailSubject": "أهلاً بك في بريد شركة عقيق ✦", "welcomeMailBody": "أهلاً بك في الفريق!\n\nهذا بريد شركة عقيق المجاني المدمج. من هنا يمكنك:\n• قراءة الرسائل في البريد الوارد\n• كتابة وإرسال رسالة لزميل واحد أو عدة زملاء أو الفريق كاملاً\n• الرد والبحث والأرشفة والحذف\n• رؤية طلبات تصميم العملاء في تبويب الطلبات\n\n— عقيق", "welcomeAdminSubject": "نظام بريد وموظفي عقيق المجاني جاهز ✦", "welcomeAdminBody": "أهلاً بك أيها المدير!\n\nبريد شركتك المجاني المدمج جاهز:\n1. اذهب إلى لوحة التحكم ← الموظفون وأنشئ حساباً لكل موظف.\n2. في البريد، اضغط «رسالة جديدة» وأرسل لموظف واحد أو عدة موظفين أو كل الموظفين / الفريق كاملاً.\n3. طلبات تصميم العملاء الجديدة تصل هنا إلى بريدك الوارد تلقائياً.\n4. يسجّل الموظفون الدخول بحساباتهم ويرون البريد والطلبات؛ وأنت ترى كل شيء.\n\nهذه المعاينة تحفظ كل شيء في هذا المتصفح. لتشغيل الموقع الحقيقي مجاناً على الإنترنت — مع بريد خارجي عبر SMTP / Zoho Mail المجاني — اتبع دليل الإطلاق والبريد المجاني الموجود في التنزيل.\n\n— عقيق", "inqMailSubject": "طلب تصميم جديد", "inqMailFrom": "موقع عقيق"});
 var SITE_TEXT={en:{},ar:{}};
 try{var _st=JSON.parse(localStorage.getItem("aqiq-site-text-v1")||"null");if(_st&&_st.en&&_st.ar)SITE_TEXT=_st;}catch(e){}
+Object.assign(I18N.en,{"mailStarred":"Starred","mailStar":"Star","mailUnstar":"Unstar","mailForward":"Forward","mailFwd":"Fwd: ","mailEmptyStarredTitle":"No starred mail yet.","mailEmptyStarredText":"Tap the star on any message to keep it here.","mailStarredToast":"Message starred ★","mailUnstarredToast":"Star removed"});
+Object.assign(I18N.ar,{"mailStarred":"المميزة بنجمة","mailStar":"تمييز بنجمة","mailUnstar":"إزالة النجمة","mailForward":"إعادة توجيه","mailFwd":"إعادة توجيه: ","mailEmptyStarredTitle":"لا بريد مميز بنجمة بعد.","mailEmptyStarredText":"اضغط النجمة على أي رسالة للاحتفاظ بها هنا.","mailStarredToast":"تم تمييز الرسالة بنجمة ★","mailUnstarredToast":"أُزيلت النجمة"});
 var LANG=document.documentElement.lang==="ar"?"ar":"en";
 var THEME=document.documentElement.dataset.theme==="light"?"light":"dark";
 function t(k){if(SITE_TEXT[LANG]&&SITE_TEXT[LANG][k])return SITE_TEXT[LANG][k];return (I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;}
@@ -1552,7 +1554,7 @@ function pushMail(from,to,subject,body,attachments,kind){
   var msg={id:"mail-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),
     date:new Date().toISOString(),from:from,to:to.slice(),
     subject:subject||"",body:body||"",attachments:attachments||[],
-    kind:kind||"mail",readBy:{},archivedBy:{},deletedBy:{}};
+    kind:kind||"mail",readBy:{},archivedBy:{},deletedBy:{},starredBy:{}};
   if(from&&from.username)msg.readBy[from.username]=true;
   MAIL.unshift(msg);
   if(!saveMail()){
@@ -1594,6 +1596,7 @@ function isRecipient(m,me){
 function mailInFolder(m,me,folder){
   if(!me||(m.deletedBy&&m.deletedBy[me.username]))return false;
   var archived=!!(m.archivedBy&&m.archivedBy[me.username]);
+  if(folder==="starred")return !!(m.starredBy&&m.starredBy[me.username])&&(isRecipient(m,me)||m.from.username===me.username);
   if(folder==="archived")return archived&&(isRecipient(m,me)||m.from.username===me.username);
   if(folder==="sent")return m.from.username===me.username&&!archived;
   return isRecipient(m,me)&&!archived;
@@ -1661,6 +1664,8 @@ function openCompose(prefill){
   aqiqEl("mailErr").textContent="";
   aqiqEl("mailComposeForm").hidden=false;
   aqiqEl("mailLayout").hidden=true;
+  document.querySelectorAll("[data-mail-folder]").forEach(function(b){b.classList.remove("active");b.setAttribute("aria-selected","false");});
+  var cb=aqiqEl("mailComposeBtn");cb.classList.add("active");cb.setAttribute("aria-selected","true");
   setTimeout(function(){
     var f=aqiqEl(prefill.to&&prefill.to.length?"mailBody":"mailSubject");
     if(f)f.focus();
@@ -1669,6 +1674,7 @@ function openCompose(prefill){
 function closeCompose(){
   aqiqEl("mailComposeForm").hidden=true;
   aqiqEl("mailLayout").hidden=false;
+  var cb=aqiqEl("mailComposeBtn");cb.classList.remove("active");cb.setAttribute("aria-selected","false");
 }
 function renderMail(){
   var me=currentUser();
@@ -1684,14 +1690,16 @@ function renderMail(){
       detail=aqiqEl("mailDetail");
   if(!list||!detail)return;
   if(!me){list.innerHTML="";detail.hidden=true;return;}
-  ["inbox","sent","archived"].forEach(function(f){
+  ["inbox","sent","starred","archived"].forEach(function(f){
     var btn=document.querySelector('[data-mail-folder="'+f+'"]');
-    if(btn)btn.classList.toggle("active",f===mailFolder);
+    if(btn){var composeOpen=composeForm&&!composeForm.hidden;
+      btn.classList.toggle("active",f===mailFolder&&!composeOpen);
+      btn.setAttribute("aria-selected",String(f===mailFolder&&!composeOpen));}
     var c=aqiqEl("mailCount"+f.charAt(0).toUpperCase()+f.slice(1));
     if(c)c.textContent=f==="inbox"?unreadMailCount(me):folderMessages(me,f,"").length;
   });
   var open=mailOpenId?MAIL.filter(function(m){return m.id===mailOpenId;})[0]:null;
-  if(open&&!mailInFolder(open,me,mailFolder)&&!mailInFolder(open,me,"archived"))open=null;
+  if(open&&!mailInFolder(open,me,mailFolder)&&!mailInFolder(open,me,"archived")&&!mailInFolder(open,me,"starred"))open=null;
   if(open){
     list.hidden=true;detail.hidden=false;
     var read=!!(open.readBy&&open.readBy[me.username]);
@@ -1720,6 +1728,9 @@ function renderMail(){
       '<div class="mail-actions">'+
       (open.from.username!==me.username&&findUser(open.from.username)
         ? '<button class="btn btn-gold" type="button" data-mail-reply>'+esc(t("mailReply"))+'</button>':"")+
+      '<button class="ctrl-btn" type="button" data-mail-star>'+((open.starredBy&&open.starredBy[me.username])?"★ ":"☆ ")+
+        esc(t((open.starredBy&&open.starredBy[me.username])?"mailUnstar":"mailStar"))+'</button>'+
+      '<button class="ctrl-btn" type="button" data-mail-forward>'+esc(t("mailForward"))+'</button>'+
       '<button class="ctrl-btn" type="button" data-mail-toggle-read>'+
         esc(t(read?"mailMarkUnread":"mailMarkRead"))+'</button>'+
       '<button class="ctrl-btn" type="button" data-mail-archive>'+
@@ -1732,19 +1743,20 @@ function renderMail(){
   detail.hidden=true;list.hidden=false;
   var msgs=folderMessages(me,mailFolder,mailQuery);
   if(!msgs.length){
-    var key=mailQuery?"NoResults":mailFolder==="sent"?"EmptySent":mailFolder==="archived"?"EmptyArchived":"EmptyInbox";
+    var key=mailQuery?"NoResults":mailFolder==="sent"?"EmptySent":mailFolder==="archived"?"EmptyArchived":mailFolder==="starred"?"EmptyStarred":"EmptyInbox";
     list.innerHTML='<div class="empty"><span class="empty-ic" aria-hidden="true">✉</span><span class="serif">'+
       esc(t("mail"+key+"Title"))+'</span>'+esc(t("mail"+key+"Text"))+'</div>';
     return;
   }
   list.innerHTML=msgs.map(function(m){
     var read=!!(m.readBy&&m.readBy[me.username]);
-    var who=mailFolder==="sent"
+    var who=(mailFolder==="sent"||(mailFolder==="starred"&&m.from.username===me.username&&!isRecipient(m,me)))
       ? t("mailToLbl")+": "+m.to.map(userLabel).join(", ")
       : (m.from.name||m.from.username);
     var snip=String(m.body||"").replace(/\s+/g," ").slice(0,110);
     return '<button class="mail-row'+(read?"":" unread")+'" type="button" data-mail-open="'+esc(m.id)+'">'+
       '<span class="dot" aria-hidden="true"></span>'+
+      '<span class="mail-star'+((m.starredBy&&m.starredBy[me.username])?" on":"")+'" data-mail-star-row="'+esc(m.id)+'" role="button" tabindex="-1" aria-label="'+esc(t((m.starredBy&&m.starredBy[me.username])?"mailUnstar":"mailStar"))+'">'+((m.starredBy&&m.starredBy[me.username])?"★":"☆")+'</span>'+
       '<span><span class="who-line">'+esc(who)+
       (m.kind==="inquiry"?' <span class="kind-pill">'+esc(t("mailInquiryKind"))+'</span>':"")+
       ((m.attachments||[]).length?' <span class="att-ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" style="vertical-align:-2px"><path d="m21 12.5-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 5a3.7 3.7 0 0 1 5.2 5.2l-8.2 8.2a1.8 1.8 0 0 1-2.6-2.6L15 8.2"/></svg></span>':"")+
@@ -1819,6 +1831,15 @@ aqiqEl("dashMailPanel").addEventListener("click",function(e){
   var me=currentUser();if(!me)return;
   var folderBtn=e.target.closest("[data-mail-folder]");
   if(folderBtn){mailFolder=folderBtn.dataset.mailFolder;mailOpenId=null;closeCompose();renderMail();return;}
+  var starRow=e.target.closest("[data-mail-star-row]");
+  if(starRow){
+    var sm=MAIL.filter(function(x){return x.id===starRow.dataset.mailStarRow;})[0];
+    if(sm){sm.starredBy=sm.starredBy||{};
+      if(sm.starredBy[me.username])delete sm.starredBy[me.username];
+      else sm.starredBy[me.username]=true;
+      saveMail();renderMail();}
+    return;
+  }
   var row=e.target.closest("[data-mail-open]");
   if(row){
     mailOpenId=row.dataset.mailOpen;
@@ -1836,6 +1857,23 @@ aqiqEl("dashMailPanel").addEventListener("click",function(e){
       String(open.body||"").split("\n").map(function(l){return "> "+l;}).join("\n");
     mailOpenId=null;
     openCompose({to:[open.from.username],subject:subj,body:quote});
+    return;
+  }
+  if(e.target.closest("[data-mail-star]")){
+    open.starredBy=open.starredBy||{};
+    var wasStarred=!!open.starredBy[me.username];
+    if(wasStarred)delete open.starredBy[me.username];
+    else open.starredBy[me.username]=true;
+    saveMail();renderMail();
+    toast(t(wasStarred?"mailUnstarredToast":"mailStarredToast"));return;
+  }
+  if(e.target.closest("[data-mail-forward]")){
+    var fsubj=open.subject||"";
+    if(fsubj.indexOf(t("mailFwd"))!==0&&fsubj.indexOf("Fwd:")!==0)fsubj=t("mailFwd")+fsubj;
+    var fbody="\n\n— "+t("mailForward")+" —\n"+t("mailFrom")+": "+(open.from.name||open.from.username)+
+      "\n"+t("mailDate")+": "+mailDateStr(open.date,true)+"\n\n"+String(open.body||"");
+    mailOpenId=null;
+    openCompose({to:[],subject:fsubj,body:fbody});
     return;
   }
   if(e.target.closest("[data-mail-toggle-read]")){
