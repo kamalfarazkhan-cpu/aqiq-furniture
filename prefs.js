@@ -9,7 +9,7 @@
 
   var theme = stored(THEME_KEY);
   if (theme !== "dark" && theme !== "light") {
-    theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    theme = "dark"; /* luxury dark/gold is the default; toggle for light */
   }
   var lang = stored(LANG_KEY) === "ar" ? "ar" : "en";
 
@@ -41,11 +41,19 @@
     roomCaption_bedroom: ["A QUIET BEDROOM · ROOM TO REST", "غرفة نوم هادئة · مساحة للراحة"],
     roomCaption_kitchen: ["A WARM KITCHEN · GATHER HERE", "مطبخ دافئ · اجتمعوا هنا"],
     roomCaption_office: ["A CALM OFFICE · SPACE TO FOCUS", "مكتب هادئ · مساحة للتركيز"],
-    heroCaption: ["THE SLOW LIVING EDIT", "مختارات المعيشة الهادئة"],
-    slideCaption1: ["THE SLOW LIVING EDIT", "مختارات المعيشة الهادئة"],
-    slideCaption2: ["THE AQIQ SHOWROOM", "صالة عرض عقيق"],
-    slideCaption3: ["THE QUIET BEDROOM", "غرفة النوم الهادئة"],
-    slideCaption4: ["GATHER & DINE", "اجتمعوا وتناولوا الطعام"],
+    heroCaption: ["Nº 01 · The Living Room", "رقم ٠١ · غرفة المعيشة"],
+    slideCaption1: ["Nº 01 · The Living Room", "رقم ٠١ · غرفة المعيشة"],
+    slideTitle1: ["Gather in the Living Room", "اجتمعوا في غرفة المعيشة"],
+    slideSub1: ["Gather, unwind, and stay a little longer.", "اجتمعوا واسترخوا وامكثوا قليلًا بعد."],
+    slideCaption2: ["Nº 02 · The Bedroom", "رقم ٠٢ · غرفة النوم"],
+    slideTitle2: ["Rest in the Quiet Bedroom", "استريحوا في غرفة النوم الهادئة"],
+    slideSub2: ["Soft linens, warm wood, quiet mornings.", "بياضات ناعمة وخشب دافئ وصباحات هادئة."],
+    slideCaption3: ["Nº 03 · The Dining Room", "رقم ٠٣ · غرفة الطعام"],
+    slideTitle3: ["Come Together & Dine", "اجتمعوا وتناولوا الطعام"],
+    slideSub3: ["Made for long lunches and longer evenings.", "صُنعت لغداء طويل وأمسيات أطول."],
+    slideCaption4: ["Nº 04 · The Showroom", "رقم ٠٤ · صالة العرض"],
+    slideTitle4: ["Inside the AQIQ Showroom", "داخل صالة عرض عقيق"],
+    slideSub4: ["Sit, linger, and see the finishes in real light.", "اجلسوا وتمهّلوا وشاهدوا التشطيبات في ضوء حقيقي."],
     heroSlideshow: ["Hero slideshow", "عرض الصور الرئيسي"],
     slidePrev: ["Previous slide", "الشريحة السابقة"],
     slideNext: ["Next slide", "الشريحة التالية"],
@@ -335,7 +343,9 @@
     "New arrivals, thoughtful finds, and small ways to make home feel like you.":
       "وصل حديثًا، واكتشافات جميلة، وطرق صغيرة لجعل البيت يشبهك.",
     "Sign me up →": "اشترك ←",
-    "Shop the collection": "تسوق المجموعة", "Studio dashboard ↗": "لوحة تحكم الاستوديو ↗", "Shop the collection ↗": "تسوق المجموعة ↗",
+    "Shop the collection": "تسوق المجموعة", "Studio dashboard ↗": "لوحة تحكم الاستوديو ↗", "Dashboard": "لوحة التحكم", "Bag": "الحقيبة",
+    "Signature pieces": "قطع مميزة", "Rooms, composed": "غرف متناسقة", "Craft warranty": "ضمان الحرفية",
+    "Designs": "التصاميم", "Studio": "الاستوديو", "Story": "قصتنا", "Shop the collection ↗": "تسوق المجموعة ↗",
     "© 2026 AQIQ Furniture & Designs": "© 2026 عقيق للأثاث والتصاميم",
     "Made for living, wherever you call home.": "صُنع للحياة، أينما كان بيتك.",
     "Back to top ↑": "العودة إلى الأعلى ↑",

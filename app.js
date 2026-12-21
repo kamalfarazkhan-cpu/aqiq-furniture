@@ -59,10 +59,21 @@ function richText(el, text){
   // Plain text only: escape, then *word* -> gold italic, newline -> break.
   el.innerHTML = esc(text).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\n/g, "<br />");
 }
+const FALLBACK_HERO_CONTENT = {
+  en: { announcement:"Furniture made for the feeling of home", heroEyebrow:"AQIQ · Furniture & Designs",
+    heroHeadline:"Make room\nfor *living.*",
+    heroDescription:"Sculptural pieces in deep tones and brushed gold — furniture composed like jewellery for the home, made to be lived in beautifully, every day.",
+    heroCtaExplore:"Explore the collection", heroCtaDesigns:"View designs & 3D renders", heroCtaPhoto:"Try your photo →" },
+  ar: { announcement:"أثاث صُنع ليشعرك بدفء البيت", heroEyebrow:"عقيق · أثاث وتصاميم",
+    heroHeadline:"اصنع مساحة\nمن أجل *الحياة.*",
+    heroDescription:"قطع نحتية بدرجات عميقة وذهب مصقول — أثاث يُركَّب كالمجوهرات للمنزل، صُنع ليُعاش بجمال كل يوم.",
+    heroCtaExplore:"استكشف المجموعة", heroCtaDesigns:"شاهد التصاميم والرندرات ثلاثية الأبعاد", heroCtaPhoto:"جرّب صورتك ←" }
+};
 function applySiteContent(){
-  if(!siteContent) return;
   const lang = window.AQIQ?.lang === "ar" ? "ar" : "en";
-  const dict = siteContent[lang] || siteContent.en || {};
+  // Static hosting (GitHub Pages) has no /api/content: use built-in hero copy
+  // so Arabic still translates; server content overrides when available.
+  const dict = siteContent ? (siteContent[lang] || siteContent.en || {}) : FALLBACK_HERO_CONTENT[lang];
   document.querySelectorAll("[data-content]").forEach(el=>{
     const value = dict[el.dataset.content];
     if(typeof value === "string" && value.trim()) richText(el, value);
@@ -605,12 +616,13 @@ function observeReveals(elements){
 function initCounters(){
   const counters=document.querySelectorAll("[data-count]"); if(!counters.length) return;
   const run=el=>{
-    const target=Number(el.dataset.count)||0, suffix=el.dataset.suffix||"";
-    if(prefersReducedMotion){ el.textContent=target+suffix; return; }
+    const target=Number(el.dataset.count)||0, suffix=el.dataset.suffix||"", pad=Number(el.dataset.pad)||0;
+    const fmt=v=>String(v).padStart(pad,"0")+suffix;
+    if(prefersReducedMotion){ el.textContent=fmt(target); return; }
     const started=performance.now(), duration=1500;
     const tick=now=>{
       const t=Math.min(1,(now-started)/duration), eased=1-Math.pow(1-t,3);
-      el.textContent=Math.round(target*eased)+suffix;
+      el.textContent=fmt(Math.round(target*eased));
       if(t<1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -631,6 +643,8 @@ function initHeroSlideshow(){
   const dotsWrap=root.querySelector("#hero-slide-dots");
   const countEl=root.querySelector("#hero-slide-count");
   const captionEl=root.querySelector("#hero-slide-caption");
+  const subEl=root.querySelector("#hero-slide-sub");
+  const titleEl=root.querySelector("#hero-slide-title");
   const pauseBtn=root.querySelector("#hero-slide-pause");
   root.style.setProperty("--slide-duration", SLIDE_MS+"ms");
   let index=0, timer=null, startedAt=0, remaining=SLIDE_MS;
@@ -662,6 +676,8 @@ function initHeroSlideshow(){
     countEl.textContent=`${String(index+1).padStart(2,"0")} / ${String(slides.length).padStart(2,"0")}`;
     const lang=window.AQIQ?.lang==="ar"?"ar":"en";
     captionEl.textContent=(siteContent?.[lang]?.[slides[index].dataset.captionKey])||t(slides[index].dataset.captionKey||"heroCaption");
+    if(subEl) subEl.textContent=t(slides[index].dataset.subKey||"slideSub1");
+    if(titleEl) titleEl.textContent=t(slides[index].dataset.titleKey||"slideTitle1");
     root.classList.toggle("is-paused",isPaused());
     pauseBtn.innerHTML=userPaused?'<span aria-hidden="true">▶</span>':'<span aria-hidden="true">❚❚</span>';
     pauseBtn.setAttribute("aria-label",userPaused?t("slidePlay"):t("slidePause"));

@@ -36,13 +36,14 @@
 <div class="announcement"><span data-content="announcement" data-no-i18n>Furniture made for the feeling of home</span><a href="#collection">Find your new favorite ↗</a></div>
 <header class="site-header">
   <button class="menu-button icon-button" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <nav class="main-nav" aria-label="Main navigation">
-    <a href="#collection">Collection</a><a href="#pieces">Pieces</a><a href="#services">Services</a><a href="#projects">Designs &amp; renders</a><a href="#contact">Contact</a><a href="#studio">Virtual studio</a><a href="#story">Our story</a>
-  </nav>
   <a class="brand" href="#" aria-label="AQIQ home"><span class="brand-name">A<span class="brand-accent">.</span>QIQ</span><span class="brand-subtitle">FURNITURE &amp; DESIGNS</span></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#collection">Collection</a><a href="#pieces">Pieces</a><a href="#services">Services</a><a href="#projects">Designs</a><a href="#contact">Contact</a><a href="#studio">Studio</a><a href="#story">Story</a>
+  </nav>
   <div class="header-actions"><span data-prefs-slot></span>
     <button class="icon-button search-button" type="button" aria-label="Search furniture"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg></button>
-    <button class="icon-button bag-button" type="button" aria-label="Open shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="bag-count" aria-live="polite">0</span></button>
+    <a class="header-box dashboard-link" href="admin.html"><span class="header-box-icon" aria-hidden="true">▦</span><span class="header-box-label">Dashboard</span></a>
+    <button class="header-box bag-button" type="button" aria-label="Open shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="header-box-label">Bag</span><span class="bag-count" aria-live="polite">0</span></button>
   </div>
   <form class="search-panel" role="search">
     <label class="sr-only" for="site-search">Search furniture</label>
@@ -54,38 +55,39 @@
 <main id="main-content" tabindex="-1">
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> <span data-content="heroEyebrow" data-no-i18n>A softer place to land</span></p>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> <span data-content="heroEyebrow" data-no-i18n>AQIQ · Furniture &amp; Designs</span></p>
       <h1 data-content="heroHeadline" data-no-i18n>Make room<br />for <em>living.</em></h1>
-      <p class="hero-description" data-content="heroDescription" data-no-i18n>Pieces that make slowing down feel natural. Thoughtfully designed to turn the everyday into something lovely.</p>
+      <p class="hero-description" data-content="heroDescription" data-no-i18n>Sculptural pieces in deep tones and brushed gold — furniture composed like jewellery for the home, made to be lived in beautifully, every day.</p>
       <div class="hero-actions">
-        <a class="button button-gold" href="#collection" data-content="heroCtaExplore" data-no-i18n>Explore the collection ↗</a>
-        <a class="button button-outline" href="#projects" data-content="heroCtaDesigns" data-no-i18n>Designs &amp; 3D renders</a>
+        <a class="button button-gold" href="#collection" data-content="heroCtaExplore" data-no-i18n>Explore the collection</a>
+        <a class="button button-outline" href="#projects" data-content="heroCtaDesigns" data-no-i18n>View designs &amp; 3D renders</a>
         <button class="text-link hero-text-button" type="button" id="hero-upload-photo" data-content="heroCtaPhoto" data-no-i18n>Try your photo →</button>
       </div>
       <div class="hero-stats" aria-label="AQIQ at a glance">
-        <div><strong><span data-count="8">0</span></strong><span>Curated pieces</span></div>
-        <div><strong><span data-count="4">0</span></strong><span>Room previews</span></div>
-        <div><strong><span data-count="360" data-suffix="°">0°</span></strong><span>3D viewing</span></div>
+        <div><strong><span data-count="8" data-pad="2">08</span></strong><span>Signature pieces</span></div>
+        <div><strong><span data-count="3" data-pad="2">03</span></strong><span>Rooms, composed</span></div>
+        <div><strong><span data-count="10" data-suffix="yr">10yr</span></strong><span>Craft warranty</span></div>
       </div>
       <div class="hero-note"><span class="hero-note-mark">✳</span><span data-i18n="heroNote">Good design.<br />Better days.</span></div>
     </div>
     <div class="hero-visual hero-slideshow" id="hero-slideshow" role="region" aria-roledescription="carousel" aria-label="Hero slideshow">
-      <figure class="hero-slide is-active" data-caption-key="slideCaption1">
+      <figure class="hero-slide is-active" data-caption-key="slideCaption1" data-sub-key="slideSub1" data-title-key="slideTitle1">
         <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85" alt="A warm, sunlit living room with a linen sofa and natural wood furniture" width="1600" height="1067" decoding="async" fetchpriority="high" />
       </figure>
-      <figure class="hero-slide" data-caption-key="slideCaption2" aria-hidden="true">
-        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=85" alt="The AQIQ showroom, a considered luxury living space" width="1600" height="1067" decoding="async" loading="lazy" />
-      </figure>
-      <figure class="hero-slide" data-caption-key="slideCaption3" aria-hidden="true">
+      <figure aria-hidden="true" class="hero-slide" data-caption-key="slideCaption2" data-sub-key="slideSub2" data-title-key="slideTitle2">
         <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1800&q=85" alt="A calm bedroom with a natural wood bed and soft linens" width="1600" height="1067" decoding="async" loading="lazy" />
       </figure>
-      <figure class="hero-slide" data-caption-key="slideCaption4" aria-hidden="true">
+      <figure aria-hidden="true" class="hero-slide" data-caption-key="slideCaption3" data-sub-key="slideSub3" data-title-key="slideTitle3">
         <img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=1800&q=85" alt="An inviting dining space with wooden furniture" width="1600" height="1067" decoding="async" loading="lazy" />
       </figure>
-      <div class="hero-image-label"><span id="hero-slide-count">01 / 04</span><span id="hero-slide-caption">THE SLOW LIVING EDIT</span></div>
+      <figure aria-hidden="true" class="hero-slide" data-caption-key="slideCaption4" data-sub-key="slideSub4" data-title-key="slideTitle4">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=85" alt="The AQIQ showroom, a considered luxury living space" width="1600" height="1067" decoding="async" loading="lazy" />
+      </figure>
+      <div class="hero-image-label"><span id="hero-slide-caption">Nº 01 · The Living Room</span><span id="hero-slide-title">Gather in the Living Room</span><span id="hero-slide-sub">Gather, unwind, and stay a little longer.</span></div>
       <div class="hero-slide-controls">
         <button class="hero-slide-btn" type="button" id="hero-slide-prev" aria-label="Previous slide"><span aria-hidden="true">‹</span></button>
         <div class="hero-slide-dots" id="hero-slide-dots" role="group" aria-label="Hero slideshow"></div>
+        <span id="hero-slide-count">01 / 04</span>
         <button class="hero-slide-btn" type="button" id="hero-slide-pause" aria-label="Pause slideshow" aria-pressed="false"><span aria-hidden="true">❚❚</span></button>
         <button class="hero-slide-btn" type="button" id="hero-slide-next" aria-label="Next slide"><span aria-hidden="true">›</span></button>
       </div>
