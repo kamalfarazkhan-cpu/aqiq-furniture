@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230c0b09'/%3E%3Crect x='3' y='3' width='58' height='58' rx='8' fill='none' stroke='%23c9a45c' stroke-width='2'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23e6c987' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230c0b09'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23e6c987' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<title>Dashboard — AQIQ Furniture &amp; Designs</title>
+<meta name="description" content="AQIQ Furniture &amp; Designs — luxury furniture in Saudi Riyal (SAR), interior design services, 3D renders and true 3D previews for living rooms, bedrooms, kitchens and offices.">
+<meta name="author" content="AQIQ Furniture &amp; Designs">
+<link rel="canonical" href="https://kamalfarazkhan-cpu.github.io/aqiq-furniture/dashboard.html">
+<meta property="og:url" content="https://kamalfarazkhan-cpu.github.io/aqiq-furniture/">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0b09">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6efe1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AQIQ Furniture &amp; Designs">
+<meta property="og:title" content="AQIQ Furniture &amp; Designs — Make room for living">
+<meta property="og:description" content="Luxury furniture in SAR, interior design services, 3D renders and true 3D previews.">
+<meta property="og:image" content="https://kamalfarazkhan-cpu.github.io/aqiq-furniture/">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1055">
+<meta property="og:image:alt" content="A luxurious dark living room with gold accents and elegant furniture">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AQIQ Furniture &amp; Designs — Make room for living">
+<meta name="twitter:description" content="Luxury furniture in SAR, interior design services, 3D renders and true 3D previews.">
+<meta name="twitter:image" content="https://kamalfarazkhan-cpu.github.io/aqiq-furniture/">
+
+<script>try{var _t=localStorage.getItem("aqiq-theme"),_l=localStorage.getItem("aqiq-lang");if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t;if(_l==="ar"||_l==="en"){document.documentElement.lang=_l;document.documentElement.dir=_l==="ar"?"rtl":"ltr";}}catch(e){}</script>
+<script src="assets/aqiq-assets.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/aqiq.css">
+</head>
+<body class="dash-page">
+<header class="dash-page-head"><div class="wrap nav">
+  <a class="back-shop-btn" href="index.html" data-i18n="backShop">← Back to shop</a>
+  <a class="logo" href="index.html" aria-label="AQIQ Furniture and Designs — home" data-i18n-aria="logoHome"><div class="name">A<span>.</span>QIQ</div><div class="sub" data-i18n="logoSub">Furniture &amp; Designs</div></a>
+  <div class="header-actions">
+    <button class="hbtn" id="themeBtn" type="button" aria-label="Switch to light theme"></button>
+    <button class="hbtn lang-btn" id="langBtn" type="button" aria-label="Switch language to Arabic"><span id="langEn" class="on">EN</span><span class="sep">|</span><span id="langAr" class="off">عربي</span></button>
+  </div>
+</div></header>
+<main>
+<div class="viewer3d" id="viewer3d" role="dialog" aria-modal="true" aria-labelledby="v3dTitle" aria-hidden="true">
+  <div class="viewer-card">
+    <div class="viewer-head">
+      <div><p class="eyebrow" data-i18n="viewerEyebrow">3D Preview</p><h3 id="v3dTitle"></h3><p class="vmeta" id="v3dMeta"></p></div>
+      <button class="x" id="closeViewer3d" aria-label="Close 3D viewer">✕</button>
+    </div>
+    <div class="model-stage viewer-stage" id="v3dStage">
+      <img class="model-backdrop" aria-hidden="true" decoding="async" id="v3dBackdrop" src="" data-asset="i3" alt="">
+      <div class="model-host" id="v3dHost"></div>
+      <div class="model-loading" id="v3dLoading" hidden><span class="spinner" aria-hidden="true"></span><span data-i18n="loading3d">Loading 3D model…</span></div>
+      <div class="model-error" id="v3dError" hidden><div class="err-card"><strong data-i18n="err3dTitle">This 3D file could not be opened</strong><p id="v3dErrMsg"></p><p data-i18n="modelHelp"></p></div></div>
+      <div class="model-toolbar" role="group" aria-label="3D viewer controls">
+        <button class="model-tool" type="button" data-backdrop="Living" data-i18n="living">Living</button>
+        <button class="model-tool" type="button" data-backdrop="Bedroom" data-i18n="bedroom">Bedroom</button>
+        <button class="model-tool" type="button" data-backdrop="Kitchen" data-i18n="kitchen">Kitchen</button>
+        <button class="model-tool" type="button" data-backdrop="Office" data-i18n="office">Office</button>
+        <span class="spacer"></span>
+        <button class="model-tool" type="button" id="v3dAuto" aria-pressed="true"><span>Auto-rotate</span></button>
+        <button class="model-tool" type="button" id="v3dReset" data-i18n="resetView">Reset view</button>
+        <button class="model-tool" type="button" id="v3dFull" data-i18n="fullscreen">Fullscreen</button>
+      </div>
+    </div>
+    <p class="viewer-help" data-i18n="modelHelp">Supported: GLB, glTF, OBJ, STL, PLY, FBX, DAE (Collada), 3DS and USDZ. STEP, IGES, SKP, MAX and BLEND files need conversion to GLB, FBX or OBJ first.</p>
+  </div>
+</div>
+
+
+<div class="modal" id="legalModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+  <div class="modal-card legal-card">
+    <button class="x modal-close" id="closeLegal" type="button" aria-label="Close">✕</button>
+    <div class="legal-body">
+      <p class="eyebrow" data-i18n="footLegal">Legal</p>
+      <h3 id="legalTitle"></h3>
+      <p class="legal-review" data-i18n="legalReview">Draft for review — please review and replace this text with your final policy before launch.</p>
+      <div id="legalContent"></div>
+      <button class="btn btn-gold legal-close" type="button" id="legalCloseBtn" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<input class="sr-file" id="dash3dFile" type="file" accept=".glb,.gltf,.obj,.stl,.ply,.fbx,.dae,.3ds,.usdz,model/gltf-binary,model/gltf+json,model/obj,model/stl" data-i18n-aria="upload3d" aria-label="Upload 3D file">
+
+<div class="dash-overlay" id="dashOverlay" role="dialog" aria-modal="true" aria-label="Dashboard" aria-hidden="true">
+  <div class="login-card" id="loginCard">
+    <button class="x modal-close" id="closeLogin" aria-label="Close">✕</button>
+    <p class="eyebrow" data-i18n="dashboard">Dashboard</p>
+    <div id="createBox">
+      <h3 data-i18n="createTitle">Create your login</h3>
+      <p class="sub" data-i18n="createText">First visit? Choose a username and password for this preview dashboard. They are saved only in this browser.</p>
+      <form id="createForm">
+        <label class="field"><span data-i18n="username">Username</span><input id="createUser" data-i18n-aria="username" aria-label="Username" autocomplete="username" required></label>
+        <label class="field"><span data-i18n="password">Password</span><input id="createPass" data-i18n-aria="password" aria-label="Password" type="password" autocomplete="new-password" required></label>
+        <label class="field"><span data-i18n="confirmPassword">Confirm password</span><input id="createPass2" data-i18n-aria="confirmPassword" aria-label="Confirm password" type="password" autocomplete="new-password" required></label>
+        <button class="btn btn-gold" type="submit" data-i18n="createBtn">Create login &amp; open dashboard</button>
+        <p class="form-err" id="createErr" role="alert"></p>
+      </form>
+    </div>
+    <div id="loginBox" hidden>
+      <h3 data-i18n="loginTitle">Welcome back</h3>
+      <p class="sub" data-i18n="loginText">Log in with the username and password you created for this preview.</p>
+      <form id="loginForm">
+        <label class="field"><span data-i18n="username">Username</span><input id="loginUser" data-i18n-aria="username" aria-label="Username" autocomplete="username" required></label>
+        <label class="field"><span data-i18n="password">Password</span><input id="loginPass" data-i18n-aria="password" aria-label="Password" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-gold" type="submit" data-i18n="loginBtn">Log in to dashboard</button>
+        <p class="form-err" id="loginErr" role="alert"></p>
+      </form>
+      <button class="link-btn" type="button" id="resetLoginBtn" data-i18n="resetLogin">Forgot it? Reset preview login</button>
+    </div>
+    <div class="preview-note" data-i18n-html="previewNote"><b>Preview only:</b> this login lives in your browser (localStorage), not on a server. Your downloadable real website has the full secure dashboard.</div>
+    <div class="free-note" data-i18n-html="freeLoginNote"><span class="free-badge">Free</span><b>Free company mail is built in.</b> The admin creates employee logins in Dashboard → Employees; each employee then signs in here with their own username and password to use Mail and Inquiries.</div>
+  </div>
+
+  <div class="dash-card" id="dashCard" hidden>
+    <div class="dash-head">
+      <div>
+        <p class="eyebrow" data-i18n="dashboard">Dashboard</p>
+        <h3 data-i18n="manageTitle">Manage your website</h3>
+        <p class="who"><span data-i18n="welcome">Welcome</span>, <b id="dashWho"></b><span class="role-pill" id="dashRole"></span> · <span data-i18n="manageText">Changes appear in the shop instantly and are saved in this browser.</span></p>
+      </div>
+      <div class="dash-actions">
+        <button class="ctrl-btn" type="button" id="viewShopBtn" data-i18n="backShop">← Back to shop</button>
+        <button class="ctrl-btn" type="button" id="viewGalleryBtn" data-i18n="viewGallery">View gallery</button>
+        <button class="ctrl-btn" type="button" id="logoutBtn" data-i18n="logout">Log out</button>
+        <button class="x" id="closeDash" aria-label="Close dashboard">✕</button>
+      </div>
+    </div>
+    <div class="dash-stats" id="dashStats"></div>
+    <div class="dash-overview">
+      <h4 data-i18n="quickTitle">Quick actions</h4>
+      <p class="dash-overview-text" id="dashOverviewText"></p>
+      <div class="quick-actions">
+        <button class="quick-action" type="button" data-quick-action="upload" data-admin-only><strong data-i18n="quickUploadT">Upload a new design</strong><span data-i18n="quickUploadP">Add render images and a 3D file</span></button>
+        <button class="quick-action" type="button" data-quick-action="inquiries"><strong data-i18n="quickInquiriesT">Review inquiries</strong><span data-i18n="quickInquiriesP">Client requests and their status</span></button>
+        <button class="quick-action" type="button" data-quick-action="mail"><strong data-i18n="quickMailT">Company mail</strong><span data-i18n="quickMailP">Inbox, sent and new messages</span></button>
+        <button class="quick-action" type="button" data-quick-action="employees" data-admin-only><strong data-i18n="quickEmployeesT">Employees</strong><span data-i18n="quickEmployeesP">Add staff logins and roles</span></button>
+        <button class="quick-action" type="button" data-quick-action="text" data-admin-only><strong data-i18n="quickTextT">Edit website text</strong><span data-i18n="quickTextP">English and Arabic wording</span></button>
+        <button class="quick-action" type="button" data-quick-action="contact" data-admin-only><strong data-i18n="quickContactT">Contact &amp; location</strong><span data-i18n="quickContactP">Phone, WhatsApp and directions</span></button>
+      </div>
+    </div>
+    <div class="dash-tabs" role="tablist" aria-label="Dashboard sections">
+      <button class="dash-tab active" type="button" role="tab" id="tabBtnMain" aria-controls="dashMainPanel" aria-selected="true" data-dash-tab="main" data-admin-only data-i18n="tabMain">Designs &amp; Products</button>
+      <button class="dash-tab" type="button" role="tab" id="tabBtnInquiries" aria-controls="dashInqPanel" aria-selected="false" data-dash-tab="inquiries"><span data-i18n="tabInquiries">Inquiries</span><span class="inq-badge" id="inqBadge" hidden>0</span></button>
+      <button class="dash-tab" type="button" role="tab" id="tabBtnMail" aria-controls="dashMailPanel" aria-selected="false" data-dash-tab="mail"><span data-i18n="tabMail">Mail</span><span class="inq-badge" id="mailBadge" hidden>0</span></button>
+      <button class="dash-tab" type="button" role="tab" id="tabBtnEmployees" aria-controls="dashEmployeesPanel" aria-selected="false" data-dash-tab="employees" data-admin-only data-i18n="tabEmployees">Employees</button>
+      <button class="dash-tab" type="button" role="tab" id="tabBtnContent" aria-controls="dashContentPanel" aria-selected="false" data-dash-tab="content" data-admin-only data-i18n="tabContent">Website Text &amp; Contact</button>
+    </div>
+    <div id="dashMainPanel" role="tabpanel" aria-labelledby="tabBtnMain">
+    <h4 class="dash-sec" id="designFormTitle" data-i18n="uploadDesign">Upload a new design</h4>
+    <p class="dash-sec-sub" data-i18n="uploadDesignText">Add a title, room and summary, then upload your 3D render images. The design appears in the gallery on the website right away.</p>
+    <form id="designForm">
+      <div class="add-grid">
+        <label class="field"><span data-i18n="designTitle">Design title</span><input id="designTitle" data-i18n-aria="designTitle" aria-label="Design title" data-i18n-ph="designTitlePh" placeholder="e.g. Marble &amp; Gold Living Room" required></label>
+        <label class="field"><span data-i18n="roomType">Room type</span>
+          <select id="designRoom" data-i18n-aria="roomType" aria-label="Room type"><option value="Living" data-i18n="living">Living</option><option value="Bedroom" data-i18n="bedroom">Bedroom</option><option value="Kitchen" data-i18n="kitchen">Kitchen</option><option value="Office" data-i18n="office">Office</option></select></label>
+        <label class="field"><span data-i18n="status">Status</span>
+          <select id="designStatus" data-i18n-aria="status" aria-label="Status"><option value="published" data-i18n="published">Published</option><option value="hidden" data-i18n="hidden">Hidden</option></select></label>
+        <label class="field wide"><span data-i18n="summary">Summary</span><textarea id="designSummary" rows="3" data-i18n-aria="summary" aria-label="Summary" data-i18n-ph="summaryPh" placeholder="A few words about this design — materials, mood, finishes…"></textarea></label>
+        <div class="field wide"><span data-i18n="renderImages">3D render images</span>
+          <label class="upload-box" id="uploadBox" for="designFiles">
+            <svg class="up-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            <strong data-i18n="chooseImages">Tap to upload render images</strong>
+            <small data-i18n="renderImagesHint">You can choose several images at once (JPG, PNG, WebP). They are resized for the website automatically.</small>
+          </label>
+          <input class="sr-file" id="designFiles" type="file" accept="image/*" multiple aria-label="Upload 3D render images">
+          <div class="thumb-grid" id="designThumbs"></div>
+        </div>
+        <label class="field wide"><span data-i18n="renderUrls">…or paste image URLs (optional)</span><textarea id="designUrls" rows="2" data-i18n-aria="renderUrls" aria-label="Image URLs" data-i18n-ph="renderUrlsPh" placeholder="One image link per line — https://…"></textarea></label>
+        <div class="field wide"><span data-i18n="upload3d">Upload 3D file (optional)</span>
+          <label class="upload-box model-upload-box" id="designModelBox" for="designModelFile">
+            <svg class="up-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9L12 2.5Z"/><path d="M3 7.5 12 12.5l9-5M12 12.5v9"/></svg>
+            <strong data-i18n="choose3d">Tap to upload a 3D file — or drop it here</strong>
+            <small data-i18n="modelHelp">Supported: GLB, glTF, OBJ, STL, PLY, FBX, DAE (Collada), 3DS and USDZ. STEP, IGES, SKP, MAX and BLEND files need conversion to GLB, FBX or OBJ first. For glTF with separate texture files, upload a single GLB instead. The model previews here immediately, before you save.</small>
+          </label>
+          <input class="sr-file" id="designModelFile" type="file" accept=".glb,.gltf,.obj,.stl,.ply,.fbx,.dae,.3ds,.usdz,model/gltf-binary,model/gltf+json,model/obj,model/stl" data-i18n-aria="upload3d" aria-label="Upload 3D file">
+          <p class="model-storage-note" data-i18n="modelStorageNote">In this preview, 3D files are saved in this browser (IndexedDB) — best under 50 MB. Larger files preview and stay for this session only.</p>
+          <div class="model-file-info" id="designModelInfo" hidden></div>
+          <div class="model-preview" id="designModelPreviewWrap" hidden>
+            <div class="model-stage">
+              <img class="model-backdrop" aria-hidden="true" decoding="async" id="designModelBackdrop" src="" data-asset="i3" alt="">
+              <div class="model-host" id="designModelHost"></div>
+              <div class="model-loading" id="designModelLoading" hidden><span class="spinner" aria-hidden="true"></span><span data-i18n="loading3d">Loading 3D model…</span></div>
+              <div class="model-error" id="designModelError" hidden><div class="err-card"><strong data-i18n="err3dTitle">This 3D file could not be opened</strong><p id="designModelErrMsg"></p><p data-i18n="modelHelp"></p></div></div>
+              <div class="model-toolbar">
+                <button class="model-tool" type="button" id="designModelRoomBtn"></button>
+                <span class="spacer"></span>
+                <button class="model-tool" type="button" id="designModelAuto" aria-pressed="true"></button>
+                <button class="model-tool" type="button" id="designModelReset"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-btns">
+        <button class="btn btn-gold" type="submit" id="designSubmit" data-i18n="publishDesign">Publish design</button>
+        <button class="ctrl-btn" type="button" id="cancelEditBtn" data-i18n="cancelEdit" hidden>Cancel editing</button>
+      </div>
+      <p class="form-err" id="designErr" role="alert"></p>
+    </form>
+    <h4 class="dash-sec" data-i18n="designsManage">Your designs</h4>
+    <p class="dash-sec-sub" data-i18n="designsManageText">Preview, edit, publish, hide or delete designs. Published designs show in the gallery.</p>
+    <div id="designList"></div>
+    <h4 class="dash-sec" data-i18n="manageProducts">Products</h4>
+    <div id="dashList"></div>
+    <h4 class="dash-sec" data-i18n="addProduct">Add a product</h4>
+    <p class="dash-sec-sub" data-i18n="addProductText">Name, room, price in SAR and a photo link. It will appear in the shop right away.</p>
+    <form id="addForm">
+      <div class="add-grid">
+        <label class="field"><span data-i18n="prodName">Product name</span><input id="addName" data-i18n-aria="prodName" aria-label="Product name" required placeholder="e.g. Marble Side Table"></label>
+        <label class="field"><span data-i18n="category">Category</span>
+          <select id="addCat" data-i18n-aria="category" aria-label="Category"><option value="Living" data-i18n="living">Living</option><option value="Bedroom" data-i18n="bedroom">Bedroom</option><option value="Dining" data-i18n="dining">Dining</option></select></label>
+        <label class="field"><span data-i18n="priceSar">Price (SAR)</span><input id="addPrice" data-i18n-aria="priceSar" aria-label="Price (SAR)" type="number" min="1" step="1" required placeholder="2500"></label>
+        <label class="field wide"><span data-i18n="photoUrl">Photo URL (optional)</span><input id="addPhoto" data-i18n-aria="photoUrl" aria-label="Photo URL (optional)" type="url" data-i18n-ph="photoUrlPh" placeholder="https://… (leave empty to use a sample photo)"></label>
+        <div class="field wide"><span data-i18n="upload3d">Upload 3D file (optional)</span>
+          <label class="upload-box model-upload-box" id="productModelBox" for="productModelFile">
+            <svg class="up-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9L12 2.5Z"/><path d="M3 7.5 12 12.5l9-5M12 12.5v9"/></svg>
+            <strong data-i18n="choose3d">Tap to upload a 3D file — or drop it here</strong>
+            <small data-i18n="modelHelp">Supported: GLB, glTF, OBJ, STL, PLY, FBX, DAE (Collada), 3DS and USDZ. STEP, IGES, SKP, MAX and BLEND files need conversion to GLB, FBX or OBJ first. For glTF with separate texture files, upload a single GLB instead. The model previews here immediately, before you save.</small>
+          </label>
+          <input class="sr-file" id="productModelFile" type="file" accept=".glb,.gltf,.obj,.stl,.ply,.fbx,.dae,.3ds,.usdz,model/gltf-binary,model/gltf+json,model/obj,model/stl" data-i18n-aria="upload3d" aria-label="Upload 3D file">
+          <p class="model-storage-note" data-i18n="modelStorageNote">In this preview, 3D files are saved in this browser (IndexedDB) — best under 50 MB. Larger files preview and stay for this session only.</p>
+          <div class="model-file-info" id="productModelInfo" hidden></div>
+          <div class="model-preview" id="productModelPreviewWrap" hidden>
+            <div class="model-stage">
+              <img class="model-backdrop" aria-hidden="true" decoding="async" id="productModelBackdrop" src="" data-asset="i3" alt="">
+              <div class="model-host" id="productModelHost"></div>
+              <div class="model-loading" id="productModelLoading" hidden><span class="spinner" aria-hidden="true"></span><span data-i18n="loading3d">Loading 3D model…</span></div>
+              <div class="model-error" id="productModelError" hidden><div class="err-card"><strong data-i18n="err3dTitle">This 3D file could not be opened</strong><p id="productModelErrMsg"></p><p data-i18n="modelHelp"></p></div></div>
+              <div class="model-toolbar">
+                <button class="model-tool" type="button" id="productModelRoomBtn"></button>
+                <span class="spacer"></span>
+                <button class="model-tool" type="button" id="productModelAuto" aria-pressed="true"></button>
+                <button class="model-tool" type="button" id="productModelReset"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-gold" type="submit" data-i18n="addBtn">Add to shop</button>
+      <p class="form-err" id="addErr" role="alert"></p>
+    </form>
+    </div>
+    <div id="dashInqPanel" role="tabpanel" aria-labelledby="tabBtnInquiries" hidden>
+      <h4 class="dash-sec" data-i18n="inqManage">Client inquiries</h4>
+      <p class="dash-sec-sub" data-i18n="inqManageText">Design inquiries sent from the website. Update the status as you work with each client.</p>
+      <div id="inquiryList"></div>
+    </div>
+
+    <div id="dashMailPanel" role="tabpanel" aria-labelledby="tabBtnMail" hidden>
+      <h4 class="dash-sec" data-i18n="mailTitle">Company mail</h4>
+      <p class="dash-sec-sub" data-i18n="mailText">Free built-in mail for your team — send to one employee, several, or everyone at once. New client inquiries also arrive here for the admin.</p>
+      <div class="free-note" data-i18n-html="freeMailNote"><span class="free-badge">Free</span><b>Free built-in company mail (preview).</b> Messages are saved in this browser, so try the full flow here: compose, send to all, sign out, and sign in as an employee to see it in their inbox. Sending/receiving external email (like Gmail addresses) needs the free SMTP / Zoho Mail setup in your real hosted website — the step-by-step guide is included in the download.</div>
+      <div class="mail-toolbar">
+        <button class="btn btn-gold" type="button" id="mailComposeBtn" data-i18n="mailCompose">Compose</button>
+        <label class="mail-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="mailSearch" type="search" autocomplete="off" enterkeyhint="search" data-i18n-ph="mailSearchPh" placeholder="Search mail…" aria-label="Search mail"></label>
+      </div>
+      <form id="mailComposeForm" hidden>
+        <div class="add-grid">
+          <div class="field wide"><span data-i18n="mailTo">To</span>
+            <div class="recipient-grid" id="mailRecipients"></div>
+          </div>
+          <label class="field wide"><span data-i18n="mailSubject">Subject</span><input id="mailSubject" data-i18n-aria="mailSubject" aria-label="Subject"></label>
+          <label class="field wide"><span data-i18n="mailBody">Message</span><textarea id="mailBody" rows="7" data-i18n-aria="mailBody" aria-label="Message"></textarea></label>
+          <label class="field wide"><span data-i18n="mailAttach">Attachments (optional)</span><input id="mailFiles" type="file" multiple data-i18n-aria="mailAttach" aria-label="Attachments (optional)"></label>
+        </div>
+        <p class="dash-sec-sub" data-i18n="mailAttachHint">Small files (up to 1 MB each) are attached in this preview; larger files are listed by name and size only.</p>
+        <div class="form-btns">
+          <button class="btn btn-gold" type="submit" id="mailSendBtn" data-i18n="mailSend">Send</button>
+          <button class="ctrl-btn" type="button" id="mailCancelBtn" data-i18n="mailCancel">Cancel</button>
+        </div>
+        <p class="form-err" id="mailErr" role="alert"></p>
+      </form>
+      <div class="mail-layout" id="mailLayout">
+        <div class="mail-folders" role="group" aria-label="Mail folders">
+          <button class="mail-folder active" type="button" data-mail-folder="inbox"><span data-i18n="mailInbox">Inbox</span><span class="fcount" id="mailCountInbox">0</span></button>
+          <button class="mail-folder" type="button" data-mail-folder="sent"><span data-i18n="mailSent">Sent</span><span class="fcount" id="mailCountSent">0</span></button>
+          <button class="mail-folder" type="button" data-mail-folder="archived"><span data-i18n="mailArchived">Archived</span><span class="fcount" id="mailCountArchived">0</span></button>
+        </div>
+        <div>
+          <div class="mail-list" id="mailList"></div>
+          <div class="mail-detail" id="mailDetail" hidden></div>
+        </div>
+      </div>
+    </div>
+    <div id="dashEmployeesPanel" role="tabpanel" aria-labelledby="tabBtnEmployees" hidden>
+      <h4 class="dash-sec" data-i18n="empTitle">Employees</h4>
+      <p class="dash-sec-sub" data-i18n="empText">Create a login for each employee. Employees sign in with their own username and password and see Mail and Inquiries; admins see everything.</p>
+      <div class="free-note" data-i18n-html="freeEmpNote"><span class="free-badge">Free</span><b>Free employee accounts (preview).</b> Accounts and mail are saved in this browser for trying the system. In your real hosted website they live on your free hosting, and external email uses the free SMTP / Zoho Mail guide included in the download.</div>
+      <form id="empForm">
+        <div class="add-grid">
+          <label class="field"><span data-i18n="empName">Employee name</span><input id="empName" data-i18n-aria="empName" aria-label="Employee name" autocomplete="off" required></label>
+          <label class="field"><span data-i18n="username">Username</span><input id="empUsername" data-i18n-aria="username" aria-label="Username" autocomplete="off" dir="ltr" required></label>
+          <label class="field"><span data-i18n="empRole">Role</span>
+            <select id="empRole" data-i18n-aria="empRole" aria-label="Role"><option value="employee" data-i18n="roleEmployee">Employee</option><option value="admin" data-i18n="roleAdmin">Admin</option></select></label>
+          <label class="field"><span data-i18n="password">Password</span><input id="empPass" data-i18n-aria="password" aria-label="Password" type="password" autocomplete="new-password" required></label>
+        </div>
+        <button class="btn btn-gold" type="submit" data-i18n="empAdd">Add employee</button>
+        <p class="form-err" id="empErr" role="alert"></p>
+      </form>
+      <h4 class="dash-sec" data-i18n="empListTitle">Your team</h4>
+      <div id="empList"></div>
+    </div>
+    <div id="dashContentPanel" role="tabpanel" aria-labelledby="tabBtnContent" hidden>
+      <h4 class="dash-sec" id="editTextHeading" data-i18n="editTextTitle">Edit website text</h4>
+      <p class="dash-sec-sub" data-i18n="editTextText">Change the words on the website in English and Arabic. Saving updates the website immediately in both languages.</p>
+      <div class="lang-tabs" role="group" aria-label="Text language">
+        <button class="dash-tab active" type="button" data-text-lang="en">English</button>
+        <button class="dash-tab" type="button" data-text-lang="ar">العربية</button>
+      </div>
+      <form id="siteTextForm">
+        <div class="text-field-group" id="textFieldsEn"></div>
+        <div class="text-field-group" id="textFieldsAr" hidden></div>
+        <div class="form-btns">
+          <button class="btn btn-gold" type="submit" data-i18n="saveText">Save website text</button>
+          <button class="ctrl-btn" type="button" id="resetTextBtn" data-i18n="resetText">Reset text to default</button>
+        </div>
+        <p class="form-err" id="siteTextErr" role="alert"></p>
+      </form>
+      <h4 class="dash-sec" id="contactSettingsHeading" data-i18n="contactSettingsTitle">Contact &amp; location settings</h4>
+      <p class="dash-sec-sub" data-i18n="contactSettingsText">Your business details for the Contact section and footer. The Get Directions button uses your Google Maps link, or builds one from your address.</p>
+      <form id="contactForm">
+        <div class="add-grid">
+          <label class="field"><span data-i18n="bizName">Business name</span><input id="cBusiness" data-i18n-aria="bizName" aria-label="Business name"></label>
+          <label class="field"><span data-i18n="cPhone">Phone</span><input id="cPhone" data-i18n-aria="cPhone" aria-label="Phone" type="tel" dir="ltr" placeholder="+966 11 xxx xxxx"></label>
+          <label class="field"><span data-i18n="cWhats">WhatsApp number</span><input id="cWhats" data-i18n-aria="cWhats" aria-label="WhatsApp number" type="tel" dir="ltr" placeholder="+966 5x xxx xxxx"></label>
+          <label class="field"><span data-i18n="cEmail">Email</span><input id="cEmail" data-i18n-aria="cEmail" aria-label="Email" type="email" dir="ltr"></label>
+          <label class="field wide"><span data-i18n="cAddress">Address</span><input id="cAddress" data-i18n-aria="cAddress" aria-label="Address" data-i18n-ph="cAddressPh" placeholder="Street, district"></label>
+          <label class="field"><span data-i18n="inqCity">City</span><input id="cCity" data-i18n-aria="inqCity" aria-label="City"></label>
+          <label class="field"><span data-i18n="cHours">Working hours</span><input id="cHours" data-i18n-aria="cHours" aria-label="Working hours" data-i18n-ph="cHoursPh" placeholder="Mon – Sat · 10am – 8pm"></label>
+          <label class="field wide"><span data-i18n="cMaps">Google Maps link / directions URL</span><input id="cMaps" data-i18n-aria="cMaps" aria-label="Google Maps link" type="url" dir="ltr" placeholder="https://maps.google.com/…"></label>
+          <label class="field"><span>Instagram</span><input id="cInstagram" aria-label="Instagram link" type="url" dir="ltr" placeholder="https://instagram.com/…"></label>
+          <label class="field"><span>Facebook</span><input id="cFacebook" aria-label="Facebook link" type="url" dir="ltr" placeholder="https://facebook.com/…"></label>
+          <label class="field"><span>TikTok</span><input id="cTiktok" aria-label="TikTok link" type="url" dir="ltr" placeholder="https://tiktok.com/@…"></label>
+        </div>
+        <button class="btn btn-gold" type="submit" data-i18n="saveContact">Save contact settings</button>
+        <p class="form-err" id="contactErr" role="alert"></p>
+      </form>
+    </div>
+    <div class="preview-note" data-i18n-html="realSiteNote"><b>Preview dashboard:</b> designs, renders and product edits here are saved only in this browser. Your downloadable real website has the full secure dashboard.</div>
+    <button class="link-btn" type="button" id="resetProductsBtn" data-admin-only data-i18n="resetProducts">Restore original products</button><br>
+    <button class="link-btn" type="button" id="resetDesignsBtn" data-admin-only data-i18n="resetDesigns">Restore sample designs</button>
+  </div>
+</div>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/aqiq-app.js"></script>
+</body>
+</html>
