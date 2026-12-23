@@ -1390,3 +1390,94 @@ body.shop-page #contact .contact-grid>div:nth-child(2)>h3,body.shop-page #contac
  body.shop-page .menu-btn{width:44px;height:44px;flex:none}
  body.shop-page header .wrap.nav{gap:6px;padding-inline:12px}
 }
+
+/* ===== Light theme contrast fix v20261223-6: preview light palette =====
+   Preview light: bg #f5efe3, surface #fbf7ec, card #fffdf7, text #241b0f,
+   muted rgba(36,27,15,.7), gold-ink #8a6a2f. v5 port hardcoded dark card
+   backgrounds while light vars made text dark = invisible. Map every
+   hardcoded dark surface to light card/surface; gold text on light -> #8a6a2f.
+   Hero + offer cards stay dark with cream text (as in preview). */
+html[data-theme="light"]{--bg:#f5efe3;--bg2:#fbf7ec;--panel:#fffdf7;--ink:#241b0f;--muted:rgba(36,27,15,.72);--faint:rgba(36,27,15,.58);--gold:#9a7a3f;--gold2:#8a6a2f;--line:rgba(154,122,63,.42);--line-soft:rgba(154,122,63,.24)}
+html[data-theme="light"] body.shop-page{background:radial-gradient(90% 340px at 50% 0%,rgba(198,161,91,.2),transparent 65%),#f5efe3;color:#241b0f}
+html[data-theme="light"] body.shop-page .trust-item,
+html[data-theme="light"] body.shop-page .faq-item,
+html[data-theme="light"] body.shop-page .review-form,
+html[data-theme="light"] body.shop-page .inquiry-form,
+html[data-theme="light"] body.shop-page footer,
+html[data-theme="light"] body.shop-page .drawer{background:#fbf7ec;color:#241b0f}
+html[data-theme="light"] body.shop-page .card,
+html[data-theme="light"] body.shop-page .design-card,
+html[data-theme="light"] body.shop-page .svc-card,
+html[data-theme="light"] body.shop-page .review-card,
+html[data-theme="light"] body.shop-page .contact-row{background:#fffdf7;color:#241b0f;box-shadow:0 16px 36px -28px rgba(90,66,25,.45)}
+html[data-theme="light"] body.shop-page .card:hover,
+html[data-theme="light"] body.shop-page .design-card:hover,
+html[data-theme="light"] body.shop-page .svc-card:hover,
+html[data-theme="light"] body.shop-page .review-card:hover{box-shadow:0 24px 50px rgba(90,66,25,.22)}
+html[data-theme="light"] body.shop-page .chip{background:#fbf7ec;color:#241b0f}
+html[data-theme="light"] body.shop-page .chip.active{color:#1a1305}
+html[data-theme="light"] body.shop-page .search input,
+html[data-theme="light"] body.shop-page .field input,
+html[data-theme="light"] body.shop-page .field select,
+html[data-theme="light"] body.shop-page .field textarea{background:#ffffff;color:#241b0f}
+html[data-theme="light"] body.shop-page .search input::placeholder,
+html[data-theme="light"] body.shop-page .field input::placeholder,
+html[data-theme="light"] body.shop-page .field textarea::placeholder{color:rgba(36,27,15,.55)}
+/* gold/cream text on light surfaces -> readable gold-ink */
+html[data-theme="light"] body.shop-page .sec-head .eyebrow,
+html[data-theme="light"] body.shop-page .sec-head h2 em,
+html[data-theme="light"] body.shop-page .card .cat-name,
+html[data-theme="light"] body.shop-page .card .price,
+html[data-theme="light"] body.shop-page .svc-card .req,
+html[data-theme="light"] body.shop-page .design-card .add-btn,
+html[data-theme="light"] body.shop-page .design-card .room-badge,
+html[data-theme="light"] body.shop-page .faq-ic,
+html[data-theme="light"] body.shop-page .subtotal .val,
+html[data-theme="light"] body.shop-page .search svg,
+html[data-theme="light"] body.shop-page .field label{color:#8a6a2f}
+html[data-theme="light"] body.shop-page .design-card h3{color:#f3ead9} /* over image gradient */
+html[data-theme="light"] body.shop-page .add-btn{color:#241b0f}
+html[data-theme="light"] body.shop-page .add-btn:hover{color:#1a1305}
+html[data-theme="light"] body.shop-page .wa-btn{color:#12804a;border-color:rgba(18,128,74,.55);background:rgba(18,128,74,.07)}
+html[data-theme="light"] body.shop-page .faq-q{color:#241b0f}
+html[data-theme="light"] body.shop-page .faq-item.open .faq-ic{background:#c6a15b;color:#1a1305}
+html[data-theme="light"] body.shop-page .review-stars{color:#9a7a3f}
+html[data-theme="light"] body.shop-page .contact-row .k{color:#241b0f}
+/* header scrolled in light: cream bar, dark text (preview header-bg) */
+html[data-theme="light"] body.shop-page header.scrolled,
+html[data-theme="light"] body.shop-page header.solid{background:rgba(251,247,236,.96);color:#241b0f;box-shadow:0 1px 0 var(--line),0 18px 44px rgba(90,66,25,.16)}
+html[data-theme="light"] body.shop-page header.scrolled .logo .name,
+html[data-theme="light"] body.shop-page header.solid .logo .name{color:#241b0f}
+html[data-theme="light"] body.shop-page header.scrolled .logo .sub,
+html[data-theme="light"] body.shop-page header.solid .logo .sub{color:#8a6a2f}
+html[data-theme="light"] body.shop-page header.scrolled .navlinks a,
+html[data-theme="light"] body.shop-page header.solid .navlinks a{color:rgba(36,27,15,.88)}
+html[data-theme="light"] body.shop-page header.scrolled .navlinks a.active,
+html[data-theme="light"] body.shop-page header.solid .navlinks a.active{color:#8a6a2f}
+html[data-theme="light"] body.shop-page header.scrolled .hbtn,
+html[data-theme="light"] body.shop-page header.solid .hbtn{color:#241b0f;background:transparent;border-color:rgba(154,122,63,.55)}
+html[data-theme="light"] body.shop-page .mobile-menu{background:rgba(251,247,236,.97)}
+html[data-theme="light"] body.shop-page .mobile-menu a{color:#241b0f}
+/* modal / lightbox / toast / generic panels */
+html[data-theme="light"] .modal-card,
+html[data-theme="light"] .lightbox-card,
+html[data-theme="light"] .viewer-card,
+html[data-theme="light"] .dash-card,
+html[data-theme="light"] .login-card{background:#fffdf7;color:#241b0f}
+html[data-theme="light"] .drawer{color:#241b0f}
+html[data-theme="light"] .toast{background:#fffdf7;color:#241b0f}
+/* dashboard light: ensure panels/inputs/tables readable */
+html[data-theme="light"] body.dash-page{background:#f5efe3;color:#241b0f}
+html[data-theme="light"] body.dash-page header{background:rgba(251,247,236,.97);color:#241b0f}
+html[data-theme="light"] body.dash-page .hbtn{color:#241b0f;border-color:rgba(154,122,63,.55)}
+html[data-theme="light"] body.dash-page input,
+html[data-theme="light"] body.dash-page select,
+html[data-theme="light"] body.dash-page textarea{background:#ffffff;color:#241b0f}
+html[data-theme="light"] body.shop-page .btn-ghost{color:#241b0f;background:rgba(255,253,247,.6);border-color:rgba(154,122,63,.6)}
+html[data-theme="light"] body.shop-page .btn-ghost:hover{color:#1a1305;background:linear-gradient(135deg,#e8cf9a,#c6a15b 55%,#9a7a3f)}
+html[data-theme="light"] body.shop-page .hero .btn-ghost{color:#f3ead9;background:rgba(10,9,7,.3);border-color:rgba(243,234,217,.55)}
+html[data-theme="light"] body.shop-page footer .logo .name{color:#241b0f}
+html[data-theme="light"] body.shop-page footer .logo .sub{color:#8a6a2f}
+body.shop-page .offer-badge{background:none}
+body.shop-page .offer-code small{color:rgba(243,234,217,.72)}
+body.shop-page .offer-code:hover small,body.shop-page .offer-code.copied small{color:#171207}
