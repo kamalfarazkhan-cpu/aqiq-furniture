@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="aqiq-version" content="20261223-6">
+<meta name="aqiq-version" content="20261223-7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230c0b09'/%3E%3Crect x='3' y='3' width='58' height='58' rx='8' fill='none' stroke='%23c9a45c' stroke-width='2'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23e6c987' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230c0b09'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23e6c987' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <title>Dashboard — AQIQ Furniture &amp; Designs</title>
@@ -33,13 +33,13 @@
 <meta name="twitter:image" content="https://kamalfarazkhan-cpu.github.io/aqiq-furniture/">
 
 <script>try{var _t=localStorage.getItem("aqiq-theme"),_l=localStorage.getItem("aqiq-lang");if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t;if(_l==="ar"||_l==="en"){document.documentElement.lang=_l;document.documentElement.dir=_l==="ar"?"rtl":"ltr";}}catch(e){}</script>
-<script src="assets/aqiq-assets.js?v=20261223-6"></script>
+<script src="assets/aqiq-assets.js?v=20261223-7"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/aqiq.css?v=20261223-6">
+<link rel="stylesheet" href="assets/aqiq.css?v=20261223-7">
 <script>/* AQIQ boot + version failsafe: stale cache can never keep the old design */
-(function(){var VERSION="20261223-6";window.__AQIQ_VERSION=VERSION;var done=false;
+(function(){var VERSION="20261223-7";window.__AQIQ_VERSION=VERSION;var done=false;
 function revealAll(){document.querySelectorAll("[data-reveal]").forEach(function(el){el.classList.add("in-view","revealed");});
  document.querySelectorAll(".skeleton-card").forEach(function(el){el.remove();});
  ["grid","designGrid"].forEach(function(id){var g=document.getElementById(id);if(g)g.removeAttribute("aria-busy");});}
@@ -58,7 +58,7 @@ else document.addEventListener("DOMContentLoaded",function(){setTimeout(check,30
 setTimeout(check,6000);})();
 </script>
 </head>
-<body class="dash-page">
+<body class="dash-page dash-modern">
 <noscript><div style="background:#171310;color:#f0d9a0;padding:18px 24px;text-align:center;font-family:Georgia,serif;font-size:17px">AQIQ Furniture &amp; Designs — please enable JavaScript to view the collection, designs and 3D previews. / يرجى تفعيل الجافا سكريبت لعرض المجموعة والتصاميم</div><style>[data-reveal]{clip-path:none!important;transform:none!important}.skeleton-card{display:none!important}</style></noscript>
 
 <header class="dash-page-head"><div class="wrap nav">
@@ -156,6 +156,21 @@ setTimeout(check,6000);})();
         <button class="x" id="closeDash" aria-label="Close dashboard">✕</button>
       </div>
     </div>
+    <nav class="dash-side" id="dashSideNav" aria-label="Dashboard sections">
+      <p class="dash-side-label" data-i18n="dashSectionsTitle">Dashboard sections</p>
+      <button class="dash-side-btn" type="button" data-dash-open="home" data-dash-nav="home"><span class="dash-side-ic" aria-hidden="true">⌂</span><span class="dash-side-txt" data-i18n="dashNavHome">Overview</span></button>
+      <button class="dash-side-btn" type="button" data-dash-open="tour" data-dash-nav="tour" data-admin-only><span class="dash-side-ic" aria-hidden="true">▶</span><span class="dash-side-txt" data-i18n="tabTour">Homepage Tour</span></button>
+      <button class="dash-side-btn" type="button" data-dash-open="main" data-dash-nav="main" data-admin-only><span class="dash-side-ic" aria-hidden="true">▦</span><span class="dash-side-txt" data-i18n="tabMain">Designs &amp; Products</span></button>
+      <button class="dash-side-btn" type="button" data-dash-open="categories" data-dash-nav="categories" data-admin-only><span class="dash-side-ic" aria-hidden="true">☰</span><span class="dash-side-txt" data-i18n="tabCategories">Categories</span></button>
+      <button class="dash-side-btn" type="button" data-dash-open="offers" data-dash-nav="offers" data-admin-only><span class="dash-side-ic" aria-hidden="true">%</span><span class="dash-side-txt" data-i18n="tabOffers">Offers</span></button>
+      <button class="dash-side-btn" type="button" data-dash-open="reviews" data-dash-nav="reviews" data-admin-only><span class="dash-side-ic" aria-hidden="true">★</span><span class="dash-side-txt" data-i18n="tabReviews">Reviews</span><span class="inq-badge" id="sideRevBadge" hidden>0</span></button>
+      <button class="dash-side-btn" type="button" data-dash-open="faq" data-dash-nav="faq" data-admin-only><span class="dash-side-ic" aria-hidden="true">?</span><span class="dash-side-txt" data-i18n="tabFaq">FAQ</span></button>
+      <button class="dash-side-btn" type="button" data-dash-open="docs" data-dash-nav="docs" data-admin-only><span class="dash-side-ic" aria-hidden="true">▤</span><span class="dash-side-txt" data-i18n="tabDocs">Invoices &amp; Quotations</span></button>
+      <button class="dash-side-btn" type="button" data-dash-open="inquiries" data-dash-nav="inquiries"><span class="dash-side-ic" aria-hidden="true">✉</span><span class="dash-side-txt" data-i18n="tabInquiries">Inquiries</span><span class="inq-badge" id="sideInqBadge" hidden>0</span></button>
+      <button class="dash-side-btn" type="button" data-dash-open="mail" data-dash-nav="mail"><span class="dash-side-ic" aria-hidden="true">✎</span><span class="dash-side-txt" data-i18n="tabMail">Mail</span><span class="inq-badge" id="sideMailBadge" hidden>0</span></button>
+      <button class="dash-side-btn" type="button" data-dash-open="employees" data-dash-nav="employees" data-admin-only><span class="dash-side-ic" aria-hidden="true">⚑</span><span class="dash-side-txt" data-i18n="tabEmployees">Employees</span></button>
+      <button class="dash-side-btn" type="button" data-dash-open="content" data-dash-nav="content" data-admin-only><span class="dash-side-ic" aria-hidden="true">Aa</span><span class="dash-side-txt" data-i18n="tabContent">Website Text &amp; Contact</span></button>
+    </nav>
     <div id="dashHome">
     <div class="dash-stats" id="dashStats"></div>
     <div class="dash-overview">
@@ -494,9 +509,9 @@ setTimeout(check,6000);})();
   </div>
 </div>
 
-<p class="site-version" dir="ltr" style="text-align:center;padding:18px">AQIQ Dashboard · Version 20261223-6</p>
+<p class="site-version" dir="ltr" style="text-align:center;padding:18px">AQIQ Dashboard · Version 20261223-7</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/aqiq-app.js?v=20261223-6"></script>
+<script src="assets/aqiq-app.js?v=20261223-7"></script>
 </body>
 </html>
