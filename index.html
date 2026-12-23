@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="aqiq-version" content="20261223-4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230c0b09'/%3E%3Crect x='3' y='3' width='58' height='58' rx='8' fill='none' stroke='%23c9a45c' stroke-width='2'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23e6c987' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230c0b09'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23e6c987' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <title>AQIQ Furniture &amp; Designs — Make room for living</title>
@@ -29,21 +33,22 @@
 <meta name="twitter:image" content="https://kamalfarazkhan-cpu.github.io/aqiq-furniture/">
 
 <script>try{var _t=localStorage.getItem("aqiq-theme"),_l=localStorage.getItem("aqiq-lang");if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t;if(_l==="ar"||_l==="en"){document.documentElement.lang=_l;document.documentElement.dir=_l==="ar"?"rtl":"ltr";}}catch(e){}</script>
-<script src="assets/aqiq-assets.js?v=20261223-3"></script>
+<script src="assets/aqiq-assets.js?v=20261223-4"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/aqiq.css?v=20261223-3">
-<script>/* AQIQ boot failsafe: never leave skeletons/reveals stuck (stale cache, slow or failed assets) */
-(function(){var done=false;
+<link rel="stylesheet" href="assets/aqiq.css?v=20261223-4">
+<script>/* AQIQ boot + version failsafe: stale cache can never keep the old design */
+(function(){var VERSION="20261223-4";window.__AQIQ_VERSION=VERSION;var done=false;
 function revealAll(){document.querySelectorAll("[data-reveal]").forEach(function(el){el.classList.add("in-view","revealed");});
  document.querySelectorAll(".skeleton-card").forEach(function(el){el.remove();});
  ["grid","designGrid"].forEach(function(id){var g=document.getElementById(id);if(g)g.removeAttribute("aria-busy");});}
+function bustReload(){try{var k="aqiq-ver-retry-"+VERSION;
+ if(sessionStorage.getItem(k))return false;sessionStorage.setItem(k,"1");
+ var u=new URL(location.href);u.searchParams.set("v",VERSION+"-"+Date.now());location.replace(u.toString());return true;}catch(e){return false;}}
 function check(){if(done)return;done=true;
- if(window.__aqiqBooted){revealAll();return;}
- /* app script did not run: one automatic cache-busting reload, then show content + message */
- try{if(!sessionStorage.getItem("aqiq-boot-retry")){sessionStorage.setItem("aqiq-boot-retry","1");
-   var u=new URL(location.href);u.searchParams.set("v",Date.now());location.replace(u.toString());return;}}catch(e){}
+ if(window.__aqiqBooted&&window.__aqiqVersion===VERSION){revealAll();return;}
+ if(bustReload())return;
  revealAll();
  ["resultLine","designResult"].forEach(function(id){var el=document.getElementById(id);
   if(el&&/loading/i.test(el.textContent))el.textContent="Please refresh the page (Ctrl+F5) — a newer version is available. / يرجى تحديث الصفحة";});}
@@ -82,7 +87,7 @@ setTimeout(check,6000);})();
     <div class="wrap hero-inner">
       <p class="eyebrow" data-i18n="heroEyebrow">A.QIQ &nbsp;·&nbsp; The Home Tour</p>
       <h1 id="heroTitle"><span class="hero-line"><span data-i18n="heroLine1">Make room</span></span><span class="hero-line"><span data-i18n-html="heroLine2">for <em>living.</em></span></span></h1>
-      <p class="lede" id="heroLede">Scroll and the camera walks you through nine rooms — Arrival to the Master Suite. Every piece you see can be yours.</p>
+      <p class="lede" id="heroLede">Step inside. Scroll, and the camera glides from room to room — furniture composed like architecture, finished in charcoal and brushed gold.</p>
       <div class="hero-ctas"><a class="btn btn-gold" href="#collection" data-i18n="explore">Explore the Collection</a><button class="btn btn-ghost" type="button" id="playTourBtn"><span aria-hidden="true">▶</span><span data-i18n="playTour">Play the Tour</span></button></div>
       <div class="hero-show">
         <div class="slide-caption" id="slideCaption">
@@ -356,7 +361,7 @@ setTimeout(check,6000);})();
     <div><h3 data-i18n="footConcierge">Concierge</h3><div class="foot-contact" id="footContact"></div></div>
   </div>
   <p style="color:var(--muted);font-size:12.5px;padding-bottom:18px" data-i18n="sarNote">All prices in Saudi Riyal (SAR).</p>
-  <div class="foot-bottom"><span id="footRights">© 2026 AQIQ Furniture &amp; Designs</span><span class="foot-legal"><button class="legal-link" type="button" data-legal="privacy" data-i18n="privacy">Privacy Policy</button><button class="legal-link" type="button" data-legal="terms" data-i18n="terms">Terms &amp; Conditions</button></span><span data-i18n="makeRoom">Make room for living. ✦</span></div>
+  <div class="foot-bottom"><span id="footRights">© 2026 AQIQ Furniture &amp; Designs</span><span class="foot-legal"><button class="legal-link" type="button" data-legal="privacy" data-i18n="privacy">Privacy Policy</button><button class="legal-link" type="button" data-legal="terms" data-i18n="terms">Terms &amp; Conditions</button></span><span data-i18n="makeRoom">Make room for living. ✦</span><span class="site-version" dir="ltr">Version 20261223-4</span></div>
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
@@ -447,7 +452,7 @@ setTimeout(check,6000);})();
 <button class="back-top" type="button" id="backTop" hidden aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/aqiq-app.js?v=20261223-3"></script>
+<script src="assets/aqiq-app.js?v=20261223-4"></script>
 <script>
 (function(){function fitChrome(){var t=document.querySelector('.topbar'),h=document.querySelector('header');var v=0;if(v>0)document.documentElement.style.setProperty('--chrome-h',v+'px');}
 fitChrome();window.addEventListener('resize',fitChrome);window.addEventListener('orientationchange',fitChrome);

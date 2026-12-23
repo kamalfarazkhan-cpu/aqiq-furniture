@@ -192,7 +192,7 @@ header.scrolled .nav{padding-top:10px;padding-bottom:10px}
 @keyframes lineRise{from{transform:translateY(112%)}to{transform:none}}
 .hero .eyebrow,.hero .rule,.hero p.lede,.hero-ctas,.hero-stats{animation:heroFade 1s cubic-bezier(.16,.8,.24,1) both}
 .hero .rule{animation:heroFade 1s .12s both}
-.hero p.lede{animation-delay:.38s}.hero-ctas{animation-delay:.52s}.hero-stats{animation-delay:.68s}
+.hero p.lede{animation-delay:.15s}.hero-ctas{animation-delay:.25s}.hero-stats{animation-delay:.35s}
 @keyframes heroFade{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 /* scroll reveal */
 .anim [data-reveal]{clip-path:inset(14% 0 14% 0);transform:translateY(34px);transition:clip-path .95s cubic-bezier(.16,.8,.24,1),transform .95s cubic-bezier(.16,.8,.24,1);transition-delay:var(--d,0ms);will-change:clip-path,transform}
