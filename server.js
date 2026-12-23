@@ -283,7 +283,7 @@ function sanitizeOffers(list) {
     productId: cleanPlainText(o.productId || "all", 80),
     percent: Math.min(90, Math.max(0, Math.round(+o.percent || 0))) || null,
     salePrice: Math.max(0, Math.round(+o.salePrice || 0)) || null,
-    badge: cleanPlainText(o.badge, 30),
+    badge: cleanPlainText(o.badge, 30), code: cleanPlainText(o.code, 30).toUpperCase(),
     start: /^\d{4}-\d{2}-\d{2}$/.test(o.start || "") ? o.start : "",
     end: /^\d{4}-\d{2}-\d{2}$/.test(o.end || "") ? o.end : "",
     active: o.active !== false,

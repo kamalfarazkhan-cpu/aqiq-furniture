@@ -1020,3 +1020,28 @@ html[dir="rtl"] .hero-stage::after{background:linear-gradient(180deg,rgba(12,11,
 .tour-thumb-preview{margin-top:12px}
 .tour-thumb-preview img{width:min(320px,100%);aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:3px}
 @media(max-width:760px){.tour-row{grid-template-columns:76px 1fr}.tour-row-thumb{width:76px;height:52px}.tour-row .row-actions{grid-column:1/-1;flex-wrap:wrap}}
+
+/* ===== Preview parity polish (20261223-2): like AQIQ Modern Tour Preview ===== */
+header{box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.menu-btn{display:none;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.mobile-menu{display:flex;flex-direction:column;padding:8px 28px 20px;border-top:1px solid var(--line-soft);background:rgba(12,11,9,.97)}
+.mobile-menu[hidden]{display:none}
+.mobile-menu a{padding:14px 4px;min-height:48px;display:flex;align-items:center;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--line-soft)}
+.mobile-menu a:last-child{border-bottom:0;color:var(--gold2)}
+html[data-theme="light"] .mobile-menu{background:rgba(246,239,225,.98)}
+@media(max-width:1180px){.menu-btn{display:inline-flex}}
+.btn,.chip,.hbtn,.bag-btn{min-height:44px}
+.chip{padding:12px 22px;border-radius:999px}
+.chip.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171207;border-color:transparent;font-weight:600}
+.search{border-radius:999px;padding-inline:18px}
+.card,.design-card,.offer-card,.review-card,.svc-card{border-radius:14px}
+.card:hover,.design-card:hover,.offer-card:hover,.review-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.card:hover .ph img{transform:scale(1.07)}
+.offer-code{display:inline-flex;align-items:center;gap:12px;margin-top:16px;padding:11px 18px;min-height:44px;background:rgba(201,164,92,.1);border:1px dashed var(--gold);border-radius:10px;color:var(--gold2);letter-spacing:.22em;font-weight:600;transition:.3s}
+.offer-code small{letter-spacing:.14em;text-transform:uppercase;font-size:10px;color:var(--muted);font-weight:500}
+.offer-code:hover,.offer-code.copied{background:var(--gold);color:#171207}
+.offer-code:hover small,.offer-code.copied small{color:#171207}
+.sec-head h2{letter-spacing:.01em}
+.drawer{border-start-start-radius:18px;border-end-start-radius:18px}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.card:hover,.design-card:hover,.offer-card:hover,.review-card:hover{transform:none}}

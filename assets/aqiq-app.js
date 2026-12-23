@@ -192,8 +192,8 @@ document.addEventListener("click",function(e){
  if(e.target.closest&&e.target.closest("#orderWhatsBtn")){if(cartCount())waOpen(waBagMessage());}
 });
 /* ---------- Offers, reviews, auto-Arabic translation ---------- */
-Object.assign(I18N.en,{"tabOffers":"Offers","tabReviews":"Reviews","offersEyebrow":"Limited Offers","offersTitle":"Special <em>offers.</em>","offersText":"Seasonal savings on signature pieces — sale prices in SAR, applied automatically in your bag.","offersManage":"Offers & discounts","offersManageText":"Create offers in English — Arabic is auto-translated on save if left empty (needs internet; please review). Active offers show on the website with sale prices.","offerTitle":"Offer title (English) *","offerTitleAr":"Offer title (Arabic, auto)","offerDesc":"Description (English)","offerDescAr":"Description (Arabic, auto)","offerProduct":"Product","offerAllProducts":"All products","offerPercent":"Discount %","offerSalePrice":"…or sale price (SAR, single product)","offerBadge":"Badge text","offerStart":"Start date (optional)","offerEnd":"End date (optional)","offerSave":"Save offer","offerErr":"Add a title and a discount % (1–90) or a sale price.","offerSavedToast":"Offer saved — the website is updated ✦","offerDeletedToast":"Offer deleted ✦","offerEndsIn":"Ends in","offerDay":"day","offerDays":"days","offerToday":"Ends today","reviewsEyebrow":"Customer Reviews","reviewsTitle":"Loved in <em>real homes.</em>","reviewsAverage":"Average {avg} / 5 from {count} reviews","reviewsManage":"Customer reviews","reviewsManageText":"Approve client reviews before they show on the website. Add or edit reviews in English — Arabic auto-translates on save if empty.","reviewWrite":"Write a review","reviewName":"Your name *","reviewRating":"Rating *","reviewProduct":"Product (optional)","reviewText":"Your review *","reviewTextAr":"Review (Arabic, auto)","reviewSend":"Send review","reviewSave":"Save review","reviewErr":"Please add your name and your review.","reviewPendingOk":"Thank you — your review was received and will appear after approval ✦","reviewSavedToast":"Review saved ✦","reviewDeletedToast":"Review deleted ✦","reviewApprove":"Approve","reviewHide":"Hide","reviewPending":"Pending","autoTranslate":"Auto-translate to Arabic","translating":"Translating to Arabic…","translatedOk":"Arabic auto-translated — please review before publishing.","translateFail":"Auto-translation failed — check your internet connection, or type the Arabic manually.","designTitleAr":"Design title (Arabic, auto)","summaryAr":"Summary (Arabic, auto)","prodNameAr":"Product name (Arabic, auto)","prodDesc":"Description (English)","prodDescAr":"Description (Arabic, auto)"});
-Object.assign(I18N.ar,{"tabOffers":"العروض","tabReviews":"التقييمات","offersEyebrow":"عروض محدودة","offersTitle":"عروض <em>خاصة.</em>","offersText":"توفير موسمي على القطع المميزة — أسعار مخفضة بالريال السعودي تُطبق تلقائياً في حقيبتك.","offersManage":"العروض والخصومات","offersManageText":"أنشئ العروض بالإنجليزية — تُترجم العربية تلقائياً عند الحفظ إذا تُركت فارغة (تحتاج إنترنت؛ يرجى المراجعة).","offerTitle":"عنوان العرض (بالإنجليزية) *","offerTitleAr":"عنوان العرض (بالعربية، تلقائي)","offerDesc":"الوصف (بالإنجليزية)","offerDescAr":"الوصف (بالعربية، تلقائي)","offerProduct":"المنتج","offerAllProducts":"كل المنتجات","offerPercent":"نسبة الخصم %","offerSalePrice":"…أو سعر البيع (SAR، لمنتج واحد)","offerBadge":"نص الشارة","offerStart":"تاريخ البدء (اختياري)","offerEnd":"تاريخ الانتهاء (اختياري)","offerSave":"حفظ العرض","offerErr":"أضف عنواناً ونسبة خصم (1–90) أو سعر بيع.","offerSavedToast":"تم حفظ العرض — الموقع محدّث ✦","offerDeletedToast":"تم حذف العرض ✦","offerEndsIn":"ينتهي خلال","offerDay":"يوم","offerDays":"أيام","offerToday":"ينتهي اليوم","reviewsEyebrow":"تقييمات العملاء","reviewsTitle":"محبوبة في <em>بيوت حقيقية.</em>","reviewsAverage":"المتوسط {avg} / 5 من {count} تقييم","reviewsManage":"تقييمات العملاء","reviewsManageText":"اعتمد تقييمات العملاء قبل ظهورها في الموقع. أضف أو عدّل بالإنجليزية — تُترجم العربية تلقائياً عند الحفظ إذا كانت فارغة.","reviewWrite":"اكتب تقييماً","reviewName":"اسمك *","reviewRating":"التقييم *","reviewProduct":"المنتج (اختياري)","reviewText":"تقييمك *","reviewTextAr":"التقييم (بالعربية، تلقائي)","reviewSend":"إرسال التقييم","reviewSave":"حفظ التقييم","reviewErr":"يرجى إضافة اسمك وتقييمك.","reviewPendingOk":"شكراً — استلمنا تقييمك وسيظهر بعد الاعتماد ✦","reviewSavedToast":"تم حفظ التقييم ✦","reviewDeletedToast":"تم حذف التقييم ✦","reviewApprove":"اعتماد","reviewHide":"إخفاء","reviewPending":"قيد المراجعة","autoTranslate":"ترجمة تلقائية إلى العربية","translating":"جارٍ الترجمة إلى العربية…","translatedOk":"تمت الترجمة التلقائية — يرجى المراجعة قبل النشر.","translateFail":"فشلت الترجمة التلقائية — تحقق من الإنترنت أو اكتب العربية يدوياً.","designTitleAr":"عنوان التصميم (بالعربية، تلقائي)","summaryAr":"الملخص (بالعربية، تلقائي)","prodNameAr":"اسم المنتج (بالعربية، تلقائي)","prodDesc":"الوصف (بالإنجليزية)","prodDescAr":"الوصف (بالعربية، تلقائي)"});
+Object.assign(I18N.en,{"tabOffers":"Offers","tabReviews":"Reviews","offersEyebrow":"Limited Offers","offersTitle":"Special <em>offers.</em>","offersText":"Seasonal savings on signature pieces — sale prices in SAR, applied automatically in your bag.","offersManage":"Offers & discounts","offersManageText":"Create offers in English — Arabic is auto-translated on save if left empty (needs internet; please review). Active offers show on the website with sale prices.","offerTitle":"Offer title (English) *","offerTitleAr":"Offer title (Arabic, auto)","offerDesc":"Description (English)","offerDescAr":"Description (Arabic, auto)","offerProduct":"Product","offerAllProducts":"All products","offerPercent":"Discount %","offerSalePrice":"…or sale price (SAR, single product)","offerBadge":"Badge text","offerCode":"Offer code (copyable, optional)","offerCopy":"Copy code","offerCopied":"Code copied ✦","menuOpen":"Open menu","menuClose":"Close menu","offerStart":"Start date (optional)","offerEnd":"End date (optional)","offerSave":"Save offer","offerErr":"Add a title and a discount % (1–90) or a sale price.","offerSavedToast":"Offer saved — the website is updated ✦","offerDeletedToast":"Offer deleted ✦","offerEndsIn":"Ends in","offerDay":"day","offerDays":"days","offerToday":"Ends today","reviewsEyebrow":"Customer Reviews","reviewsTitle":"Loved in <em>real homes.</em>","reviewsAverage":"Average {avg} / 5 from {count} reviews","reviewsManage":"Customer reviews","reviewsManageText":"Approve client reviews before they show on the website. Add or edit reviews in English — Arabic auto-translates on save if empty.","reviewWrite":"Write a review","reviewName":"Your name *","reviewRating":"Rating *","reviewProduct":"Product (optional)","reviewText":"Your review *","reviewTextAr":"Review (Arabic, auto)","reviewSend":"Send review","reviewSave":"Save review","reviewErr":"Please add your name and your review.","reviewPendingOk":"Thank you — your review was received and will appear after approval ✦","reviewSavedToast":"Review saved ✦","reviewDeletedToast":"Review deleted ✦","reviewApprove":"Approve","reviewHide":"Hide","reviewPending":"Pending","autoTranslate":"Auto-translate to Arabic","translating":"Translating to Arabic…","translatedOk":"Arabic auto-translated — please review before publishing.","translateFail":"Auto-translation failed — check your internet connection, or type the Arabic manually.","designTitleAr":"Design title (Arabic, auto)","summaryAr":"Summary (Arabic, auto)","prodNameAr":"Product name (Arabic, auto)","prodDesc":"Description (English)","prodDescAr":"Description (Arabic, auto)"});
+Object.assign(I18N.ar,{"tabOffers":"العروض","tabReviews":"التقييمات","offersEyebrow":"عروض محدودة","offersTitle":"عروض <em>خاصة.</em>","offersText":"توفير موسمي على القطع المميزة — أسعار مخفضة بالريال السعودي تُطبق تلقائياً في حقيبتك.","offersManage":"العروض والخصومات","offersManageText":"أنشئ العروض بالإنجليزية — تُترجم العربية تلقائياً عند الحفظ إذا تُركت فارغة (تحتاج إنترنت؛ يرجى المراجعة).","offerTitle":"عنوان العرض (بالإنجليزية) *","offerTitleAr":"عنوان العرض (بالعربية، تلقائي)","offerDesc":"الوصف (بالإنجليزية)","offerDescAr":"الوصف (بالعربية، تلقائي)","offerProduct":"المنتج","offerAllProducts":"كل المنتجات","offerPercent":"نسبة الخصم %","offerSalePrice":"…أو سعر البيع (SAR، لمنتج واحد)","offerBadge":"نص الشارة","offerCode":"رمز العرض (قابل للنسخ، اختياري)","offerCopy":"نسخ الرمز","offerCopied":"تم نسخ الرمز ✦","menuOpen":"فتح القائمة","menuClose":"إغلاق القائمة","offerStart":"تاريخ البدء (اختياري)","offerEnd":"تاريخ الانتهاء (اختياري)","offerSave":"حفظ العرض","offerErr":"أضف عنواناً ونسبة خصم (1–90) أو سعر بيع.","offerSavedToast":"تم حفظ العرض — الموقع محدّث ✦","offerDeletedToast":"تم حذف العرض ✦","offerEndsIn":"ينتهي خلال","offerDay":"يوم","offerDays":"أيام","offerToday":"ينتهي اليوم","reviewsEyebrow":"تقييمات العملاء","reviewsTitle":"محبوبة في <em>بيوت حقيقية.</em>","reviewsAverage":"المتوسط {avg} / 5 من {count} تقييم","reviewsManage":"تقييمات العملاء","reviewsManageText":"اعتمد تقييمات العملاء قبل ظهورها في الموقع. أضف أو عدّل بالإنجليزية — تُترجم العربية تلقائياً عند الحفظ إذا كانت فارغة.","reviewWrite":"اكتب تقييماً","reviewName":"اسمك *","reviewRating":"التقييم *","reviewProduct":"المنتج (اختياري)","reviewText":"تقييمك *","reviewTextAr":"التقييم (بالعربية، تلقائي)","reviewSend":"إرسال التقييم","reviewSave":"حفظ التقييم","reviewErr":"يرجى إضافة اسمك وتقييمك.","reviewPendingOk":"شكراً — استلمنا تقييمك وسيظهر بعد الاعتماد ✦","reviewSavedToast":"تم حفظ التقييم ✦","reviewDeletedToast":"تم حذف التقييم ✦","reviewApprove":"اعتماد","reviewHide":"إخفاء","reviewPending":"قيد المراجعة","autoTranslate":"ترجمة تلقائية إلى العربية","translating":"جارٍ الترجمة إلى العربية…","translatedOk":"تمت الترجمة التلقائية — يرجى المراجعة قبل النشر.","translateFail":"فشلت الترجمة التلقائية — تحقق من الإنترنت أو اكتب العربية يدوياً.","designTitleAr":"عنوان التصميم (بالعربية، تلقائي)","summaryAr":"الملخص (بالعربية، تلقائي)","prodNameAr":"اسم المنتج (بالعربية، تلقائي)","prodDesc":"الوصف (بالإنجليزية)","prodDescAr":"الوصف (بالعربية، تلقائي)"});
 var OFFERS=[];
 try{var _of=JSON.parse(localStorage.getItem("aqiq-offers-v1")||"[]");if(Array.isArray(_of))OFFERS=_of.filter(function(o){return o&&o.id&&o.title;});}catch(e){}
 function saveOffers(){try{localStorage.setItem("aqiq-offers-v1",JSON.stringify(OFFERS));}catch(e){}}
@@ -299,7 +299,8 @@ function renderOffers(){
   return '<article class="offer-card"><span class="offer-badge">'+esc(badge)+'</span><h3>'+esc(offerTitleOf(o))+'</h3>'+
    (offerDescOf(o)?'<p>'+esc(offerDescOf(o))+'</p>':'')+
    (prod?'<p class="price">'+esc(prodName(prod))+' · '+priceHtml(prod)+'</p>':'<p>'+esc(t("offerAllProducts"))+'</p>')+
-   (offerCountdown(o)?'<p class="offer-count">⏳ '+esc(offerCountdown(o))+'</p>':'')+'</article>';
+   (offerCountdown(o)?'<p class="offer-count">⏳ '+esc(offerCountdown(o))+'</p>':'')+
+   (o.code?'<button class="offer-code" type="button" data-copy-code="'+esc(o.code)+'"><span>'+esc(o.code)+'</span><small>'+esc(t("offerCopy"))+'</small></button>':'')+'</article>';
  }).join("");
 }
 function starsHtml(n){var s="";for(var i=1;i<=5;i++)s+=i<=Math.round(n)?"★":"☆";return '<span class="review-stars" aria-label="'+n+'/5">'+s+'</span>';}
@@ -583,8 +584,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261223-1")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261223-1");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261223-2")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261223-2");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -3160,7 +3161,7 @@ if(DASH_PAGE)openDashboard();
    var data={title:title,titleAr:document.getElementById("offerTitleAr").value.trim(),
     desc:document.getElementById("offerDesc").value.trim(),descAr:document.getElementById("offerDescAr").value.trim(),
     productId:productId,percent:percent||null,salePrice:(salePriceVal&&productId!=="all")?salePriceVal:null,
-    badge:document.getElementById("offerBadge").value.trim()||(percent?percent+"% OFF":""),
+    badge:document.getElementById("offerBadge").value.trim()||(percent?percent+"% OFF":""),code:(document.getElementById("offerCode")?document.getElementById("offerCode").value.trim().toUpperCase():""),
     start:document.getElementById("offerStart").value||"",end:document.getElementById("offerEnd").value||"",
     active:document.getElementById("offerActive").value==="1"};
    if(editingOfferId){var o=OFFERS.filter(function(x){return x.id===editingOfferId;})[0];if(o)Object.assign(o,data);}
@@ -3178,7 +3179,7 @@ if(DASH_PAGE)openDashboard();
     document.getElementById("offerDesc").value=o.desc||"";document.getElementById("offerDescAr").value=o.descAr||"";
     document.getElementById("offerProduct").value=o.productId||"all";
     document.getElementById("offerPercent").value=o.percent||"";document.getElementById("offerSalePrice").value=o.salePrice||"";
-    document.getElementById("offerBadge").value=o.badge||"";document.getElementById("offerStart").value=o.start||"";
+    document.getElementById("offerBadge").value=o.badge||"";if(document.getElementById("offerCode"))document.getElementById("offerCode").value=o.code||"";document.getElementById("offerStart").value=o.start||"";
     document.getElementById("offerEnd").value=o.end||"";document.getElementById("offerActive").value=o.active===false?"0":"1";
     document.getElementById("offerCancel").hidden=false;offerForm.scrollIntoView({behavior:"smooth"});return;}
    if(tog){var o2=OFFERS.filter(function(x){return x.id===tog.dataset.offerToggle;})[0];
@@ -3789,5 +3790,26 @@ if(docsPanel){
   }
 })();
 /* boot flag for the inline failsafe in index/dashboard */
+
+/* Preview-parity: mobile menu + copyable offer codes */
+(function(){
+ var btn=document.getElementById("menuBtn"),menu=document.getElementById("mobileMenu");
+ if(btn&&menu){
+  function setMenu(open){menu.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false");
+   btn.setAttribute("aria-label",typeof t==="function"?t(open?"menuClose":"menuOpen"):(open?"Close menu":"Open menu"));
+   document.body.classList.toggle("menu-open",open);}
+  btn.addEventListener("click",function(){setMenu(menu.hidden);});
+  menu.addEventListener("click",function(e){if(e.target.closest("a"))setMenu(false);});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden){setMenu(false);btn.focus();}});
+ }
+ document.addEventListener("click",function(e){
+  var c=e.target.closest("[data-copy-code]");if(!c)return;
+  var code=c.dataset.copyCode;
+  function done(){if(typeof toast==="function")toast(t("offerCopied"));c.classList.add("copied");setTimeout(function(){c.classList.remove("copied");},1600);}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(done).catch(done);
+  else{var ta=document.createElement("textarea");ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(_){}ta.remove();done();}
+ });
+})();
+
 window.__aqiqBooted=true;
 try{sessionStorage.removeItem("aqiq-boot-retry");}catch(e){}
