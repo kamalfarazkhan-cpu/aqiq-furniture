@@ -311,7 +311,7 @@ body{background:var(--bg)}
         <p data-i18n="helpFurniture"><strong style="color:var(--ink)">Furniture:</strong> add, edit, publish/hide or delete pieces. Each piece can have a photo and an optional 3D file for the true 3D viewer. Designs can have render images plus their own 3D file too.</p>
         <p data-i18n="helpDesigns"><strong style="color:var(--ink)">Designs &amp; 3D renders:</strong> upload a new design with its cover image and as many 3D render images as you like (select several at once). Published designs appear in the “Designs &amp; 3D renders” gallery on the homepage, where visitors preview every render in a lightbox. You can reorder renders, remove them, or set any render as the cover.</p>
         <p data-i18n="helpInquiries"><strong style="color:var(--ink)">Inquiries:</strong> design requests from the website form arrive in the Inquiries tab. Call or WhatsApp the client, update the status (new → contacted → quoted → done), and keep internal notes. Inquiries are private — only signed-in dashboard users can see them.</p>
-        <p data-i18n="helpPhoto"><strong style="color:var(--ink)">Photo preview:</strong> customers can upload a furniture photo on the storefront and place it in room scenes. A photo alone is a room-placement preview — true 3D needs an uploaded 3D file.</p>
+        <p data-i18n="helpPhoto"><strong style="color:var(--ink)">3D preview:</strong> upload a 3D file (GLB works best) for a product or design. Customers tap “View in 3D” and see the product on a plain background — drag to rotate, pinch or scroll to zoom.</p>
         <p data-i18n="helpFormats"><strong style="color:var(--ink)">3D files:</strong> the viewer opens <code>GLB, glTF, OBJ (+MTL/textures), STL, PLY, FBX, DAE, 3DS, USDZ</code> and <code>ZIP</code> packages containing them (max 50 MB per file). Select the model together with its .mtl and texture files, or upload one ZIP. CAD/native formats such as STEP, IGES, SKP, MAX, BLEND or RVT cannot open in a browser — convert them first, ideally to GLB. Photos and renders: JPG/PNG/WebP, max 8 MB each.</p>
         <p>Dashboard login uses the username and password you created on first visit (stored securely as a salted hash), or the <code>ADMIN_USERNAME</code> / <code>ADMIN_PASSWORD</code> environment variables when hosting. There is no default password.</p>
       </div>
@@ -358,8 +358,8 @@ body{background:var(--bg)}
 </div>
 <div class="toast-message" role="status" aria-live="polite"></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169/build/three.module.js"}}</script>
-<script src="assets/imported-images.js?v=20261223-16"></script>
-<script src="assets/aqiq-logo.js?v=20261223-16"></script>
+<script src="assets/imported-images.js?v=20261223-17"></script>
+<script src="assets/aqiq-logo.js?v=20261223-17"></script>
 <script>(function(){var i=document.getElementById("adminLogo");if(!i||!window.__AQIQ_LOGO)return;function set(){i.src=document.documentElement.dataset.theme==="light"?window.__AQIQ_LOGO.light:window.__AQIQ_LOGO.dark;i.style.display="block";var b=i.parentNode.querySelectorAll(".brand-name,.brand-subtitle");b.forEach(function(x){x.style.display="none";});}set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});})();</script>
 <script src="admin.js"></script>
 </body>
