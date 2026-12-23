@@ -29,11 +29,11 @@
 <meta name="twitter:image" content="https://kamalfarazkhan-cpu.github.io/aqiq-furniture/">
 
 <script>try{var _t=localStorage.getItem("aqiq-theme"),_l=localStorage.getItem("aqiq-lang");if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t;if(_l==="ar"||_l==="en"){document.documentElement.lang=_l;document.documentElement.dir=_l==="ar"?"rtl":"ltr";}}catch(e){}</script>
-<script src="assets/aqiq-assets.js?v=20261222-1"></script>
+<script src="assets/aqiq-assets.js?v=20261223-1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/aqiq.css?v=20261222-1">
+<link rel="stylesheet" href="assets/aqiq.css?v=20261223-1">
 <script>/* AQIQ boot failsafe: never leave skeletons/reveals stuck (stale cache, slow or failed assets) */
 (function(){var done=false;
 function revealAll(){document.querySelectorAll("[data-reveal]").forEach(function(el){el.classList.add("in-view","revealed");});
@@ -157,6 +157,7 @@ setTimeout(check,6000);})();
       <h4 data-i18n="dashSectionsTitle">Dashboard sections</h4>
       <p class="dash-overview-text" id="dashOverviewText"></p>
       <div class="dash-home-cards">
+        <button class="dash-section-card" type="button" data-dash-open="tour" data-admin-only><span class="dash-card-ic" aria-hidden="true">▶</span><strong><span data-i18n="tabTour">Homepage Tour</span></strong><span data-i18n="secDescTour">Animated homepage rooms, photos and headlines</span><span class="dash-card-go" aria-hidden="true">→</span></button>
         <button class="dash-section-card" type="button" data-dash-open="main" data-admin-only><span class="dash-card-ic" aria-hidden="true">▦</span><strong><span data-i18n="tabMain">Designs &amp; Products</span></strong><span data-i18n="secDescMain">Upload designs, renders, 3D files and products</span><span class="dash-card-go" aria-hidden="true">→</span></button>
         <button class="dash-section-card" type="button" data-dash-open="categories" data-admin-only><span class="dash-card-ic" aria-hidden="true">☰</span><strong><span data-i18n="tabCategories">Categories</span></strong><span data-i18n="secDescCategories">Create filter tabs and subcategories</span><span class="dash-card-go" aria-hidden="true">→</span></button>
         <button class="dash-section-card" type="button" data-dash-open="offers" data-admin-only><span class="dash-card-ic" aria-hidden="true">%</span><strong><span data-i18n="tabOffers">Offers</span></strong><span data-i18n="secDescOffers">Discounts, sale prices and offer dates</span><span class="dash-card-go" aria-hidden="true">→</span></button>
@@ -172,6 +173,7 @@ setTimeout(check,6000);})();
     </div>
     <div class="dash-pagebar" id="dashPageBar" hidden><button class="dash-back-btn" type="button" id="dashBackBtn" data-i18n="dashBack">← Back</button><h4 class="dash-page-title" id="dashPageTitle"></h4></div>
     <div class="dash-tabs dash-tabs-hidden" aria-hidden="true" role="tablist" aria-label="Dashboard sections">
+      <button class="dash-tab" type="button" role="tab" id="tabBtnTour" aria-controls="dashTourPanel" aria-selected="false" data-dash-tab="tour" data-admin-only data-i18n="tabTour">Homepage Tour</button>
       <button class="dash-tab active" type="button" role="tab" id="tabBtnMain" aria-controls="dashMainPanel" aria-selected="true" data-dash-tab="main" data-admin-only data-i18n="tabMain">Designs &amp; Products</button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnCategories" aria-controls="dashCategoriesPanel" aria-selected="false" data-dash-tab="categories" data-admin-only data-i18n="tabCategories">Categories</button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnOffers" aria-controls="dashOffersPanel" aria-selected="false" data-dash-tab="offers" data-admin-only data-i18n="tabOffers">Offers</button>
@@ -182,6 +184,31 @@ setTimeout(check,6000);})();
       <button class="dash-tab" type="button" role="tab" id="tabBtnMail" aria-controls="dashMailPanel" aria-selected="false" data-dash-tab="mail"><span data-i18n="tabMail">Mail</span><span class="inq-badge" id="mailBadge" hidden>0</span></button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnEmployees" aria-controls="dashEmployeesPanel" aria-selected="false" data-dash-tab="employees" data-admin-only data-i18n="tabEmployees">Employees</button>
       <button class="dash-tab" type="button" role="tab" id="tabBtnContent" aria-controls="dashContentPanel" aria-selected="false" data-dash-tab="content" data-admin-only data-i18n="tabContent">Website Text &amp; Contact</button>
+    </div>
+    <div id="dashTourPanel" role="tabpanel" aria-labelledby="tabBtnTour" hidden>
+      <h4 class="dash-sec" data-i18n="tourManage">Homepage tour — animated rooms</h4>
+      <p class="dash-sec-sub" data-i18n="tourManageText">These room slides are the animated homepage. Add, edit, replace the photo, reorder, publish, hide or delete any slide. Write English — Arabic auto-translates on save if left empty (needs internet; please review).</p>
+      <form id="tourForm"><div class="add-grid">
+        <label class="field"><span data-i18n="tourRoom">Room name (English) *</span><input id="tourRoom" required maxlength="60" placeholder="e.g. Living"></label>
+        <label class="field"><span data-i18n="tourRoomAr">Room name (Arabic, auto)</span><input id="tourRoomAr" dir="rtl" maxlength="60"></label>
+        <label class="field wide"><span data-i18n="tourHeadline">Headline (English) *</span><input id="tourHeadline" required maxlength="120" placeholder="e.g. The Signature Living Room"></label>
+        <label class="field wide"><span data-i18n="tourHeadlineAr">Headline (Arabic, auto)</span><input id="tourHeadlineAr" dir="rtl" maxlength="120"></label>
+        <label class="field wide"><span data-i18n="tourText">Text (English)</span><textarea id="tourText" rows="2" maxlength="300"></textarea></label>
+        <label class="field wide"><span data-i18n="tourTextAr">Text (Arabic, auto)</span><textarea id="tourTextAr" rows="2" dir="rtl" maxlength="300"></textarea></label>
+        <div class="field wide"><span data-i18n="tourImage">Room photo</span>
+          <label class="upload-box" for="tourImageFile"><strong data-i18n="tourChooseImage">Tap to upload / replace photo</strong><small data-i18n="tourImageHint">JPG, PNG or WebP. It is resized for the website automatically. Leave empty to keep the current photo.</small></label>
+          <input class="sr-file" id="tourImageFile" type="file" accept="image/*" aria-label="Upload tour room photo">
+          <div class="tour-thumb-preview" id="tourThumbPreview" hidden><img id="tourThumbImg" alt=""></div>
+        </div>
+        <label class="field"><span data-i18n="status">Status</span><select id="tourStatus"><option value="published">Published</option><option value="hidden">Hidden</option></select></label>
+      </div>
+      <div class="form-btns"><button class="btn btn-gold" type="submit" id="tourSubmit" data-i18n="tourSave">Save slide</button>
+      <button class="ctrl-btn" type="button" data-auto-translate="tourRoom:tourRoomAr,tourHeadline:tourHeadlineAr,tourText:tourTextAr" data-i18n="autoTranslate">Auto-translate to Arabic</button>
+      <button class="ctrl-btn" type="button" id="tourCancel" hidden data-i18n="cancelEdit">Cancel editing</button>
+      <button class="ctrl-btn" type="button" id="tourRestore" data-i18n="tourRestore">Restore default tour</button></div>
+      <p class="translate-status" data-translate-status></p><p class="form-err" id="tourErr" role="alert"></p></form>
+      <input class="sr-file" id="tourReplaceFile" type="file" accept="image/*" aria-label="Replace tour slide photo">
+      <div id="tourAdminList"></div>
     </div>
     <div id="dashMainPanel" role="tabpanel" aria-labelledby="tabBtnMain">
     <h4 class="dash-sec" id="designFormTitle" data-i18n="uploadDesign">Upload a new design</h4>
@@ -463,6 +490,6 @@ setTimeout(check,6000);})();
 
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/aqiq-app.js?v=20261222-1"></script>
+<script src="assets/aqiq-app.js?v=20261223-1"></script>
 </body>
 </html>

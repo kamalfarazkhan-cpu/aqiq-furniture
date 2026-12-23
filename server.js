@@ -320,6 +320,34 @@ function sanitizeFaqs(list) {
 }
 function faqSettings() { return sanitizeFaqs(storedJson("faqs_json") ?? DEFAULT_FAQS); }
 
+const DEFAULT_TOUR = [
+ {id:"tour-arrival",room:"Arrival",roomAr:"الوصول",headline:"Make room for living.",headlineAr:"اصنع مساحة للحياة.",text:"Welcome to AQIQ — step inside and walk through the rooms.",textAr:"أهلاً بك في عقيق — ادخل وتجوّل بين الغرف.",image:"i1",status:"published"},
+ {id:"tour-entrance",room:"Entrance",roomAr:"المدخل",headline:"An entrance that embraces.",headlineAr:"مدخل يحتضنك.",text:"Dark tones, warm light and a first impression that lingers.",textAr:"ألوان داكنة وضوء دافئ وانطباع أول يبقى.",image:"i7",status:"published"},
+ {id:"tour-living",room:"Living",roomAr:"المعيشة",headline:"The Signature Living Room",headlineAr:"غرفة المعيشة المميزة",text:"Deep tones and brushed gold, composed for long afternoons.",textAr:"ألوان عميقة وذهب مصقول، مصممة لأمسيات طويلة.",image:"i3",status:"published"},
+ {id:"tour-lounge",room:"Lounge",roomAr:"الاستراحة",headline:"A corner of your own.",headlineAr:"ركن خاص بك.",text:"Sculptural chairs and quiet light — a place to pause.",textAr:"كراسٍ منحوتة وضوء هادئ — مكان للتوقف قليلاً.",image:"i6",status:"published"},
+ {id:"tour-dining",room:"Dining",roomAr:"الطعام",headline:"The Gather Dining Room",headlineAr:"غرفة طعام للاجتماع",text:"Honest wood and gentle curves. Room for one more, always.",textAr:"خشب صادق ومنحنيات لطيفة. مكان لشخص آخر دائماً.",image:"i4",status:"published"},
+ {id:"tour-kitchen",room:"Kitchen",roomAr:"المطبخ",headline:"Composed for gathering.",headlineAr:"مصمم للاجتماع.",text:"Kitchens and dining spaces designed around the people you love.",textAr:"مطابخ ومساحات طعام مصممة حول من تحب.",image:"i5",status:"published"},
+ {id:"tour-bedroom",room:"Bedroom",roomAr:"النوم",headline:"The Slow Morning Bedroom",headlineAr:"غرفة نوم الصباح الهادئ",text:"Rest, composed in soft light — wake up a little slower.",textAr:"راحة تتشكل في ضوء ناعم — استيقظ على مهل أكثر.",image:"i9",status:"published"},
+ {id:"tour-master",room:"Master Suite",roomAr:"الجناح الرئيسي",headline:"Sleep in quiet luxury.",headlineAr:"نم في فخامة هادئة.",text:"A warm, grounded frame with a thoughtful profile.",textAr:"إطار دافئ وراسخ بملامح مدروسة.",image:"i2",status:"published"},
+ {id:"tour-finale",room:"Finale",roomAr:"الختام",headline:"Your home, composed by AQIQ.",headlineAr:"منزلك، من تصميم عقيق.",text:"Explore the collection, or ask our designers to compose your room.",textAr:"اكتشف المجموعة، أو اطلب من مصممينا تصميم غرفتك.",image:"i0",status:"published"}];
+function sanitizeTour(list) {
+  if (!Array.isArray(list)) return DEFAULT_TOUR;
+  return list.slice(0, 40).filter(x => x && typeof x === "object").map(x => {
+    let image = typeof x.image === "string" ? x.image.trim() : "";
+    if (!/^i\d{1,2}$/.test(image) && !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(image.slice(0, 60) + image.slice(60).replace(/[^A-Za-z0-9+/=]/g, "")) && !/^https:\/\/[^\s"'<>]+$/.test(image)) image = "i3";
+    if (image.length > 950000) image = "i3";
+    return {
+      id: cleanPlainText(x.id, 80) || `tour-${Math.random().toString(36).slice(2, 9)}`,
+      room: cleanPlainText(x.room, 60), roomAr: cleanPlainText(x.roomAr, 60),
+      headline: cleanPlainText(x.headline, 120), headlineAr: cleanPlainText(x.headlineAr, 120),
+      text: cleanPlainText(x.text, 300), textAr: cleanPlainText(x.textAr, 300),
+      image, status: x.status === "hidden" ? "hidden" : "published",
+    };
+  }).filter(x => x.room && x.headline);
+}
+function tourSettings() { return sanitizeTour(storedJson("tour_json") ?? DEFAULT_TOUR); }
+
+
 function reviewSettings() { return sanitizeReviews(storedJson("reviews_json") ?? DEFAULT_REVIEWS); }
 
 function cleanDocDate(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : ""; }
@@ -398,7 +426,7 @@ function validateSiteSettings(body) {
     }
     contact[field] = url.toString();
   }
-  return { content, contact, categories: body?.categories ? sanitizeCategories(body.categories) : categorySettings(), offers: Array.isArray(body?.offers) ? sanitizeOffers(body.offers) : offerSettings(), reviews: Array.isArray(body?.reviews) ? sanitizeReviews(body.reviews) : reviewSettings(), faqs: Array.isArray(body?.faqs) ? sanitizeFaqs(body.faqs) : faqSettings(), documents: Array.isArray(body?.documents) ? sanitizeDocuments(body.documents) : documentSettings(), docSettings: body?.docSettings ? sanitizeDocSettings(body.docSettings) : docSettings() };
+  return { content, contact, categories: body?.categories ? sanitizeCategories(body.categories) : categorySettings(), offers: Array.isArray(body?.offers) ? sanitizeOffers(body.offers) : offerSettings(), reviews: Array.isArray(body?.reviews) ? sanitizeReviews(body.reviews) : reviewSettings(), faqs: Array.isArray(body?.faqs) ? sanitizeFaqs(body.faqs) : faqSettings(), tour: Array.isArray(body?.tour) ? sanitizeTour(body.tour) : tourSettings(), documents: Array.isArray(body?.documents) ? sanitizeDocuments(body.documents) : documentSettings(), docSettings: body?.docSettings ? sanitizeDocSettings(body.docSettings) : docSettings() };
 }
 
 // The bundled 360 demo sofa was removed at the owner's request. On upgrade,
@@ -1207,7 +1235,7 @@ async function handleApi(req, res, pathname) {
     });
   }
   if (pathname === "/api/content" && method === "GET") {
-    return sendJson(res, 200, { currency: "SAR", products: publicProducts(), projects: publicProjects(), content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings().filter(r => r.status === "published"), faqs: faqSettings().filter(f => f.status !== "hidden") });
+    return sendJson(res, 200, { currency: "SAR", products: publicProducts(), projects: publicProjects(), content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings().filter(r => r.status === "published"), faqs: faqSettings().filter(f => f.status !== "hidden"), tour: tourSettings().filter(x => x.status !== "hidden") });
   }
   if (pathname === "/api/reviews" && method === "POST") {
     if (inquiryRateLimited(req)) return sendError(res, 429, "Too many requests. Please wait a little and try again.");
@@ -1224,11 +1252,11 @@ async function handleApi(req, res, pathname) {
 
   if (pathname === "/api/admin/site-settings" && method === "GET") {
     if (!requireAuth(req, res)) return;
-    return sendJson(res, 200, { content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings(), faqs: faqSettings(), documents: documentSettings(), docSettings: docSettings() });
+    return sendJson(res, 200, { content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings(), faqs: faqSettings(), tour: tourSettings(), documents: documentSettings(), docSettings: docSettings() });
   }
   if (pathname === "/api/admin/site-settings" && ["PUT", "PATCH"].includes(method)) {
     if (!requireAdmin(req, res)) return;
-    const { content, contact, categories, offers, reviews, faqs, documents, docSettings: docCfg } = validateSiteSettings(await parseJson(req));
+    const { content, contact, categories, offers, reviews, faqs, tour, documents, docSettings: docCfg } = validateSiteSettings(await parseJson(req));
     const upsert = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value");
     db.exec("BEGIN IMMEDIATE");
     try {
@@ -1238,11 +1266,12 @@ async function handleApi(req, res, pathname) {
       upsert.run("offers_json", JSON.stringify(offers));
       upsert.run("reviews_json", JSON.stringify(reviews));
       upsert.run("faqs_json", JSON.stringify(faqs));
+      upsert.run("tour_json", JSON.stringify(tour));
       upsert.run("documents_json", JSON.stringify(documents));
       upsert.run("doc_settings_json", JSON.stringify(docCfg));
       db.exec("COMMIT");
     } catch (error) { try { db.exec("ROLLBACK"); } catch {} throw error; }
-    return sendJson(res, 200, { ok: true, content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings(), faqs: faqSettings(), documents: documentSettings(), docSettings: docSettings() });
+    return sendJson(res, 200, { ok: true, content: siteContent(), contact: contactSettings(), categories: categorySettings(), offers: offerSettings(), reviews: reviewSettings(), faqs: faqSettings(), tour: tourSettings(), documents: documentSettings(), docSettings: docSettings() });
   }
   if (pathname === "/api/admin/site-settings/reset" && method === "POST") {
     if (!requireAdmin(req, res)) return;
