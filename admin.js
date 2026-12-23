@@ -11,7 +11,7 @@ const t=(k,v)=>window.AQIQ?window.AQIQ.t(k,v):k;
 const catLabel=v=>window.AQIQ?window.AQIQ.catLabel(v):v;
 const money=new Intl.NumberFormat("en-SA",{style:"currency",currency:"SAR",maximumFractionDigits:0});
 const esc=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const safeImg=v=>{const s=String(v||"");return /^(https?:\/\/|\/data\/uploads\/)/.test(s)?s:"";};
+const safeImg=v=>{const s=String(v||"");if(window.__aqiqImportedSrc){const r=window.__aqiqImportedSrc(s);if(r!==s)return r;}return /^(https?:\/\/|\/data\/uploads\/|data:image\/)/.test(s)?s:"";};
 function notify(m,type="success"){const t=document.querySelector(".toast-message");t.textContent=m;t.classList.toggle("is-error",type==="error");t.classList.toggle("is-success",type!=="error");t.classList.add("is-visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("is-visible"),3400);}
 const ADMIN_IMAGE_FALLBACK="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700"><rect width="900" height="700" fill="#1d1913"/><text x="450" y="350" font-family="Georgia,serif" font-size="64" fill="#e6c98a" text-anchor="middle">A.QIQ</text></svg>');
 document.addEventListener("error",e=>{const img=e.target;if(img?.tagName==="IMG"&&!img.dataset.fallbackApplied){img.dataset.fallbackApplied="1";img.alt=t("imageUnavailable");img.src=ADMIN_IMAGE_FALLBACK;}},true);
