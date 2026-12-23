@@ -1695,3 +1695,27 @@ body.shop-page .cat-label p{color:rgba(255,248,234,.78)}
 .cats-5 .cat-label h3{font-size:30px}
 @media(max-width:1100px){.cats-5{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){.cats-5{grid-template-columns:1fr}.cats-5 .cat{aspect-ratio:16/11}}
+
+/* ---------- AQIQ logo (copied from aqiqfurnitures.com) ---------- */
+.logo{display:inline-flex;align-items:center}
+.logo-img{background:transparent;display:none;width:150px;height:auto;max-height:56px;object-fit:contain}
+.logo-img[src]{display:block}
+.logo-img-light{display:none!important}
+body.logo-ready .logo-text{display:none}
+html[data-theme="light"] body.shop-page header.scrolled .logo-img-dark,
+html[data-theme="light"] body.shop-page header.solid .logo-img-dark,
+html[data-theme="light"] body.shop-page footer .logo-img-dark,
+html[data-theme="light"] body.dash-modern .dash-page-head .logo-img-dark{display:none!important}
+html[data-theme="light"] body.shop-page header.scrolled .logo-img-light[src],
+html[data-theme="light"] body.shop-page header.solid .logo-img-light[src],
+html[data-theme="light"] body.shop-page footer .logo-img-light[src],
+html[data-theme="light"] body.dash-modern .dash-page-head .logo-img-light[src]{display:block!important}
+body.custom-logo .logo-img-light{display:none!important}
+body.custom-logo .logo-img-dark[src]{display:block!important}
+footer .logo-img{width:176px;max-height:64px}
+body.dash-modern .dash-page-head .logo-img{width:142px;max-height:52px}
+.logo-upload{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(127,110,70,.12);border:1px dashed rgba(160,130,70,.55);border-radius:14px;padding:12px 14px}
+.logo-upload img{width:150px;height:auto;max-height:56px;object-fit:contain;background:#14120e;border-radius:8px;padding:6px}
+html[data-theme="light"] .logo-upload img{background:#fbf7ec}
+.a4-logo-img{background:transparent;width:196px;max-width:62vw;height:auto;display:block;margin-bottom:6px}
+@media(max-width:760px){.logo-img{width:112px;max-height:44px}footer .logo-img{width:140px}body.dash-modern .dash-page-head .logo-img{width:104px}}
