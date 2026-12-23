@@ -29,11 +29,11 @@
 <meta name="twitter:image" content="https://kamalfarazkhan-cpu.github.io/aqiq-furniture/">
 
 <script>try{var _t=localStorage.getItem("aqiq-theme"),_l=localStorage.getItem("aqiq-lang");if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t;if(_l==="ar"||_l==="en"){document.documentElement.lang=_l;document.documentElement.dir=_l==="ar"?"rtl":"ltr";}}catch(e){}</script>
-<script src="assets/aqiq-assets.js?v=20261223-2"></script>
+<script src="assets/aqiq-assets.js?v=20261223-3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/aqiq.css?v=20261223-2">
+<link rel="stylesheet" href="assets/aqiq.css?v=20261223-3">
 <script>/* AQIQ boot failsafe: never leave skeletons/reveals stuck (stale cache, slow or failed assets) */
 (function(){var done=false;
 function revealAll(){document.querySelectorAll("[data-reveal]").forEach(function(el){el.classList.add("in-view","revealed");});
@@ -53,27 +53,19 @@ else document.addEventListener("DOMContentLoaded",function(){setTimeout(check,30
 setTimeout(check,6000);})();
 </script>
 </head>
-<body>
+<body class="shop-page">
 <noscript><div style="background:#171310;color:#f0d9a0;padding:18px 24px;text-align:center;font-family:Georgia,serif;font-size:17px">AQIQ Furniture &amp; Designs — please enable JavaScript to view the collection, designs and 3D previews. / يرجى تفعيل الجافا سكريبت لعرض المجموعة والتصاميم</div><style>[data-reveal]{clip-path:none!important;transform:none!important}.skeleton-card{display:none!important}</style></noscript>
 
 <a class="skip-link" href="#collection" data-i18n="skipContent">Skip to content</a>
 <div id="scrollProgress" aria-hidden="true"></div>
-<div class="topbar" data-i18n-html="topbar">Complimentary white-glove delivery &nbsp;·&nbsp; <b>The Signature Collection</b> &nbsp;·&nbsp; Private showroom appointments</div>
 <header><div class="wrap nav">
-  <a class="logo" href="#top" aria-label="AQIQ Furniture and Designs — home" data-i18n-aria="logoHome"><div class="name">A<span>.</span>QIQ</div><div class="sub" data-i18n="logoSub">Furniture &amp; Designs</div></a>
-  <nav class="navlinks" aria-label="Primary"><a href="#collection" data-i18n="navCollection">Collection</a><a href="#designs" data-i18n="navDesigns">Designs</a><a href="#services" data-i18n="navServices">Services</a><a href="#offers" data-i18n="tabOffers">Offers</a><a href="#reviews" data-i18n="tabReviews">Reviews</a><a href="#faq" data-i18n="navFaq">FAQ</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
-  <button class="hbtn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="logo" href="#top" aria-label="AQIQ Furniture and Designs — home" data-i18n-aria="logoHome"><div class="name">A<span>.</span>QIQ</div><div class="sub" data-i18n="logoSub">Furniture</div></a>
+  <nav class="navlinks" aria-label="Primary"><a href="#collection" class="active" data-i18n="navCollection">Collection</a><a href="#designs" data-i18n="navDesigns">Designs</a><a href="#services" data-i18n="navServices">Services</a><a href="#offers" data-i18n="tabOffers">Offers</a><a href="#reviews" data-i18n="tabReviews">Reviews</a><a href="#faq" data-i18n="navFaq">FAQ</a><a href="#contact" data-i18n="navContact">Contact</a><a href="dashboard.html" data-i18n="dashboard">Dashboard</a></nav>
   <div class="header-actions">
     <button class="hbtn" id="themeBtn" type="button" aria-label="Switch to light theme"></button>
-    <button class="hbtn lang-btn" id="langBtn" type="button" aria-label="Switch language to Arabic"><span id="langEn" class="on">EN</span><span class="sep">|</span><span id="langAr" class="off">عربي</span></button>
-    <a class="hbtn" id="dashBtn" href="dashboard.html" aria-label="Dashboard login">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
-      <span class="hlabel" data-i18n="dashboard">Dashboard</span>
-    </a>
-    <button class="bag-btn" id="openBag" aria-label="Open shopping bag">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
-      <span class="hlabel" data-i18n="bag">Bag</span> <span class="bag-count" id="bagCount">0</span>
-    </button>
+    <button class="hbtn lang-btn" id="langBtn" type="button" aria-label="Switch language to Arabic"><span id="langLabel">عربي</span></button>
+    <button class="bag-btn" id="openBag" type="button" aria-label="Open shopping bag"><span class="hlabel" data-i18n="bag">Bag</span><span class="bag-sep" aria-hidden="true">·</span><span class="bag-count" id="bagCount">0</span></button>
+    <button class="hbtn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </div><nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" hidden><a href="#collection" data-i18n="navCollection">Collection</a><a href="#designs" data-i18n="navDesigns">Designs</a><a href="#services" data-i18n="navServices">Services</a><a href="#offers" data-i18n="tabOffers">Offers</a><a href="#reviews" data-i18n="tabReviews">Reviews</a><a href="#faq" data-i18n="navFaq">FAQ</a><a href="#contact" data-i18n="navContact">Contact</a><a href="#categories" data-i18n="navRooms">Rooms</a><a href="#story" data-i18n="navStory">Our Story</a><a href="dashboard.html" data-i18n="dashboard">Dashboard</a></nav>
 </header>
@@ -88,32 +80,28 @@ setTimeout(check,6000);})();
       <div class="hero-slide" aria-hidden="true"><img src="" data-asset="i9" width="1600" height="900" alt="Inside the AQIQ showroom — dark walls, warm light, curated furniture" loading="lazy" decoding="async"></div>
     </div>
     <div class="wrap hero-inner">
-      <p class="eyebrow" data-i18n="heroEyebrow">AQIQ &nbsp;·&nbsp; Furniture &amp; Designs</p><div class="rule"></div>
+      <p class="eyebrow" data-i18n="heroEyebrow">A.QIQ &nbsp;·&nbsp; The Home Tour</p>
       <h1 id="heroTitle"><span class="hero-line"><span data-i18n="heroLine1">Make room</span></span><span class="hero-line"><span data-i18n-html="heroLine2">for <em>living.</em></span></span></h1>
-      <p class="lede" data-i18n="heroLede">Sculptural pieces in deep tones and brushed gold — furniture composed like jewellery for the home, made to be lived in beautifully, every day.</p>
-      <div class="hero-ctas"><a class="btn btn-gold" href="#collection" data-i18n="explore">Explore the Collection</a><a class="btn btn-ghost" href="#designs" data-i18n="viewDesigns">View Designs &amp; 3D Renders</a></div>
-      <div class="hero-stats">
-        <div><div class="num"><span data-count="8">08</span></div><div class="lbl" data-i18n="statPieces">Signature Pieces</div></div>
-        <div><div class="num"><span data-count="3">03</span></div><div class="lbl" data-i18n="statRooms">Rooms, Composed</div></div>
-        <div><div class="num"><span data-count="10">10</span><span style="font-size:20px">yr</span></div><div class="lbl" data-i18n="statWarranty">Craft Warranty</div></div>
-      </div>
+      <p class="lede" id="heroLede">Scroll and the camera walks you through nine rooms — Arrival to the Master Suite. Every piece you see can be yours.</p>
+      <div class="hero-ctas"><a class="btn btn-gold" href="#collection" data-i18n="explore">Explore the Collection</a><button class="btn btn-ghost" type="button" id="playTourBtn"><span aria-hidden="true">▶</span><span data-i18n="playTour">Play the Tour</span></button></div>
       <div class="hero-show">
         <div class="slide-caption" id="slideCaption">
-          <p class="cap-kicker" id="capKicker">Nº 01 · Living</p>
-          <p class="cap-title" id="capTitle">The Signature Living Room</p>
+          <p class="cap-kicker" id="capKicker">Nº 01</p>
+          <p class="cap-title" id="capTitle">Arrival</p>
           <p class="cap-text" id="capText">Deep tones and brushed gold, composed for long afternoons.</p>
         </div>
+        <div class="slide-progress" id="slideProgress" role="group" aria-label="Choose a room">
+          <button class="slide-dot active" type="button" data-slide="0" aria-label="Show room 1"><span class="track"><span class="fill"></span></span></button>
+          <button class="slide-dot" type="button" data-slide="1" aria-label="Show room 2"><span class="track"><span class="fill"></span></span></button>
+          <button class="slide-dot" type="button" data-slide="2" aria-label="Show room 3"><span class="track"><span class="fill"></span></span></button>
+          <button class="slide-dot" type="button" data-slide="3" aria-label="Show room 4"><span class="track"><span class="fill"></span></span></button>
+        </div>
+        <span class="slide-count" id="slideCount" aria-hidden="true">01 / 04</span>
+        <span class="tour-scroll-cue" aria-hidden="true"><span data-i18n="tourScroll">Scroll to tour</span><span class="tour-cue-line"></span></span>
         <div class="slide-controls">
           <button class="slide-btn" type="button" id="slidePrev" aria-label="Previous room"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <div class="slide-progress" id="slideProgress" role="group" aria-label="Choose a room">
-            <button class="slide-dot active" type="button" data-slide="0" aria-label="Show room 1"><span class="track"><span class="fill"></span></span></button>
-            <button class="slide-dot" type="button" data-slide="1" aria-label="Show room 2"><span class="track"><span class="fill"></span></span></button>
-            <button class="slide-dot" type="button" data-slide="2" aria-label="Show room 3"><span class="track"><span class="fill"></span></span></button>
-            <button class="slide-dot" type="button" data-slide="3" aria-label="Show room 4"><span class="track"><span class="fill"></span></span></button>
-          </div>
-          <span class="slide-count" id="slideCount" aria-hidden="true">01 / 04</span>
           <button class="slide-btn" type="button" id="slidePause" aria-label="Pause slideshow" aria-pressed="false"></button>
-          <span class="tour-scroll-cue" aria-hidden="true"><span data-i18n="tourScroll">Scroll to tour</span><span class="tour-cue-line"></span></span><button class="slide-btn" type="button" id="slideNext" aria-label="Next room"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button class="slide-btn" type="button" id="slideNext" aria-label="Next room"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
     </div>
@@ -358,7 +346,7 @@ setTimeout(check,6000);})();
   <h2 class="sr-only" data-i18n="footLabel">Footer</h2>
   <div class="foot-grid" data-reveal>
     <div>
-      <a class="logo" href="#top" aria-label="AQIQ Furniture and Designs — home" data-i18n-aria="logoHome"><div class="name">A<span>.</span>QIQ</div><div class="sub" data-i18n="logoSub">Furniture &amp; Designs</div></a>
+      <a class="logo" href="#top" aria-label="AQIQ Furniture and Designs — home" data-i18n-aria="logoHome"><div class="name">A<span>.</span>QIQ</div><div class="sub" data-i18n="logoSub">Furniture</div></a>
       <p style="margin-top:20px;max-width:300px" data-i18n="footText">Dark, gold and unhurried. Furniture composed for the rooms where life actually happens.</p>
       <div class="foot-social" id="footSocial" hidden></div>
     </div>
@@ -459,9 +447,9 @@ setTimeout(check,6000);})();
 <button class="back-top" type="button" id="backTop" hidden aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/aqiq-app.js?v=20261223-2"></script>
+<script src="assets/aqiq-app.js?v=20261223-3"></script>
 <script>
-(function(){function fitChrome(){var t=document.querySelector('.topbar'),h=document.querySelector('header');var v=(t?t.offsetHeight:0)+(h?h.offsetHeight:0);if(v>0)document.documentElement.style.setProperty('--chrome-h',v+'px');}
+(function(){function fitChrome(){var t=document.querySelector('.topbar'),h=document.querySelector('header');var v=0;if(v>0)document.documentElement.style.setProperty('--chrome-h',v+'px');}
 fitChrome();window.addEventListener('resize',fitChrome);window.addEventListener('orientationchange',fitChrome);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitChrome);
 new MutationObserver(fitChrome).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir','data-theme']});})();
