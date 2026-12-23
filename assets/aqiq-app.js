@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261223-13";var AQIQ_VERSION="20261223-13";
+window.__aqiqVersion="20261223-14";var AQIQ_VERSION="20261223-14";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -429,9 +429,9 @@ function renderGrid(){
   resultLine.textContent=list.length+" "+(list.length===1?t("piece"):t("pieces"))+(filter!=="All"?" · "+catName(filter):"")+(query?" · \u201C"+query+"\u201D":"");
   if(!list.length){grid.innerHTML='<div class="empty"><span class="empty-ic" aria-hidden="true">✦</span><span class="serif">'+esc(t("emptyTitle"))+'</span>'+esc(t("emptyText"))+'<br><button class="ctrl-btn empty-action" type="button" data-clear-collection>'+esc(t("clearFilters"))+'</button></div>';return;}
   grid.innerHTML=list.map(function(p,i){
-    return '<article class="card" data-reveal style="--d:'+((i%4)*100)+'ms"><button class="ph" data-preview="'+esc(p.id)+'" aria-label="'+esc(t("preview"))+' '+esc(p.name)+'"><img src="'+esc(importedSrc(p.image))+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.__AQIQ_ASSETS.i0">'+(p.badge?'<span class="badge">'+esc(badgeName(p.badge))+'</span>':'')+(hasModel3d(p)?'<span class="badge-3d">3D</span>':'')+'</button>'+
+    return '<article class="card" data-reveal style="--d:'+((i%4)*100)+'ms"><button class="ph" data-preview="'+esc(p.id)+'" aria-label="'+esc(t("preview"))+' '+esc(p.name)+'"><img src="'+esc(importedSrc(p.image))+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.__AQIQ_ASSETS.i0">'+(p.badge?'<span class="badge">'+esc(badgeName(p.badge))+'</span>':'')+(hasAny3d(p)?'<span class="badge-3d">3D</span>':'')+'</button>'+
     '<div class="body"><span class="cat-name">'+esc(catName(p.category))+'</span><h3>'+esc(prodName(p))+'</h3><p class="detail">'+esc(detailOf(p))+'</p><p class="desc">'+esc(descOf(p))+'</p>'+
-    '<div class="foot"><span class="price">'+priceHtml(p)+'</span>'+(hasModel3d(p)?'<button class="view3d-btn" type="button" data-view3d-product="'+esc(p.id)+'">'+esc(t("view3d"))+'</button>':'')+'<button class="add-btn" data-add="'+esc(p.id)+'">'+esc(t("addBag"))+'</button></div><div class="wa-row"><button class="wa-btn" type="button" data-whats-product="'+esc(p.id)+'"><span aria-hidden="true">✆</span> '+esc(t("orderWhats"))+'</button></div></div></article>';
+    '<div class="foot"><span class="price">'+priceHtml(p)+'</span>'+(hasAny3d(p)?'<button class="view3d-btn" type="button" data-view3d-product="'+esc(p.id)+'">'+esc(t("view3d"))+'</button>':'')+'<button class="add-btn" data-add="'+esc(p.id)+'">'+esc(t("addBag"))+'</button></div><div class="wa-row"><button class="wa-btn" type="button" data-whats-product="'+esc(p.id)+'"><span aria-hidden="true">✆</span> '+esc(t("orderWhats"))+'</button></div></div></article>';
   }).join("");
   observeReveals(grid);
 }
@@ -486,7 +486,7 @@ function openModal(id){var p=byId[id];if(!p)return;rememberFocus("modal",modal);
   aqiqEl("mDetail").textContent=detailOf(p);
   aqiqEl("mDesc").textContent=descOf(p);
   aqiqEl("mPrice").innerHTML=priceHtml(p);
-  aqiqEl("mView3d").hidden=!hasModel3d(p);
+  aqiqEl("mView3d").hidden=!hasAny3d(p);
   modal.classList.add("open");scrim.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";aqiqEl("closeModal").focus({preventScroll:true});}
 function closeModal(){var was=modal.classList.contains("open");modal.classList.remove("open");modal.setAttribute("aria-hidden","true");if(!drawer.classList.contains("open")&&!aqiqEl("legalModal").classList.contains("open")){scrim.classList.remove("open");document.body.style.overflow="";}if(was)restoreFocus("modal");}
 aqiqEl("closeModal").addEventListener("click",closeModal);
@@ -511,6 +511,8 @@ var BACKDROP_ORDER=["Living","Bedroom","Kitchen","Office"];
 var modelSessionBlobs={};
 function modelExtOf(name){var m=/\.([a-z0-9]+)$/i.exec(String(name||"").trim());return m?m[1].toLowerCase():"";}
 function hasModel3d(item){return !!(item&&item.model3d&&item.model3d.key);}
+function hasPhoto3d(item){return !!(item&&item.photo3d&&Array.isArray(item.photo3d.photos)&&item.photo3d.photos.length);}
+function hasAny3d(item){return hasModel3d(item)||hasPhoto3d(item);}
 function fmtBytes(n){if(!n&&n!==0)return "";if(n<1024)return n+" B";if(n<1024*1024)return Math.round(n/1024)+" KB";return (n/(1024*1024)).toFixed(n>=10*1024*1024?0:1)+" MB";}
 function modelMetaText(model){
   if(!model)return "";
@@ -587,8 +589,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261223-13")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261223-13");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261223-14")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261223-14");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -883,8 +885,73 @@ function createViewer3D(opts){
       return false;
     });
   }
+
+  var photoState=null;
+  function photoTexture(src){
+    return new Promise(function(resolve){
+      var img=new Image();
+      img.onload=function(){
+        var tex=new window.THREE.Texture(img);
+        tex.colorSpace=window.THREE.SRGBColorSpace;tex.anisotropy=4;tex.needsUpdate=true;
+        resolve({tex:tex,w:img.naturalWidth||4,h:img.naturalHeight||3});
+      };
+      img.onerror=function(){resolve(null);};
+      img.src=src;
+    });
+  }
+  function buildPhotoObject(data,front,side,back){
+    var THREE=window.THREE;
+    var aspect=Math.min(2.2,Math.max(0.55,front.w/front.h));
+    var W=3.0,H=W/aspect; if(H>2.7){H=2.7;W=H*aspect;}
+    var depth=Math.max(0.12,Math.min(1.6,(data.depth||0.55)*W*0.55));
+    function mat(t,repX){
+      if(!t)return new THREE.MeshStandardMaterial({color:0x2a2118,roughness:0.7});
+      var tx=t.tex.clone();tx.needsUpdate=true;tx.colorSpace=THREE.SRGBColorSpace;
+      if(repX){tx.wrapS=THREE.RepeatWrapping;tx.repeat.x=repX;tx.offset.x=(1-repX)/2;}
+      return new THREE.MeshStandardMaterial({map:tx,transparent:!!data.removeBg,alphaTest:data.removeBg?0.08:0,roughness:0.62,metalness:0.03,side:THREE.DoubleSide});
+    }
+    var sideMat=side?mat(side):mat(front,0.18);
+    var edge=new THREE.MeshStandardMaterial({color:0x241c12,roughness:0.55,metalness:0.15});
+    var gold=new THREE.MeshStandardMaterial({color:0xc9a45c,roughness:0.35,metalness:0.7});
+    var group=new THREE.Group();
+    var body=new THREE.Mesh(new THREE.BoxGeometry(W,H,depth),[sideMat,sideMat,edge,edge,mat(front),back?mat(back):mat(front)]);
+    body.position.y=H/2+0.22;body.castShadow=true;body.receiveShadow=true;group.add(body);
+    var frame=new THREE.LineSegments(new THREE.EdgesGeometry(body.geometry),new THREE.LineBasicMaterial({color:0xc9a45c,transparent:true,opacity:0.55}));
+    frame.position.copy(body.position);group.add(frame);
+    [-W*0.38,W*0.38].forEach(function(x){
+      var leg=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.028,0.24,16),gold);
+      leg.position.set(x,0.11,depth*0.28);leg.castShadow=true;group.add(leg);
+      var leg2=leg.clone();leg2.position.z=-depth*0.28;group.add(leg2);
+    });
+    var shadow=new THREE.Mesh(new THREE.CircleGeometry(Math.max(W,depth)*0.62,48),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.28,depthWrite:false}));
+    shadow.rotation.x=-Math.PI/2;shadow.position.y=0.012;shadow.scale.y=0.55;group.add(shadow);
+    group.userData.photoBody=body;group.userData.photoFrame=frame;group.userData.photoW=W;
+    return group;
+  }
+  function loadPhoto(data){
+    var token=++loadToken;hideError();showLoading(true);
+    if(!data||!data.photos||!data.photos.length){showError(t("err3dMissing"));return Promise.resolve(false);}
+    return loadThree().then(function(){
+      if(disposed||token!==loadToken)return false;
+      setup();
+      return Promise.all([photoTexture(data.photos[0]),data.photos[1]?photoTexture(data.photos[1]):null,data.photos[2]?photoTexture(data.photos[2]):null]);
+    }).then(function(texs){
+      if(disposed||token!==loadToken||!texs||!texs[0])return false;
+      clearModel();photoState={data:JSON.parse(JSON.stringify(data)),texs:texs};
+      frameModel(buildPhotoObject(photoState.data,texs[0],texs[1],texs[2]));
+      showLoading(false);return true;
+    }).catch(function(err){if(!disposed&&token===loadToken)showError((err&&err.message)||t("err3dGeneric"));return false;});
+  }
+  function setPhotoDepth(v){
+    if(!photoState||!modelWrap)return;
+    photoState.data.depth=v;
+    var old=modelWrap;scene.remove(old);disposeObject(old);modelWrap=null;
+    frameModel(buildPhotoObject(photoState.data,photoState.texs[0],photoState.texs[1],photoState.texs[2]));
+  }
   var viewer={
     loadBlob:loadBlob,
+    loadPhoto:loadPhoto,
+    setPhotoDepth:setPhotoDepth,
     showError:showError,
     setBackdrop:setBackdrop,
     resetView:resetView,
@@ -967,14 +1034,27 @@ function closeViewer3D(){
   }
   restoreFocus("viewer");
 }
+function openViewerPhoto3D(title,data,room){
+  viewerTitle=title||t("viewerEyebrow");viewerMeta={format:"PHOTO 3D",size:0};viewerBackdrop=backdropForRoom(room);
+  rememberFocus("viewer",viewerOverlay);
+  viewerOverlay.classList.add("open");viewerOverlay.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  if(mainViewer)mainViewer.dispose();
+  mainViewer=createViewer3D({host:aqiqEl("v3dHost"),backdropImg:aqiqEl("v3dBackdrop"),loadingEl:aqiqEl("v3dLoading"),errorEl:aqiqEl("v3dError"),errorMsgEl:aqiqEl("v3dErrMsg"),backdrop:viewerBackdrop,autoRotate:!REDUCED,onAutoRotateChange:function(){updateViewerToolbar();}});
+  updateViewerToolbar();aqiqEl("closeViewer3d").focus();
+  return mainViewer.loadPhoto(data);
+}
 function openViewerForItem(kind,id){
   var item=kind==="design"?designById(id):byId[id];
-  if(!item||!hasModel3d(item))return;
+  if(!item||!hasAny3d(item))return;
   var title=kind==="design"?designTitleOf(item):item.name;
   var room=kind==="design"?item.room:item.category;
-  getModelBlob(item.model3d).then(function(blob){
-    openViewer3D(title,item.model3d,blob,room);
-  });
+  if(hasModel3d(item)){getModelBlob(item.model3d).then(function(blob){
+    if(blob)openViewer3D(title,item.model3d,blob,room);
+    else if(hasPhoto3d(item))openViewerPhoto3D(title,item.photo3d,room);
+    else openViewer3D(title,item.model3d,blob,room);
+  });}
+  else openViewerPhoto3D(title,item.photo3d,room);
 }
 aqiqEl("closeViewer3d").addEventListener("click",closeViewer3D);
 viewerOverlay.addEventListener("click",function(e){if(e.target===viewerOverlay)closeViewer3D();});
@@ -1024,8 +1104,8 @@ function refreshViewerLang(){
 
 /* ----- Dashboard 3D upload + inline preview (design & product forms) ----- */
 var MODEL_UI={
-  design:{pending:null,viewer:null,previewActive:false,backdrop:"Living"},
-  product:{pending:null,viewer:null,previewActive:false,backdrop:"Living"}
+  design:{pending:null,viewer:null,previewActive:false,backdrop:"Living",pendingPhoto:null},
+  product:{pending:null,viewer:null,previewActive:false,backdrop:"Living",pendingPhoto:null}
 };
 function modelEls(kind){
   var p=kind==="design"?"designModel":"productModel";
@@ -1140,6 +1220,7 @@ function setPendingExistingDesign(d){
   ui.pending=hasModel3d(d)
     ? {existing:true,key:d.model3d.key,name:d.model3d.name,format:d.model3d.format,size:d.model3d.size,sessionOnly:!!d.model3d.sessionOnly}
     : null;
+  ui.pendingPhoto=(d&&d.photo3d)?JSON.parse(JSON.stringify(d.photo3d)):null;
   var els=modelEls("design");
   if(els.input)els.input.value="";
   renderPendingModel("design");
@@ -1239,9 +1320,9 @@ function renderDesigns(){
     return '<article class="design-card" data-reveal style="--d:'+((i%2)*130)+'ms">'+
     '<button class="ph" type="button" data-design-open="'+esc(d.id)+'" aria-label="'+esc(t("previewDesign"))+': '+esc(designTitleOf(d))+'">'+
     '<img src="'+esc(importedSrc(d.images[0]))+'" alt="'+esc(designTitleOf(d))+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.__AQIQ_ASSETS.i3">'+
-    '<span class="room-badge">'+esc(roomName(d.room))+'</span>'+(hasModel3d(d)?'<span class="badge-3d">3D</span>':'')+'<span class="render-count">'+esc(renderCount(d))+'</span></button>'+
+    '<span class="room-badge">'+esc(roomName(d.room))+'</span>'+(hasAny3d(d)?'<span class="badge-3d">3D</span>':'')+'<span class="render-count">'+esc(renderCount(d))+'</span></button>'+
     '<div class="body"><h3>'+esc(designTitleOf(d))+'</h3>'+(designSummaryOf(d)?'<p>'+esc(designSummaryOf(d))+'</p>':'')+
-    '<div class="foot"><button class="add-btn" type="button" data-design-open="'+esc(d.id)+'">'+esc(t("viewRenders"))+'</button>'+(hasModel3d(d)?'<button class="view3d-btn" type="button" data-view3d-design="'+esc(d.id)+'">'+esc(t("view3d"))+'</button>':'')+'</div></div></article>';
+    '<div class="foot"><button class="add-btn" type="button" data-design-open="'+esc(d.id)+'">'+esc(t("viewRenders"))+'</button>'+(hasAny3d(d)?'<button class="view3d-btn" type="button" data-view3d-design="'+esc(d.id)+'">'+esc(t("view3d"))+'</button>':'')+'</div></div></article>';
   }).join("");
   if(typeof observeReveals==="function")observeReveals(grid);
 }
@@ -1269,7 +1350,7 @@ function renderLightbox(){
   aqiqEl("lbPrev").setAttribute("aria-label",t("prevRender"));
   aqiqEl("lbNext").setAttribute("aria-label",t("nextRender"));
   aqiqEl("closeLightbox").setAttribute("aria-label",t("closePreview"));
-  aqiqEl("lbView3d").hidden=!hasModel3d(d);
+  aqiqEl("lbView3d").hidden=!hasAny3d(d);
   lightbox.setAttribute("aria-label",t("previewDesign")+": "+designTitleOf(d));
   aqiqEl("lbThumbs").innerHTML=d.images.map(function(src,i){
     return '<button class="lb-thumb'+(i===lbIndex?" active":"")+'" type="button" data-lb-thumb="'+i+'" aria-label="'+esc(t("previewDesign"))+' '+(i+1)+' / '+d.images.length+'" aria-current="'+(i===lbIndex)+'"><img src="'+esc(importedSrc(src))+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.__AQIQ_ASSETS.i3"></button>';
@@ -1446,9 +1527,9 @@ aqiqEl("designForm").addEventListener("submit",async function(e){
   var ok=commitDesigns(function(){
     if(editingDesignId){
       var d=designById(editingDesignId);if(!d)return;
-      d.title=title;d.titleAr=titleAr;d.room=room;d.summary=summary;d.summaryAr=summaryAr;d.images=images;d.hidden=hidden;d.model3d=modelToSave;
+      d.title=title;d.titleAr=titleAr;d.room=room;d.summary=summary;d.summaryAr=summaryAr;d.images=images;d.hidden=hidden;d.model3d=modelToSave;if(MODEL_UI.design.pendingPhoto)d.photo3d=MODEL_UI.design.pendingPhoto;
     }else{
-      DESIGNS.unshift({id:newDesignId,title:title,titleAr:titleAr,room:room,summary:summary,summaryAr:summaryAr,images:images,hidden:hidden,custom:true,model3d:modelToSave});
+      DESIGNS.unshift({id:newDesignId,title:title,titleAr:titleAr,room:room,summary:summary,summaryAr:summaryAr,images:images,hidden:hidden,custom:true,model3d:modelToSave,photo3d:MODEL_UI.design.pendingPhoto||null});
     }
   });
   designBtn.disabled=false;
@@ -1466,7 +1547,7 @@ function renderDesignList(){
     '<img src="'+esc(importedSrc(d.images[0]))+'" alt="'+esc(designTitleOf(d))+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.__AQIQ_ASSETS.i3">'+
     '<div><h4>'+esc(designTitleOf(d))+'</h4><p class="meta">'+esc(roomName(d.room))+' · '+esc(renderCount(d))+' · '+esc(d.hidden?t("hidden"):t("published"))+(hasModel3d(d)?' · 3D '+esc(modelMetaText(d.model3d)):'')+'</p></div>'+
     '<span class="row-actions">'+
-    (hasModel3d(d)?'<button class="view3d-btn" type="button" data-view3d-design="'+esc(d.id)+'">'+esc(t("view3d"))+'</button>':'')+
+    (hasAny3d(d)?'<button class="view3d-btn" type="button" data-view3d-design="'+esc(d.id)+'">'+esc(t("view3d"))+'</button>':'')+
     '<button class="ctrl-btn" type="button" data-design-preview="'+esc(d.id)+'">'+esc(t("preview"))+'</button>'+
     '<button class="ctrl-btn" type="button" data-design-edit="'+esc(d.id)+'">'+esc(t("edit"))+'</button>'+
     '<button class="pub-btn'+(d.hidden?"":" on")+'" type="button" data-design-pub="'+esc(d.id)+'" aria-pressed="'+String(!d.hidden)+'">'+esc(d.hidden?t("hidden"):t("published"))+'</button>'+
@@ -2772,7 +2853,7 @@ aqiqEl("addForm").addEventListener("submit",async function(e){e.preventDefault()
   }
   await autoFillArabic([[name,aqiqEl("addNameAr")],[aqiqEl("addDesc").value.trim(),aqiqEl("addDescAr")]],this,false);
   PRODUCTS.push({id:newProductId,name:name,nameAr:aqiqEl("addNameAr").value.trim(),category:cat,detail:"",description:aqiqEl("addDesc").value.trim(),descAr:aqiqEl("addDescAr").value.trim(),price:price,
-    image:photo||window.__AQIQ_ASSETS.i0,badge:"",custom:true,hidden:false,model3d:productModel});
+    image:photo||window.__AQIQ_ASSETS.i0,badge:"",custom:true,hidden:false,model3d:productModel,photo3d:MODEL_UI.product.pendingPhoto||null});
   saveProducts();refreshShop();renderDashboard();this.reset();clearPendingModel("product");
   if(addBtn){addBtn.disabled=false;addBtn.textContent=t("addBtn");}
   toast("<b>"+esc(name)+"</b> "+esc(t("addedProductToast")));});
@@ -4032,7 +4113,7 @@ function openDetail(id){
   '<p class="pd-short">'+esc(short)+'</p>'+
   '<div class="pd-actions"><button class="pd-btn gold" type="button" data-pd-add>'+esc(S.addBag)+'</button>'+
   '<button class="pd-btn wa" type="button" data-pd-wa>✆ '+esc(S.orderWa)+'</button>'+
-  (hasModel3d(p)?'<button class="pd-btn" type="button" data-view3d-product="'+esc(p.id)+'">'+esc(t("view3d"))+"</button>":"")+"</div>"+
+  (hasAny3d(p)?'<button class="pd-btn" type="button" data-view3d-product="'+esc(p.id)+'">'+esc(t("view3d"))+"</button>":"")+'<button class="pd-btn" type="button" data-photo3d-create="'+esc(p.id)+'">✦ '+(document.documentElement.lang==="ar"?"إنشاء ثلاثي الأبعاد من الصور":"Create 3D from Photos")+"</button></div>"+
   '<div class="pd-modes" role="tablist"><button type="button" class="pd-mode" data-pd-mode="ready">'+esc(S.ready)+'</button>'+
   '<button type="button" class="pd-mode active" data-pd-mode="custom">'+esc(S.customize)+'</button></div>'+
   '<div class="pd-ready-box" hidden><p>'+esc(d.readyMade||"")+'</p></div>'+
@@ -4187,4 +4268,155 @@ if(document.getElementById("dashList")){
   if(typeof renderDashboard==="function")renderDashboard();
 }
 window.__aqiqOpenProductDetail=openDetail;
+})();
+
+/* ---------- Create 3D from Photos (photo-based preview) ---------- */
+(function(){
+function L(){return document.documentElement.lang==="ar"?{title:"إنشاء ثلاثي الأبعاد من الصور",hint:"ارفع صورة أمامية، ويمكنك إضافة صورة جانبية وخلفية. هذه معاينة ثلاثية الأبعاد مبنية على الصور وليست إعادة بناء كاملة بالذكاء الاصطناعي. للنموذج الحقيقي ارفع ملف GLB.",front:"١ · أمامي",side:"٢ · جانبي (اختياري)",back:"٣ · خلفي (اختياري)",depth:"العمق / البروز",removeBg:"إزالة الخلفية البسيطة (لون موحّد)",room:"خلفية الغرفة",create:"إنشاء المعاينة",save:"حفظ في المنتج/التصميم",saved:"تم حفظ المعاينة ثلاثية الأبعاد ✦",need:"ارفع صورة واحدة على الأقل",close:"إغلاق",useProduct:"استخدام صور المنتج الحالية",drag:"اسحب للتدوير · قرّب بإصبعين أو العجلة"}
+:{title:"Create 3D from Photos",hint:"Upload a front photo, optionally side and back photos. This is a photo-based 3D preview, not full AI reconstruction. For a true model, upload a GLB file.",front:"1 · Front",side:"2 · Side (optional)",back:"3 · Back (optional)",depth:"Depth / parallax",removeBg:"Remove simple background (solid colour)",room:"Room backdrop",create:"Create preview",save:"Save to product / design",saved:"Photo 3D preview saved ✦",need:"Upload at least one photo",close:"Close",useProduct:"Use current product photos",drag:"Drag to rotate · pinch or scroll to zoom"};}
+var ctx=null,photos=[null,null,null],viewer=null,ov=null;
+function processPhoto(file,removeBg){
+ return new Promise(function(resolve,reject){
+  if(!/^image\//.test(file.type||"")){reject(new Error("image"));return;}
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){try{
+   var max=1024,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+   var w=Math.max(1,Math.round(img.naturalWidth*sc)),h=Math.max(1,Math.round(img.naturalHeight*sc));
+   var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");
+   x.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
+   if(removeBg){
+     var d=x.getImageData(0,0,w,h),px=d.data;
+     function corner(cx,cy){var i=(cy*w+cx)*4;return[px[i],px[i+1],px[i+2]];}
+     var cs=[corner(2,2),corner(w-3,2),corner(2,h-3),corner(w-3,h-3)];
+     var bg=[0,1,2].map(function(k){return cs.reduce(function(a,c){return a+c[k];},0)/4;});
+     for(var i=0;i<px.length;i+=4){
+       var dist=Math.sqrt(Math.pow(px[i]-bg[0],2)+Math.pow(px[i+1]-bg[1],2)+Math.pow(px[i+2]-bg[2],2));
+       px[i+3]=dist<42?0:(dist<95?Math.round((dist-42)/53*255):255);
+     }
+     x.putImageData(d,0,0);
+     resolve(c.toDataURL("image/png"));
+   }else resolve(c.toDataURL("image/jpeg",0.82));
+  }catch(e){URL.revokeObjectURL(url);reject(e);}};
+  img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("image"));};
+  img.src=url;
+ });
+}
+function dataFromUi(){
+ var list=photos.filter(Boolean);
+ return {photos:list,depth:+ov.querySelector("#p3dDepth").value,removeBg:ov.querySelector("#p3dRemoveBg").checked,createdAt:new Date().toISOString(),kind:"photo3d"};
+}
+function ensure(){
+ if(ov)return ov;
+ ov=document.createElement("div");ov.id="photo3dCreator";ov.className="p3d-overlay";ov.hidden=true;
+ ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+ document.body.appendChild(ov);
+ return ov;
+}
+function render(){
+ var s=L();ensure();
+ ov.innerHTML='<div class="p3d-card"><div class="p3d-head"><div><p class="eyebrow">AQIQ 3D</p><h2>'+esc(s.title)+'</h2><p>'+esc(s.hint)+'</p></div><button type="button" class="p3d-x" data-p3d-close aria-label="'+esc(s.close)+'">✕</button></div>'+
+ '<div class="p3d-grid"><div class="p3d-controls">'+
+ [s.front,s.side,s.back].map(function(label,i){return '<label class="p3d-upload"><span>'+esc(label)+'</span>'+(photos[i]?'<img src="'+photos[i]+'" alt="">':'<strong>+</strong>')+'<input type="file" accept="image/*" data-p3d-file="'+i+'"></label>';}).join("")+
+ (ctx&&ctx.productId?'<button type="button" class="pd-btn" data-p3d-use>'+esc(s.useProduct)+'</button>':"")+
+ '<label class="p3d-range"><span>'+esc(s.depth)+' <b id="p3dDepthVal"></b></span><input id="p3dDepth" type="range" min="0.15" max="1" step="0.05" value="'+(ctx&&ctx.existing?ctx.existing.depth||0.55:0.55)+'"></label>'+
+ '<label class="p3d-check"><input id="p3dRemoveBg" type="checkbox" '+(ctx&&ctx.existing&&ctx.existing.removeBg?"checked":"")+'> '+esc(s.removeBg)+'</label>'+
+ '<label class="p3d-field"><span>'+esc(s.room)+'</span><select id="p3dRoom">'+BACKDROP_ORDER.map(function(r){return '<option value="'+r+'">'+esc(t(r.toLowerCase()))+'</option>';}).join("")+'</select></label>'+
+ '<div class="p3d-actions"><button type="button" class="pd-btn gold" data-p3d-create>'+esc(s.create)+'</button><button type="button" class="pd-btn" data-p3d-save>'+esc(s.save)+'</button></div>'+
+ '<p class="p3d-drag">'+esc(s.drag)+'</p></div>'+
+ '<div class="model-stage p3d-stage"><img class="model-backdrop" id="p3dBackdrop" alt=""><div class="model-host" id="p3dHost"></div>'+
+ '<div class="model-loading" id="p3dLoading" hidden><span class="spinner"></span></div>'+
+ '<div class="model-error" id="p3dError" hidden><div class="err-card"><p id="p3dErrMsg"></p></div></div>'+
+ '<div class="model-toolbar"><button class="model-tool" type="button" data-p3d-auto>Auto-rotate</button><button class="model-tool" type="button" data-p3d-reset>'+esc(t("resetView"))+'</button></div></div></div></div>';
+ var dv=ov.querySelector("#p3dDepthVal"),dr=ov.querySelector("#p3dDepth");
+ function upd(){dv.textContent=Math.round(dr.value*100)+"%";if(viewer&&viewer.setPhotoDepth)viewer.setPhotoDepth(+dr.value);}
+ dr.addEventListener("input",upd);upd();
+ ov.querySelectorAll("[data-p3d-file]").forEach(function(inp){
+   inp.addEventListener("change",async function(){
+     var f=this.files&&this.files[0];this.value="";if(!f)return;
+     try{photos[+inp.dataset.p3dFile]=await processPhoto(f,ov.querySelector("#p3dRemoveBg").checked);render();preview();}
+     catch(e){toast(esc(t("errImageType")));}
+   });
+ });
+ ov.querySelector("[data-p3d-close]").addEventListener("click",close);
+ ov.querySelector("[data-p3d-create]").addEventListener("click",preview);
+ ov.querySelector("[data-p3d-save]").addEventListener("click",save);
+ var use=ov.querySelector("[data-p3d-use]");
+ if(use)use.addEventListener("click",function(){
+   var p=byId[ctx.productId];if(!p)return;
+   var srcs=[importedSrc(p.image)];
+   var d=(window.__AQIQ_PRODUCT_DETAILS||{})[p.id];
+   if(d&&d.gallery)d.gallery.slice(0,2).forEach(function(g){
+     if(g.indexOf("gallery:")===0&&window.__AQIQ_PRODUCT_GALLERY)srcs.push(window.__AQIQ_PRODUCT_GALLERY[g.slice(8)]);
+     else if(g.indexOf("assets/imported/")===0)srcs.push(importedSrc(g));else srcs.push(g);
+   });
+   photos=[srcs[0]||null,srcs[1]||null,srcs[2]||null];render();preview();
+ });
+ ov.querySelector("#p3dRoom").addEventListener("change",function(){if(viewer)viewer.setBackdrop(this.value);});
+ ov.querySelector("[data-p3d-auto]").addEventListener("click",function(){if(viewer)viewer.setAutoRotate(!viewer.isAutoRotate());});
+ ov.querySelector("[data-p3d-reset]").addEventListener("click",function(){if(viewer)viewer.resetView();});
+ ov.addEventListener("click",function(e){if(e.target===ov)close();});
+}
+function preview(){
+ if(!photos.filter(Boolean).length){toast(esc(L().need));return Promise.resolve(false);}
+ if(viewer)viewer.dispose();
+ viewer=createViewer3D({host:ov.querySelector("#p3dHost"),backdropImg:ov.querySelector("#p3dBackdrop"),loadingEl:ov.querySelector("#p3dLoading"),errorEl:ov.querySelector("#p3dError"),errorMsgEl:ov.querySelector("#p3dErrMsg"),backdrop:ov.querySelector("#p3dRoom").value,autoRotate:!REDUCED});
+ return viewer.loadPhoto(dataFromUi());
+}
+function save(){
+ if(!photos.filter(Boolean).length){toast(esc(L().need));return;}
+ var data=dataFromUi();
+ try{
+  if(ctx&&ctx.productId){var p=byId[ctx.productId];if(p){p.photo3d=data;saveProducts();refreshShop();}}
+  else if(ctx&&ctx.designId){var d=designById(ctx.designId);if(d){d.photo3d=data;saveDesigns();renderDesigns();}}
+  else if(ctx&&ctx.formKind){MODEL_UI[ctx.formKind].pendingPhoto=data;toast(esc(L().saved));close();return;}
+  if(typeof renderDashboard==="function"&&document.getElementById("dashList"))renderDashboard();
+ }catch(e){}
+ toast(esc(L().saved));close();
+ /* if the product detail page is open underneath, refresh it so the
+    new "View in 3D" button appears without reopening the product */
+ if(ctx&&ctx.productId&&window.__aqiqOpenProductDetail){
+   var cb=document.querySelector('[data-photo3d-create="'+ctx.productId+'"]');
+   if(cb&&cb.getClientRects().length)window.__aqiqOpenProductDetail(ctx.productId);
+ }
+}
+function open(c){
+ ctx=c||{};photos=[null,null,null];
+ if(ctx.existing&&ctx.existing.photos)photos=ctx.existing.photos.slice(0,3).concat([null,null,null]).slice(0,3);
+ render();ov.hidden=false;document.body.style.overflow="hidden";
+ if(photos.filter(Boolean).length)preview();
+}
+function close(){if(ov)ov.hidden=true;if(viewer){viewer.dispose();viewer=null;}document.body.style.overflow="";}
+window.__aqiqOpenPhoto3d=open;
+/* buttons: dashboard forms + rows, product detail */
+function injectButtons(){
+ var s=L();
+ [["designModelBox","design"],["productModelBox","product"]].forEach(function(pair){
+   var box=document.getElementById(pair[0]);
+   if(box&&!document.querySelector('[data-p3d-form="'+pair[1]+'"]')){
+     var b=document.createElement("button");b.type="button";b.className="pd-btn gold p3d-form-btn";
+     b.dataset.p3dForm=pair[1];b.textContent="✦ "+s.title;
+     box.parentNode.insertBefore(b,box.nextSibling);
+   }
+ });
+ document.querySelectorAll("#dashList .dash-row").forEach(function(row){
+   if(row.querySelector("[data-p3d-row]"))return;
+   var price=row.querySelector("[data-dash-price]");if(!price)return;
+   var b=document.createElement("button");b.type="button";b.className="ctrl-btn";b.dataset.p3dRow=price.dataset.dashPrice;b.textContent="✦ 3D "+(document.documentElement.lang==="ar"?"من الصور":"from Photos");
+   (row.querySelector(".pub-wrap")||row).appendChild(b);
+ });
+}
+document.addEventListener("click",function(e){
+ var f=e.target.closest("[data-p3d-form]");
+ if(f){open({formKind:f.dataset.p3dForm,existing:MODEL_UI[f.dataset.p3dForm].pendingPhoto});return;}
+ var r=e.target.closest("[data-p3d-row]");
+ if(r){var p=byId[r.dataset.p3dRow];open({productId:r.dataset.p3dRow,existing:p?p.photo3d:null});return;}
+ var c=e.target.closest("[data-photo3d-create]");
+ if(c){var pp=byId[c.dataset.photo3dCreate];open({productId:c.dataset.photo3dCreate,existing:pp?pp.photo3d:null});return;}
+});
+if(document.getElementById("dashList")||document.getElementById("designModelBox")){
+ injectButtons();
+ var orig=renderDashboard;
+ if(typeof orig==="function"){renderDashboard=function(){orig();injectButtons();};}
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov&&!ov.hidden)close();});
 })();
