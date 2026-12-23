@@ -29,13 +29,33 @@
 <meta name="twitter:image" content="https://kamalfarazkhan-cpu.github.io/aqiq-furniture/">
 
 <script>try{var _t=localStorage.getItem("aqiq-theme"),_l=localStorage.getItem("aqiq-lang");if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t;if(_l==="ar"||_l==="en"){document.documentElement.lang=_l;document.documentElement.dir=_l==="ar"?"rtl":"ltr";}}catch(e){}</script>
-<script src="assets/aqiq-assets.js"></script>
+<script src="assets/aqiq-assets.js?v=20261222-1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/aqiq.css">
+<link rel="stylesheet" href="assets/aqiq.css?v=20261222-1">
+<script>/* AQIQ boot failsafe: never leave skeletons/reveals stuck (stale cache, slow or failed assets) */
+(function(){var done=false;
+function revealAll(){document.querySelectorAll("[data-reveal]").forEach(function(el){el.classList.add("in-view","revealed");});
+ document.querySelectorAll(".skeleton-card").forEach(function(el){el.remove();});
+ ["grid","designGrid"].forEach(function(id){var g=document.getElementById(id);if(g)g.removeAttribute("aria-busy");});}
+function check(){if(done)return;done=true;
+ if(window.__aqiqBooted){revealAll();return;}
+ /* app script did not run: one automatic cache-busting reload, then show content + message */
+ try{if(!sessionStorage.getItem("aqiq-boot-retry")){sessionStorage.setItem("aqiq-boot-retry","1");
+   var u=new URL(location.href);u.searchParams.set("v",Date.now());location.replace(u.toString());return;}}catch(e){}
+ revealAll();
+ ["resultLine","designResult"].forEach(function(id){var el=document.getElementById(id);
+  if(el&&/loading/i.test(el.textContent))el.textContent="Please refresh the page (Ctrl+F5) — a newer version is available. / يرجى تحديث الصفحة";});}
+window.addEventListener("error",function(e){if(e&&e.target&&(e.target.tagName==="SCRIPT"||e.target.tagName==="LINK"))setTimeout(check,600);},true);
+if(document.readyState!=="loading")setTimeout(check,3000);
+else document.addEventListener("DOMContentLoaded",function(){setTimeout(check,3000);});
+setTimeout(check,6000);})();
+</script>
 </head>
 <body class="dash-page">
+<noscript><div style="background:#171310;color:#f0d9a0;padding:18px 24px;text-align:center;font-family:Georgia,serif;font-size:17px">AQIQ Furniture &amp; Designs — please enable JavaScript to view the collection, designs and 3D previews. / يرجى تفعيل الجافا سكريبت لعرض المجموعة والتصاميم</div><style>[data-reveal]{clip-path:none!important;transform:none!important}.skeleton-card{display:none!important}</style></noscript>
+
 <header class="dash-page-head"><div class="wrap nav">
   <a class="back-shop-btn" href="index.html" data-i18n="backShop">← Back to shop</a>
   <a class="logo" href="index.html" aria-label="AQIQ Furniture and Designs — home" data-i18n-aria="logoHome"><div class="name">A<span>.</span>QIQ</div><div class="sub" data-i18n="logoSub">Furniture &amp; Designs</div></a>
@@ -443,6 +463,6 @@
 
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/aqiq-app.js"></script>
+<script src="assets/aqiq-app.js?v=20261222-1"></script>
 </body>
 </html>

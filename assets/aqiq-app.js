@@ -583,8 +583,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261222-1")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261222-1");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -3580,3 +3580,6 @@ if(docsPanel){
     if(pt)pt.textContent=t(DASH_SECTIONS[dashRoute]);
   }
 })();
+/* boot flag for the inline failsafe in index/dashboard */
+window.__aqiqBooted=true;
+try{sessionStorage.removeItem("aqiq-boot-retry");}catch(e){}
