@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261223-11";var AQIQ_VERSION="20261223-11";
+window.__aqiqVersion="20261223-12";var AQIQ_VERSION="20261223-12";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -587,8 +587,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261223-11")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261223-11");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261223-12")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261223-12");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -3907,3 +3907,275 @@ if(docsPanel){
 
 window.__aqiqBooted=true;
 try{sessionStorage.removeItem("aqiq-boot-retry");}catch(e){}
+
+/* ---------- Product details (imported from aqiqfurnitures.com) ----------
+   Detail data: assets/product-details.js (window.__AQIQ_PRODUCT_DETAILS).
+   Dashboard edits are stored on the product itself (p.details) and win
+   over imported defaults; untouched products keep imported data. */
+(function(){
+var PD=window.__AQIQ_PRODUCT_DETAILS||{};
+var GAL=window.__AQIQ_PRODUCT_GALLERY||{};
+var S_EN=null;
+function pdStrings(){return document.documentElement.lang==="ar"?{back:"← العودة إلى المجموعة",starting:"ابتداءً من",reviews:"تقييم",ready:"خيار الجاهز",customize:"خصّص قطعتك",desc:"وصف المنتج",features:"المميزات",specs:"المواصفات",custReviews:"آراء العملاء",notes:"ملاحظات أو متطلبات إضافية",name:"اسمك",email:"بريدك الإلكتروني",phone:"رقم الهاتف",summary:"ملخص التخصيص",summaryHint:"اختر الخيارات أعلاه لرؤية ملخص التخصيص",send:"إرسال عبر واتساب",addBag:"أضف إلى الحقيبة",orderWa:"اطلب عبر واتساب",enquireReady:"استفسر عن الجاهز",sent:"تم إرسال طلبك ✦",fillName:"يرجى إضافة اسمك ورقم هاتفك",details:"التفاصيل",editDetails:"تعديل تفاصيل المنتج",save:"حفظ التفاصيل",longDesc:"الوصف الكامل (إنجليزي)",longDescAr:"الوصف الكامل (عربي — يُملأ تلقائياً)",featList:"المميزات (سطر لكل ميزة)",specList:"المواصفات (سطر لكل بند)",revCount:"عدد التقييمات",rating:"التقييم (0-5)",readyText:"نص خيار الجاهز",groups:"خيارات التخصيص (مجموعة: قيمة، قيمة في كل سطر)",gallery:"صور المعرض (رابط أو اسم ملف في كل سطر)",galleryAdd:"إضافة صور للمعرض",startPrice:"السعر الابتدائي SAR",close:"إغلاق",genericNote:"خيارات تخصيص عامة — عدّلها من لوحة التحكم"}
+:{back:"← Back to collection",starting:"Starting from",reviews:"Reviews",ready:"Ready-Made Option",customize:"Customize Yours",desc:"Product Description",features:"Features",specs:"Specifications",custReviews:"Customer Reviews",notes:"Additional Notes or Requirements",name:"Your Name",email:"Your Email",phone:"Phone Number",summary:"Your Customization Summary",summaryHint:"Select options above to see your customization summary",send:"Send via WhatsApp",addBag:"Add to Bag",orderWa:"Order via WhatsApp",enquireReady:"Enquire for Ready-Made",sent:"Request sent ✦",fillName:"Please add your name and phone number",details:"Details",editDetails:"Edit product details",save:"Save details",longDesc:"Full description (English)",longDescAr:"Full description (Arabic — auto-filled)",featList:"Features (one per line)",specList:"Specifications (one per line)",revCount:"Reviews count",rating:"Rating (0–5)",readyText:"Ready-made text",groups:"Customization options (Group: value, value — one group per line)",gallery:"Gallery images (URL or filename, one per line)",galleryAdd:"Add gallery images",startPrice:"Starting price SAR",close:"Close",genericNote:"Generic customization options — edit in dashboard"};}
+var S=pdStrings();
+function detailsOf(p){
+  if(!p)return null;
+  var base=PD[p.id]||null;
+  if(p.details)return Object.assign({},base||{},p.details);
+  if(base)return base;
+  return {generic:true,short:p.description||p.detail||"",longDesc:p.description||"",features:[],specs:[],reviewsText:[],groups:[],gallery:[],readyMade:"",startingPrice:p.price,reviewsCount:null};
+}
+function gallerySrc(g){
+  if(!g)return "";
+  if(g.indexOf("gallery:")===0)return GAL[g.slice(8)]||"";
+  if(g.indexOf("assets/imported/")===0)return importedSrc(g);
+  return g;
+}
+function galleryOf(p,d){
+  var list=[p.image].concat((d.gallery||[]).filter(function(g){return g;}));
+  var seen={},out=[];
+  list.forEach(function(g){var src=gallerySrc(g);if(src&&!seen[src]){seen[src]=1;out.push(src);}});
+  return out;
+}
+/* ----- shop detail overlay ----- */
+var overlay=null,curId=null,sel={},mode="custom";
+function ensureOverlay(){
+  if(overlay)return overlay;
+  overlay=document.createElement("div");
+  overlay.id="pdOverlay";overlay.className="pd-overlay";overlay.hidden=true;
+  overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");
+  document.body.appendChild(overlay);
+  overlay.addEventListener("click",function(e){
+    var chip=e.target.closest("[data-pd-opt]"),thumb=e.target.closest("[data-pd-thumb]");
+    if(e.target.closest("[data-pd-back]")){closeDetail();return;}
+    if(thumb){var main=overlay.querySelector(".pd-main-img");if(main)main.src=thumb.dataset.pdThumb;
+      overlay.querySelectorAll("[data-pd-thumb]").forEach(function(x){x.classList.toggle("active",x===thumb);});return;}
+    if(chip){var g=chip.dataset.pdGroup;
+      if(sel[g]===chip.dataset.pdOpt)delete sel[g];else sel[g]=chip.dataset.pdOpt;
+      overlay.querySelectorAll('[data-pd-group="'+CSS.escape(g)+'"]').forEach(function(x){x.classList.toggle("active",sel[g]===x.dataset.pdOpt);x.setAttribute("aria-pressed",String(sel[g]===x.dataset.pdOpt));});
+      renderSummary();return;}
+    var modeBtn=e.target.closest("[data-pd-mode]");
+    if(modeBtn){mode=modeBtn.dataset.pdMode;
+      overlay.querySelectorAll("[data-pd-mode]").forEach(function(x){x.classList.toggle("active",x===modeBtn);});
+      var cf=overlay.querySelector(".pd-custom");if(cf)cf.hidden=mode!=="custom";
+      var rf=overlay.querySelector(".pd-ready-box");if(rf)rf.hidden=mode!=="ready";
+      renderSummary();return;}
+    if(e.target.closest("[data-pd-add]")){closeDetail();addToBag(curId,true);return;}
+    if(e.target.closest("[data-pd-wa]")){var p=byId[curId];if(p)waOpen(waProductMessage(p));return;}
+    if(e.target.closest("[data-pd-send]")){sendCustomization();return;}
+  });
+  overlay.addEventListener("input",function(e){if(e.target.id==="pdNotes")renderSummary();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&overlay&&!overlay.hidden)closeDetail();});
+  return overlay;
+}
+function summaryLines(){
+  var p=byId[curId];if(!p)return [];
+  var lines=[prodName(p)+" — "+money(salePrice(p))];
+  if(mode==="ready")lines.push(S.ready);
+  else Object.keys(sel).forEach(function(g){lines.push(g+": "+sel[g]);});
+  var notes=overlay?overlay.querySelector("#pdNotes"):null;
+  if(notes&&notes.value.trim())lines.push(S.notes+": "+notes.value.trim());
+  return lines;
+}
+function renderSummary(){
+  var box=overlay?overlay.querySelector(".pd-summary-body"):null;if(!box)return;
+  var lines=summaryLines();
+  box.innerHTML=lines.length>1||mode==="ready"?lines.map(function(l){return "<div>"+esc(l)+"</div>";}).join(""):"<div class=\"pd-muted\">"+esc(S.summaryHint)+"</div>";
+}
+function sendCustomization(){
+  var p=byId[curId];if(!p)return;
+  var name=overlay.querySelector("#pdName").value.trim(),
+      email=overlay.querySelector("#pdEmail").value.trim(),
+      phone=overlay.querySelector("#pdPhone").value.trim();
+  if(!name||phone.replace(/\D/g,"").length<7){toast(esc(S.fillName));return;}
+  var lines=summaryLines();
+  var msg="Hello AQIQ,\n\n"+(mode==="ready"?"Ready-made enquiry":"Customization request")+":\n"+lines.join("\n")+
+    "\n\nName: "+name+"\nPhone: "+phone+(email?"\nEmail: "+email:"");
+  try{
+    INQUIRIES.unshift({id:"inq-"+Date.now(),name:name,phone:phone,email:email,service:"custom",
+      room:catName(p.category),city:"",budget:"",size:"",contact:"whatsapp",status:"New",
+      message:msg,createdAt:new Date().toISOString(),productId:p.id,productName:p.name});
+    saveInquiries();
+    if(typeof renderInquiries==="function")renderInquiries();
+  }catch(e){}
+  waOpen(msg);
+  toast(esc(S.sent));
+}
+function openDetail(id){
+  S=pdStrings();
+  var p=byId[id];if(!p)return;
+  curId=id;sel={};mode="custom";modalId=id;
+  var d=detailsOf(p),gal=galleryOf(p,d);
+  var start=d.startingPrice||p.price;
+  var longDesc=(document.documentElement.lang==="ar"&&d.longDescAr)?d.longDescAr:(d.longDesc||"");
+  var short=(document.documentElement.lang==="ar"&&p.descAr)?p.descAr:(d.short||descOf(p));
+  ensureOverlay();
+  overlay.innerHTML=
+  '<div class="pd-page"><div class="pd-top"><button class="pd-back" type="button" data-pd-back>'+esc(S.back)+'</button>'+
+  '<span class="pd-crumb">'+esc(catName(p.category))+'</span></div>'+
+  '<div class="pd-grid"><div class="pd-gallery"><div class="pd-main"><img class="pd-main-img" src="'+esc(gal[0]||importedSrc(p.image))+'" alt="'+esc(prodName(p))+'" onerror="this.onerror=null;this.src=window.__AQIQ_ASSETS.i0">'+
+  (p.badge?'<span class="badge">'+esc(badgeName(p.badge))+'</span>':"")+'</div>'+
+  (gal.length>1?'<div class="pd-thumbs">'+gal.map(function(src,i){return '<button type="button" class="pd-thumb'+(i===0?" active":"")+'" data-pd-thumb="'+esc(src)+'" aria-label="'+esc(prodName(p))+" "+(i+1)+'"><img src="'+esc(src)+'" alt="" loading="lazy"></button>';}).join("")+"</div>":"")+
+  '</div><div class="pd-info"><p class="eyebrow">'+esc(catName(p.category))+'</p><h2 class="pd-title">'+esc(prodName(p))+'</h2>'+
+  (d.reviewsCount?'<p class="pd-reviews">★★★★★ <span>('+d.reviewsCount+" "+esc(S.reviews)+")</span></p>":"")+
+  '<p class="pd-start">'+esc(S.starting)+'</p><p class="pd-price">'+money(start)+'</p>'+
+  '<p class="pd-short">'+esc(short)+'</p>'+
+  '<div class="pd-actions"><button class="pd-btn gold" type="button" data-pd-add>'+esc(S.addBag)+'</button>'+
+  '<button class="pd-btn wa" type="button" data-pd-wa>✆ '+esc(S.orderWa)+'</button>'+
+  (hasModel3d(p)?'<button class="pd-btn" type="button" data-view3d-product="'+esc(p.id)+'">'+esc(t("view3d"))+"</button>":"")+"</div>"+
+  '<div class="pd-modes" role="tablist"><button type="button" class="pd-mode" data-pd-mode="ready">'+esc(S.ready)+'</button>'+
+  '<button type="button" class="pd-mode active" data-pd-mode="custom">'+esc(S.customize)+'</button></div>'+
+  '<div class="pd-ready-box" hidden><p>'+esc(d.readyMade||"")+'</p></div>'+
+  '<div class="pd-custom">'+(d.generic?'<p class="pd-muted">'+esc(S.genericNote)+"</p>":"")+
+  (d.groups||[]).map(function(g){
+    return '<div class="pd-group"><h4>'+esc(g.group)+'</h4><div class="pd-chips">'+
+      (g.values||[]).map(function(v){return '<button type="button" class="pd-chip" aria-pressed="false" data-pd-group="'+esc(g.group)+'" data-pd-opt="'+esc(v)+'">'+esc(v)+"</button>";}).join("")+"</div></div>";
+  }).join("")+
+  '<label class="pd-field"><span>'+esc(S.notes)+'</span><textarea id="pdNotes" rows="3"></textarea></label></div>'+
+  '<form class="pd-form" onsubmit="return false"><label class="pd-field"><span>'+esc(S.name)+'</span><input id="pdName" autocomplete="name" required></label>'+
+  '<label class="pd-field"><span>'+esc(S.email)+'</span><input id="pdEmail" type="email" autocomplete="email"></label>'+
+  '<label class="pd-field"><span>'+esc(S.phone)+'</span><input id="pdPhone" type="tel" autocomplete="tel" required></label>'+
+  '<div class="pd-summary"><h4>'+esc(S.summary)+'</h4><div class="pd-summary-body"></div></div>'+
+  '<button class="pd-btn gold wide" type="button" data-pd-send>'+esc(S.send)+"</button></form>"+
+  "</div></div>"+
+  (longDesc||(d.features||[]).length?'<section class="pd-section"><h3>'+esc(S.desc)+"</h3>"+
+    longDesc.split(/\n\n+/).filter(Boolean).map(function(par){return "<p>"+esc(par)+"</p>";}).join("")+
+    ((d.features||[]).length?'<h4>'+esc(S.features)+'</h4><ul class="pd-feats">'+d.features.map(function(f){return "<li>"+esc(f)+"</li>";}).join("")+"</ul>":"")+"</section>":"")+
+  ((d.specs||[]).length?'<section class="pd-section"><h3>'+esc(S.specs)+'</h3><ul class="pd-specs">'+d.specs.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></section>":"")+
+  ((d.reviewsText||[]).length?'<section class="pd-section"><h3>'+esc(S.custReviews)+'</h3><div class="pd-rev-grid">'+
+    (function(){var out=[],r=d.reviewsText;for(var i=0;i+2<r.length+1&&i<r.length;i+=3){if(!r[i+1])break;
+      out.push('<article class="pd-rev"><h4>'+esc(r[i])+"</h4><p>"+esc(r[i+1])+"</p><span>"+esc(r[i+2]||"")+"</span></article>");}return out.join("");})()+
+    "</div></section>":"")+
+  "</div>";
+  overlay.hidden=false;overlay.scrollTop=0;
+  document.body.style.overflow="hidden";
+  renderSummary();
+  var back=overlay.querySelector("[data-pd-back]");if(back)back.focus({preventScroll:true});
+}
+function closeDetail(){
+  if(!overlay||overlay.hidden)return;
+  overlay.hidden=true;document.body.style.overflow="";
+}
+/* product card click -> detail page (replaces small modal) */
+if(document.getElementById("grid")){
+  var origOpenModal=openModal;
+  openModal=function(id){openDetail(id);};
+  var origCloseModal=closeModal;
+  closeModal=function(){closeDetail();origCloseModal();};
+  /* title click also opens details */
+  document.addEventListener("click",function(e){
+    var h=e.target.closest?e.target.closest(".card .body h3"):null;
+    if(h){var card=h.closest(".card"),btn=card?card.querySelector("[data-preview]"):null;
+      if(btn)openDetail(btn.dataset.preview);}
+  });
+}
+/* ----- dashboard details editor ----- */
+function groupsToText(groups){return (groups||[]).map(function(g){return g.group+": "+(g.values||[]).join(", ");}).join("\n");}
+function textToGroups(txt){
+  return txt.split("\n").map(function(l){return l.trim();}).filter(Boolean).map(function(l){
+    var i=l.indexOf(":");
+    if(i<0)return {group:l,values:[]};
+    return {group:l.slice(0,i).trim(),values:l.slice(i+1).split(",").map(function(v){return v.trim();}).filter(Boolean)};
+  }).filter(function(g){return g.group;});
+}
+var editingId=null;
+function ensureEditor(){
+  var list=document.getElementById("dashList");if(!list||document.getElementById("pdEditor"))return;
+  var ed=document.createElement("div");
+  ed.id="pdEditor";ed.className="pd-editor";ed.hidden=true;
+  ed.innerHTML='<h3 id="pdEdTitle"></h3>'+
+  '<label class="pd-field"><span>'+esc(S.startPrice)+'</span><input id="pdEdPrice" type="number" min="0" step="1"></label>'+
+  '<label class="pd-field"><span>'+esc(S.revCount)+'</span><input id="pdEdRev" type="number" min="0" step="1"></label>'+
+  '<label class="pd-field"><span>'+esc(S.rating)+'</span><input id="pdEdRating" type="number" min="0" max="5" step="0.1"></label>'+
+  '<label class="pd-field"><span>'+esc(S.longDesc)+'</span><textarea id="pdEdLong" rows="6"></textarea></label>'+
+  '<label class="pd-field"><span>'+esc(S.longDescAr)+'</span><textarea id="pdEdLongAr" rows="4"></textarea></label>'+
+  '<label class="pd-field"><span>'+esc(S.featList)+'</span><textarea id="pdEdFeats" rows="5"></textarea></label>'+
+  '<label class="pd-field"><span>'+esc(S.specList)+'</span><textarea id="pdEdSpecs" rows="5"></textarea></label>'+
+  '<label class="pd-field"><span>'+esc(S.readyText)+'</span><textarea id="pdEdReady" rows="3"></textarea></label>'+
+  '<label class="pd-field"><span>'+esc(S.groups)+'</span><textarea id="pdEdGroups" rows="7"></textarea></label>'+
+  '<label class="pd-field"><span>'+esc(S.gallery)+'</span><textarea id="pdEdGallery" rows="4"></textarea></label>'+
+  '<label class="pd-field"><span>'+esc(S.galleryAdd)+'</span><input id="pdEdGalleryFiles" type="file" accept="image/*" multiple></label>'+
+  '<div class="pd-ed-actions"><button class="pd-btn gold" type="button" id="pdEdSave">'+esc(S.save)+'</button>'+
+  '<button class="pd-btn" type="button" id="pdEdClose">'+esc(S.close)+"</button></div>";
+  list.parentNode.insertBefore(ed,list);
+  ed.querySelector("#pdEdClose").addEventListener("click",function(){ed.hidden=true;editingId=null;});
+  ed.querySelector("#pdEdGalleryFiles").addEventListener("change",function(){
+    var files=Array.prototype.slice.call(this.files||[]);
+    files.forEach(function(f){
+      var r=new FileReader();
+      r.onload=function(){
+        var img=new Image();
+        img.onload=function(){
+          var c=document.createElement("canvas"),max=720,sc=Math.min(1,max/Math.max(img.width,img.height));
+          c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+          c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+          var ta=document.getElementById("pdEdGallery");
+          ta.value=(ta.value.trim()?ta.value.trim()+"\n":"")+c.toDataURL("image/jpeg",0.72);
+        };
+        img.src=r.result;
+      };
+      r.readAsDataURL(f);
+    });
+    this.value="";
+  });
+  ed.querySelector("#pdEdSave").addEventListener("click",async function(){
+    var p=byId[editingId];if(!p)return;
+    var longEl=document.getElementById("pdEdLong"),longArEl=document.getElementById("pdEdLongAr");
+    try{await autoFillArabic([[longEl.value.trim(),longArEl]],ed,false);}catch(e){}
+    var prev=detailsOf(p);
+    p.details={
+      startingPrice:Math.round(+document.getElementById("pdEdPrice").value)||p.price,
+      reviewsCount:document.getElementById("pdEdRev").value===""?null:Math.round(+document.getElementById("pdEdRev").value),
+      rating:+document.getElementById("pdEdRating").value||0,
+      longDesc:longEl.value.trim(),longDescAr:longArEl.value.trim(),
+      features:document.getElementById("pdEdFeats").value.split("\n").map(function(x){return x.trim();}).filter(Boolean),
+      specs:document.getElementById("pdEdSpecs").value.split("\n").map(function(x){return x.trim();}).filter(Boolean),
+      readyMade:document.getElementById("pdEdReady").value.trim(),
+      groups:textToGroups(document.getElementById("pdEdGroups").value),
+      gallery:document.getElementById("pdEdGallery").value.split("\n").map(function(x){return x.trim();}).filter(Boolean),
+      short:prev.short||"",reviewsText:prev.reviewsText||[],sourcePage:prev.sourcePage||null,generic:false,edited:true
+    };
+    saveProducts();if(typeof refreshShop==="function")refreshShop();
+    toast(t("savedToast"));
+  });
+}
+function openEditor(id){
+  var p=byId[id];if(!p)return;
+  ensureEditor();editingId=id;
+  var d=detailsOf(p),ed=document.getElementById("pdEditor");
+  document.getElementById("pdEdTitle").textContent=S.editDetails+" — "+p.name;
+  document.getElementById("pdEdPrice").value=d.startingPrice||p.price;
+  document.getElementById("pdEdRev").value=d.reviewsCount==null?"":d.reviewsCount;
+  document.getElementById("pdEdRating").value=d.rating||"";
+  document.getElementById("pdEdLong").value=d.longDesc||"";
+  document.getElementById("pdEdLongAr").value=d.longDescAr||"";
+  document.getElementById("pdEdFeats").value=(d.features||[]).join("\n");
+  document.getElementById("pdEdSpecs").value=(d.specs||[]).join("\n");
+  document.getElementById("pdEdReady").value=d.readyMade||"";
+  document.getElementById("pdEdGroups").value=groupsToText(d.groups);
+  document.getElementById("pdEdGallery").value=(d.gallery||[]).join("\n");
+  ed.hidden=false;ed.scrollIntoView({behavior:"smooth",block:"start"});
+}
+if(document.getElementById("dashList")){
+  var origRenderDashboard=renderDashboard;
+  renderDashboard=function(){
+    origRenderDashboard();ensureEditor();
+    document.querySelectorAll("#dashList .dash-row").forEach(function(row){
+      if(row.querySelector("[data-pd-edit]"))return;
+      var price=row.querySelector("[data-dash-price]");if(!price)return;
+      var btn=document.createElement("button");
+      btn.type="button";btn.className="ctrl-btn pd-edit-btn";
+      btn.dataset.pdEdit=price.dataset.dashPrice;btn.textContent=S.details;
+      var wrap=row.querySelector(".pub-wrap")||row;
+      wrap.appendChild(btn);
+    });
+  };
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-pd-edit]"):null;
+    if(b)openEditor(b.dataset.pdEdit);
+  });
+  if(typeof renderDashboard==="function")renderDashboard();
+}
+window.__aqiqOpenProductDetail=openDetail;
+})();
