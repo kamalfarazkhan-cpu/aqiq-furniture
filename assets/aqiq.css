@@ -1839,3 +1839,13 @@ html[data-theme="light"] .vision-ic,body.light .vision-ic{color:#fff8ea}
 .p3d-form-btn{margin:10px 0;width:100%}
 body.light .p3d-card{background:#fffdf7;color:#241b0f}
 @media(max-width:820px){.p3d-grid{grid-template-columns:1fr}.p3d-stage{min-height:420px}.p3d-overlay{padding:8px}.p3d-card{padding:16px}}
+
+.ai3d-tips{color:#c9a45c;font-weight:600}
+.ai3d-progress{border:1px solid rgba(201,164,92,.45);border-radius:14px;padding:12px}
+.ai3d-bar{height:10px;border-radius:99px;background:rgba(201,164,92,.18);overflow:hidden}
+.ai3d-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#a87f3d,#e6c887);transition:width .5s ease}
+.ai3d-progress p{margin:8px 0 0;font-size:14px}
+.ai3d-error{border:1px solid rgba(220,90,70,.6);background:rgba(220,90,70,.12);border-radius:14px;padding:12px;font-size:14px;word-break:break-word}
+.ai3d-quick{align-self:flex-start}
+.ai3d-token{margin-top:26px;border-top:1px solid rgba(201,164,92,.35);padding-top:8px}
+body.light .ai3d-progress{background:#fffdf7}
