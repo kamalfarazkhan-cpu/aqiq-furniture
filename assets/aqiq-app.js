@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261223-15";var AQIQ_VERSION="20261223-15";
+window.__aqiqVersion="20261223-16";var AQIQ_VERSION="20261223-16";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -589,8 +589,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261223-15")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261223-15");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261223-16")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261223-16");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -4280,7 +4280,7 @@ function processPhoto(file,removeBg){
   if(!/^image\//.test(file.type||"")){reject(new Error("image"));return;}
   var url=URL.createObjectURL(file),img=new Image();
   img.onload=function(){try{
-   var max=1024,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+   var max=512,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
    var w=Math.max(1,Math.round(img.naturalWidth*sc)),h=Math.max(1,Math.round(img.naturalHeight*sc));
    var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");
    x.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
@@ -4451,10 +4451,14 @@ function L(){return document.documentElement.lang==="ar"?{
  fail:"Generation failed. The free quota may be busy — try another engine, retry in a few minutes, or add a free Hugging Face token in dashboard settings.",
  retry:"Retry",trying:"Trying",quota:"quota / busy",tokenHint:"Optional free Hugging Face token raises quota — Dashboard → Website Text & Contact."};}
 var ENGINES={
- trellis:{label:"TRELLIS (best quality)",base:"https://trellis-community-trellis.hf.space"},
- sf3d:{label:"Stable Fast 3D (fast)",base:"https://stabilityai-stable-fast-3d.hf.space"},
- triposr:{label:"TripoSR",base:"https://stabilityai-triposr.hf.space"}
+ cpu:{label:"TripoSR CPU (free, no quota)",base:"https://werecooking2-dust3r-triposr.hf.space",api:"/gradio_api/"},
+ sf3d:{label:"Stable Fast 3D (fast)",base:"https://stabilityai-stable-fast-3d.hf.space",api:"/"},
+ trellis2:{label:"TRELLIS.2 (best quality)",base:"https://microsoft-trellis-2.hf.space",api:"/gradio_api/"},
+ trellis:{label:"TRELLIS",base:"https://trellis-community-trellis.hf.space",api:"/gradio_api/"},
+ hunyuan:{label:"Hunyuan3D 2.1",base:"https://tencent-hunyuan3d-2-1.hf.space",api:"/"},
+ frogleo:{label:"Hunyuan3D Shape (frogleo)",base:"https://frogleo-image-to-3d.hf.space",api:"/"}
 };
+var aiSession="aqiq"+Math.random().toString(36).slice(2,12);
 function hfToken(){try{return localStorage.getItem("aqiq-hf-token-v1")||"";}catch(e){return "";}}
 function authHeaders(extra){var h=extra||{};var tok=hfToken();if(tok)h["Authorization"]="Bearer "+tok;return h;}
 function fetchT(url,opts,ms){
@@ -4464,32 +4468,40 @@ function fetchT(url,opts,ms){
  return fetch(url,opts).then(function(r){if(timer)clearTimeout(timer);return r;},
   function(e){if(timer)clearTimeout(timer);throw e;});
 }
-function gradioUpload(base,blob,name){
- var paths=["/gradio_api/upload","/upload"],i=0;
+function gradioUpload(base,blob,name,apiPrefix){
+ var paths=apiPrefix?[apiPrefix+"upload"] : ["/gradio_api/upload","/upload"],i=0;
  function attempt(){
   var fd=new FormData();fd.append("files",blob,name);
-  return fetchT(base+paths[i],{method:"POST",body:fd,headers:authHeaders()},180000).then(function(r){
+  return fetchT(base+paths[i],{method:"POST",body:fd,headers:authHeaders()},300000).then(function(r){
    if(!r.ok)throw new Error("upload HTTP "+r.status);
    return r.json();
   }).then(function(j){
    var p=Array.isArray(j)?j[0]:(j&&j.path);
    if(!p)throw new Error("upload: no path");
    return {path:p,orig_name:name,meta:{_type:"gradio.FileData"}};
-  }).catch(function(e){i++;if(i<paths.length)return attempt();throw e;});
+  }).catch(function(e){i++;if(i<paths.length)return attempt();
+   /* fallback: inline base64 FileData (no upload endpoint needed) */
+   return new Promise(function(resolve,reject){
+    var r=new FileReader();
+    r.onload=function(){resolve({url:r.result,orig_name:name,meta:{_type:"gradio.FileData"}});};
+    r.onerror=function(){reject(e);};
+    r.readAsDataURL(blob);
+   });
+  });
  }
  return attempt();
 }
-function gradioCall(base,api,data,onMsg,timeoutMs){
- var prefixes=["/gradio_api/call/","/call/"],i=0;
+function gradioCall(base,api,data,onMsg,timeoutMs,apiPrefix){
+ var prefixes=apiPrefix?[apiPrefix+"call/"]:["/gradio_api/call/","/call/"],i=0;
  function attempt(){
-  return fetchT(base+prefixes[i]+api,{method:"POST",headers:authHeaders({"Content-Type":"application/json"}),
+  return fetchT(base+prefixes[i]+api+"?session_hash="+aiSession,{method:"POST",headers:authHeaders({"Content-Type":"application/json"}),
    body:JSON.stringify({data:data})},120000).then(function(r){
    if(r.status===404||r.status===405)throw new Error("no-endpoint");
    if(!r.ok)return r.text().then(function(tx){throw new Error("HTTP "+r.status+" "+String(tx).slice(0,160));});
    return r.json();
   }).then(function(j){
    if(!j||!j.event_id)throw new Error("no event_id");
-   return readStream(base+prefixes[i]+api+"/"+j.event_id,onMsg,timeoutMs);
+   return readStream(base+prefixes[i]+api+"/"+j.event_id+"?session_hash="+aiSession,onMsg,timeoutMs);
   }).catch(function(e){
    if(e&&e.message==="no-endpoint"&&i<prefixes.length-1){i++;return attempt();}
    throw e;
@@ -4529,12 +4541,14 @@ function handleSseBlock(block,onMsg){
  });
  if(!data)return undefined;
  var msg;try{msg=JSON.parse(data);}catch(e){return undefined;}
- if(onMsg)onMsg(msg,event);
- if(msg.msg==="process_completed"){
+ if(onMsg&&msg)onMsg(msg,event);
+ if(event==="error")throw new Error("free AI quota/busy (error) — trying next engine");
+ if(msg&&msg.msg==="process_completed"){
   if(msg.success===false)throw new Error("AI error: "+JSON.stringify(msg.output||msg).slice(0,220));
   return (msg.output&&msg.output.data)||[];
  }
- if(event==="error"||msg.msg==="error")throw new Error("AI error: "+String(msg.message||JSON.stringify(msg)).slice(0,220));
+ if(event==="error")throw new Error("free AI quota/busy (error) — trying next engine");
+ if(msg&&msg.msg==="error")throw new Error("AI error: "+String(msg.message||JSON.stringify(msg)).slice(0,220));
  if(event==="complete")return Array.isArray(msg)?msg:(msg.data||msg);
  return undefined;
 }
@@ -4576,44 +4590,50 @@ function downloadGlb(url,base){
  return attempt();
 }
 function runEngine(key,blob,onStep){
- var eng=ENGINES[key],base=eng.base,s=L();
- onStep(s.stepUpload+" · "+eng.label,8);
- return gradioUpload(base,blob,"product.jpg").then(function(fd){
-  function gen(fileData){
-   onStep(s.stepQueue+" · "+eng.label,18);
-   var msg=function(m){
-    if(m.msg==="estimation")onStep(s.stepQueue+" · "+eng.label+(m.queue_size!=null?" ("+m.queue_size+")":""),22);
-    else if(m.msg==="process_starts")onStep(s.stepGen+" · "+eng.label,40);
-    else if(m.msg==="progress"&&m.progress_data&&m.progress_data[0])
-     onStep(s.stepGen+" · "+(m.progress_data[0].desc||eng.label),55);
-   };
-   if(key==="trellis")
-    return gradioCall(base,"generate_and_extract_glb",
-     [fileData,[],42,7.5,12,3.0,12,"stochastic",0.95,1024],msg,900000);
-   if(key==="sf3d")
-    return gradioCall(base,"run_button",[fileData,0.85,"None",-1,1024],msg,900000);
-   /* triposr: preprocess then generate */
-   return gradioCall(base,"preprocess",[fileData,true,0.85],msg,600000).then(function(out){
-    var processed=(out&&out[0])||fileData;
-    return gradioCall(base,"generate",[processed,256],msg,900000);
+ var eng=ENGINES[key],base=eng.base,api=eng.api,s=L();
+ aiSession="aqiq"+Math.random().toString(36).slice(2,12);
+ onStep(s.stepUpload+" \u00b7 "+eng.label,8);
+ return gradioUpload(base,blob,"product.jpg",api).then(function(fd){
+  function msg(m){
+   if(!m)return;
+   if(m.msg==="estimation")onStep(s.stepQueue+" \u00b7 "+eng.label+(m.queue_size!=null?" ("+m.queue_size+")":""),22);
+   else if(m.msg==="process_starts")onStep(s.stepGen+" \u00b7 "+eng.label,40);
+   else if(m.msg==="progress"&&m.progress_data&&m.progress_data[0])
+    onStep(s.stepGen+" \u00b7 "+(m.progress_data[0].desc||eng.label),55);
+  }
+  function call(name,data,ms){return gradioCall(base,name,data,msg,ms||1200000,api);}
+  onStep(s.stepQueue+" \u00b7 "+eng.label,18);
+  if(key==="cpu"){
+   return call("preprocess",[fd,true,0.85],600000).then(function(out){
+    return call("generate",[(out&&out[0])||fd,160],1800000);
    });
   }
-  if(key==="trellis"){
-   /* remove background / centre the product first (best shape) */
-   return gradioCall(base,"preprocess_image",[fd],null,600000)
-    .then(function(out){return gen((out&&out[0])||fd);},
-          function(){return gen(fd);});
+  if(key==="sf3d")return call("run_button",[fd,0.85,"None",-1,1024],900000);
+  if(key==="frogleo")return call("gen_shape",[fd,5,5.5,1234,256,8000,10000,true],1200000);
+  if(key==="hunyuan")
+   return call("generation_all",[fd,null,null,null,null,30,5.0,1234,256,true,8000,true],1200000);
+  if(key==="trellis2"){
+   return call("start_session",[],120000).catch(function(){return [];}).then(function(){
+    return call("preprocess_image",[fd],600000).catch(function(){return [fd];});
+   }).then(function(out){
+    return call("generate_glb",[(out&&out[0])||fd,42,"1024",7.5,0.7,12,5.0,7.5,0.5,12,3.0,1.0,0.0,12,3.0,300000,2048],1200000);
+   });
   }
-  return gen(fd);
+  /* trellis community */
+  return call("start_session",[],120000).catch(function(){return [];}).then(function(){
+   return call("preprocess_image",[fd],600000).catch(function(){return [fd];});
+  }).then(function(out){
+   return call("generate_and_extract_glb",[(out&&out[0])||fd,[],42,7.5,12,3.0,12,"stochastic",0.95,1024],1200000);
+  });
  }).then(function(outputs){
   var url=findGlb(outputs,base);
   if(!url)throw new Error("no GLB in AI output");
-  onStep(s.stepDown+" · "+eng.label,88);
+  onStep(s.stepDown+" \u00b7 "+eng.label,88);
   return downloadGlb(url,base);
  }).then(function(glb){return {blob:glb,engine:key};});
 }
 function generate(blob,engineChoice,onStep){
- var order=engineChoice==="auto"?["trellis","sf3d","triposr"]:[engineChoice];
+ var order=engineChoice==="auto"?["cpu","sf3d","trellis2","hunyuan","frogleo","trellis"]:[engineChoice];
  var errors=[],i=0;
  function attempt(){
   var key=order[i];
@@ -4654,8 +4674,10 @@ function render(){
  '<label class="p3d-upload"><span>'+esc(s.photo)+'</span>'+(photoData?'<img src="'+photoData+'" alt="">':'<strong>+</strong>')+'<input type="file" accept="image/*" data-ai3d-file></label>'+
  (ctx&&(ctx.productId||ctx.designId)?'<button type="button" class="pd-btn" data-ai3d-use>'+esc(s.useProduct)+'</button>':"")+
  '<label class="p3d-field"><span>'+esc(s.engine)+'</span><select id="ai3dEngine">'+
- '<option value="auto">'+esc(s.auto)+'</option><option value="trellis">TRELLIS</option>'+
- '<option value="sf3d">Stable Fast 3D</option><option value="triposr">TripoSR</option></select></label>'+
+ '<option value="auto">'+esc(s.auto)+'</option><option value="cpu">TripoSR CPU (free, no quota)</option>'+
+ '<option value="sf3d">Stable Fast 3D</option><option value="trellis2">TRELLIS.2</option>'+
+ '<option value="hunyuan">Hunyuan3D 2.1</option><option value="frogleo">Hunyuan3D Shape</option>'+
+ '<option value="trellis">TRELLIS</option></select></label>'+
  '<label class="p3d-field"><span>'+esc(s.room)+'</span><select id="ai3dRoom">'+BACKDROP_ORDER.map(function(r){return '<option value="'+r+'">'+esc(t(r.toLowerCase()))+'</option>';}).join("")+'</select></label>'+
  '<div class="p3d-actions"><button type="button" class="pd-btn gold" data-ai3d-generate>'+esc(s.generate)+'</button></div>'+
  '<div class="ai3d-progress" id="ai3dProgress" hidden><div class="ai3d-bar"><i id="ai3dBar"></i></div><p id="ai3dStep" role="status"></p></div>'+
@@ -4706,7 +4728,7 @@ function photoBlob(){
  return new Promise(function(resolve,reject){
   var img=new Image();
   img.onload=function(){
-   var max=1024,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+   var max=512,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
    var c=document.createElement("canvas");
    c.width=Math.max(1,Math.round(img.naturalWidth*sc));
    c.height=Math.max(1,Math.round(img.naturalHeight*sc));
