@@ -1652,3 +1652,38 @@ html[data-theme="light"] body.dash-modern .hbtn{background:rgba(255,255,255,.55)
  body.dash-modern .hbtn{padding:9px 10px}
  body.dash-modern .lang-btn{padding:9px 11px;font-size:12.5px}
 }
+
+/* ===== Designs card layout fix (20261223-8) =====
+   v5 preview port positioned .design-card h3/room-badge absolutely against
+   the WHOLE card (bottom:18/52px), so the cream title landed on top of the
+   description + VIEW RENDERS in the card body and clipped at the bottom.
+   Card is now a clean stack: image (category + render-count pills on it),
+   then title, description, VIEW RENDERS below — no overlap, equal heights. */
+body.shop-page .design-grid{align-items:stretch}
+body.shop-page .design-card{display:flex;flex-direction:column;height:100%}
+body.shop-page .design-card .ph{flex:none}
+body.shop-page .design-card .ph::after{pointer-events:none}
+body.shop-page .design-card .room-badge{top:14px;bottom:auto;inset-inline-start:14px;background:rgba(12,11,9,.82);border:1px solid rgba(232,207,154,.5);color:#e8cf9a;padding:7px 13px;border-radius:999px;letter-spacing:.26em}
+body.shop-page .design-card .render-count{display:inline-block;position:absolute;z-index:2;bottom:14px;inset-inline-end:14px}
+body.shop-page .design-card .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+body.shop-page .design-card h3{position:static;inset:auto;color:var(--ink);text-shadow:none;margin:0 0 10px;line-height:1.15;overflow-wrap:anywhere;pointer-events:auto}
+body.shop-page .design-card .body p{margin:0;max-width:none;flex:1;font-size:14.5px;line-height:1.65}
+body.shop-page .design-card .foot{display:flex;justify-content:flex-start;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+body.shop-page .design-card .add-btn{flex:none;border:1px solid var(--gold);border-radius:999px;background:none;color:var(--ink);padding:12px 22px;min-height:48px}
+body.shop-page .design-card .add-btn:hover{background:linear-gradient(135deg,#e8cf9a,#c6a15b 55%,#9a7a3f);color:#1a1305}
+body.shop-page .design-card .view3d-btn{border-radius:999px;min-height:48px}
+html[data-theme="light"] body.shop-page .design-card h3{color:#241b0f}
+html[data-theme="light"] body.shop-page .design-card .room-badge{color:#e8cf9a}
+html[data-theme="light"] body.shop-page .design-card .add-btn{color:#241b0f;border-color:rgba(154,122,63,.65)}
+html[data-theme="light"] body.shop-page .design-card .add-btn:hover{color:#1a1305}
+/* audit: sibling cards — equal heights, long titles wrap, nothing absolute over body text */
+body.shop-page .grid,body.shop-page .offers-grid,body.shop-page .reviews-grid,body.shop-page .svc-grid{align-items:stretch}
+body.shop-page .card,body.shop-page .offer-card,body.shop-page .review-card,body.shop-page .svc-card{height:100%}
+body.shop-page .offer-card,body.shop-page .svc-card{display:flex;flex-direction:column}
+body.shop-page .card h3,body.shop-page .offer-card h3,body.shop-page .review-card h3,body.shop-page .svc-card h3{overflow-wrap:anywhere}
+body.shop-page .offer-card .offer-code{margin-top:auto;align-self:flex-start}
+body.shop-page .svc-card .req{margin-top:auto;align-self:flex-start}
+body.shop-page .review-card p{overflow-wrap:anywhere}
+body.shop-page .cat-label{color:#fff8ea}
+body.shop-page .cat-label h3{color:#fff8ea;overflow-wrap:anywhere}
+body.shop-page .cat-label p{color:rgba(255,248,234,.78)}

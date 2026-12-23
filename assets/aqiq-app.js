@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261223-7";var AQIQ_VERSION="20261223-7";
+window.__aqiqVersion="20261223-8";var AQIQ_VERSION="20261223-8";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -594,8 +594,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261223-7")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261223-7");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261223-8")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261223-8");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
