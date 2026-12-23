@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261223-12";var AQIQ_VERSION="20261223-12";
+window.__aqiqVersion="20261223-13";var AQIQ_VERSION="20261223-13";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -587,8 +587,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261223-12")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261223-12");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261223-13")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261223-13");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -2785,6 +2785,11 @@ aqiqEl("resetProductsBtn").addEventListener("click",function(){
   refreshShop();renderDashboard();toast(t("resetDoneToast"));});
 
 
+
+/* ---------- Saudi Vision 2030 section ---------- */
+Object.assign(I18N.en,{"navVision": "Vision 2030", "visionEyebrow": "Saudi Vision 2030", "visionTitle": "Designing for <em>Saudi Arabia's future</em>", "visionIntro": "AQIQ designs in step with Saudi Vision 2030 — spaces that celebrate Saudi culture, support a thriving economy and build an ambitious nation, one room at a time.", "visionP1T": "Vibrant Society", "visionP1P": "Creating living spaces that celebrate Saudi culture while embracing modern aesthetics, fostering community, and enhancing quality of life through thoughtful design.", "visionP2T": "Thriving Economy", "visionP2P": "Designing commercial and residential spaces that support economic growth, innovation, and sustainability while incorporating local materials and craftsmanship.", "visionP3T": "Ambitious Nation", "visionP3P": "Developing forward-thinking interior solutions that reflect Saudi Arabia's global aspirations while preserving cultural identity and heritage in every detail.", "visionAlignEyebrow": "Our Alignment", "visionAlignTitle": "Our design alignment with <em>Vision 2030</em>", "visionAlignText": "Five commitments shape every AQIQ project — from the first sketch to the final cushion.", "visionA1T": "Sustainable Cities", "visionA1P": "Eco-friendly materials & energy-efficient designs", "visionA2T": "Cultural Heritage", "visionA2P": "Modern interpretations of traditional elements", "visionA3T": "Innovation", "visionA3P": "Smart home integration & cutting-edge solutions", "visionA4T": "Community", "visionA4P": "Spaces that foster connection & wellbeing", "visionA5T": "Sustainability", "visionA5P": "Environmentally conscious design choices", "visionCtaEyebrow": "Made in Saudi Arabia", "visionCtaTitle": "Designing for Saudi Arabia's <em>future</em>", "visionCtaText": "Let us help you create spaces that not only reflect your personal style but also contribute to the realization of Saudi Vision 2030 through innovative, culturally rich, and sustainable interior design.", "visionCtaBtn": "Start a Project", "tfVisionEyebrow": "Vision 2030 — small line", "tfVisionTitle": "Vision 2030 heading", "tfVisionIntro": "Vision 2030 — description", "tfVisionP1T": "Vision pillar 1 title", "tfVisionP1P": "Vision pillar 1 text", "tfVisionP2T": "Vision pillar 2 title", "tfVisionP2P": "Vision pillar 2 text", "tfVisionP3T": "Vision pillar 3 title", "tfVisionP3P": "Vision pillar 3 text", "tfVisionAlignTitle": "Vision alignment heading", "tfVisionCtaTitle": "Vision CTA heading", "tfVisionCtaText": "Vision CTA text"});
+Object.assign(I18N.ar,{"navVision": "رؤية 2030", "visionEyebrow": "رؤية السعودية 2030", "visionTitle": "نصمم من أجل <em>مستقبل السعودية</em>", "visionIntro": "تصمم عقيق بما يتماشى مع رؤية السعودية 2030 — مساحات تحتفي بالثقافة السعودية، وتدعم اقتصاداً مزدهراً، وتبني وطناً طموحاً، غرفةً بعد غرفة.", "visionP1T": "مجتمع حيوي", "visionP1P": "نبتكر مساحات معيشة تحتفي بالثقافة السعودية وتحتضن الجماليات العصرية، وتعزز روح المجتمع وترتقي بجودة الحياة عبر تصميم مدروس.", "visionP2T": "اقتصاد مزدهر", "visionP2P": "نصمم مساحات تجارية وسكنية تدعم النمو الاقتصادي والابتكار والاستدامة، مع توظيف الخامات والحرفية المحلية.", "visionP3T": "وطن طموح", "visionP3P": "نطوّر حلولاً داخلية مستقبلية تعكس طموحات المملكة العالمية مع الحفاظ على الهوية الثقافية والتراث في كل تفصيلة.", "visionAlignEyebrow": "توافقنا مع الرؤية", "visionAlignTitle": "توافق تصاميمنا مع <em>رؤية 2030</em>", "visionAlignText": "خمسة التزامات تشكّل كل مشروع في عقيق — من أول رسم إلى آخر وسادة.", "visionA1T": "مدن مستدامة", "visionA1P": "خامات صديقة للبيئة وتصاميم موفرة للطاقة", "visionA2T": "التراث الثقافي", "visionA2P": "تفسيرات عصرية للعناصر التقليدية", "visionA3T": "الابتكار", "visionA3P": "تكامل المنزل الذكي وحلول متطورة", "visionA4T": "المجتمع", "visionA4P": "مساحات تعزز التواصل والرفاهية", "visionA5T": "الاستدامة", "visionA5P": "خيارات تصميم واعية بالبيئة", "visionCtaEyebrow": "صُنع في السعودية", "visionCtaTitle": "نصمم من أجل <em>مستقبل السعودية</em>", "visionCtaText": "دعنا نساعدك على ابتكار مساحات لا تعكس ذوقك الشخصي فحسب، بل تسهم أيضاً في تحقيق رؤية السعودية 2030 عبر تصميم داخلي مبتكر وغني بالثقافة ومستدام.", "visionCtaBtn": "ابدأ مشروعك", "tfVisionEyebrow": "رؤية 2030 — السطر الصغير", "tfVisionTitle": "عنوان رؤية 2030", "tfVisionIntro": "رؤية 2030 — الوصف", "tfVisionP1T": "عنوان الركيزة الأولى", "tfVisionP1P": "نص الركيزة الأولى", "tfVisionP2T": "عنوان الركيزة الثانية", "tfVisionP2P": "نص الركيزة الثانية", "tfVisionP3T": "عنوان الركيزة الثالثة", "tfVisionP3P": "نص الركيزة الثالثة", "tfVisionAlignTitle": "عنوان التوافق مع الرؤية", "tfVisionCtaTitle": "عنوان الدعوة الختامية", "tfVisionCtaText": "نص الدعوة الختامية"});
+
 /* ---------- Website text editor + contact settings ---------- */
 var TEXT_FIELDS=[
  ["topbar","tfTopbar",1],["heroEyebrow","tfHeroEyebrow",0],["heroLine1","tfHeroLine1",0],["heroLine2","tfHeroLine2",0],
@@ -2793,6 +2798,10 @@ var TEXT_FIELDS=[
  ["designsEyebrow","tfDesignsEyebrow",0],["designsTitle","tfDesignsTitle",1],["designsText","tfDesignsText",1],
  ["svcEyebrow","tfSvcEyebrow",0],["svcTitle","tfSvcTitle",1],["svcText","tfSvcText",1],
  ["storyEyebrow","tfStoryEyebrow",0],["storyTitle","tfStoryTitle",1],["storyP1","tfStoryP1",1],["storyP2","tfStoryP2",1],
+ ["visionEyebrow","tfVisionEyebrow",0],["visionTitle","tfVisionTitle",1],["visionIntro","tfVisionIntro",1],
+ ["visionP1T","tfVisionP1T",0],["visionP1P","tfVisionP1P",1],["visionP2T","tfVisionP2T",0],["visionP2P","tfVisionP2P",1],
+ ["visionP3T","tfVisionP3T",0],["visionP3P","tfVisionP3P",1],["visionAlignTitle","tfVisionAlignTitle",1],
+ ["visionCtaTitle","tfVisionCtaTitle",1],["visionCtaText","tfVisionCtaText",1],
  ["newsEyebrow","tfNewsEyebrow",0],["newsTitle","tfNewsTitle",1],["newsText","tfNewsText",1],["footText","tfFootText",1]];
 function textValue(lang,key){return (SITE_TEXT[lang]&&SITE_TEXT[lang][key])||I18N[lang][key]||"";}
 function renderSiteTextFields(){
