@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261223-17";var AQIQ_VERSION="20261223-17";
+window.__aqiqVersion="20261224-1";var AQIQ_VERSION="20261224-1";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -578,8 +578,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261223-17")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261223-17");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261224-1")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261224-1");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -2029,7 +2029,7 @@ function applyLang(lang,persist){
   applyTheme(THEME,false);
   if(typeof updateSlideCaption==="function")updateSlideCaption();
   buildMarquee();renderFilterTabs();populateCategorySelects();renderCategoryManager();renderOffers();renderReviews();renderOfferAdmin();renderReviewAdmin();renderFaqs();renderFaqAdmin();renderTourAdmin();if(!DASH_PAGE)buildHeroTour();renderGrid();renderCart();
-  renderDesigns();renderInquiries();applyContact();
+  renderDesigns();renderPortfolio();renderPortfolioAdmin();if(pfDetail)renderPfDetail();renderInquiries();applyContact();
   refreshViewerLang();renderPendingModel("design");renderPendingModel("product");
   if(lbDesign)renderLightbox();
   updateDesignFormMode();
@@ -2322,9 +2322,9 @@ function applyPermissions(){
   updateMailBadge();
   if(me&&DASH_ADMIN_ONLY[dashRoute]&&!admin)switchDashTab("home",{replace:true});
 }
-var DASH_ADMIN_ONLY={tour:1,main:1,employees:1,content:1,categories:1,offers:1,reviews:1,faq:1,docs:1};
-var DASH_SECTIONS={tour:"tabTour",main:"tabMain",categories:"tabCategories",offers:"tabOffers",reviews:"tabReviews",faq:"tabFaq",docs:"tabDocs",inquiries:"tabInquiries",mail:"tabMail",employees:"tabEmployees",content:"tabContent"};
-var DASH_PANELS={tour:"dashTourPanel",main:"dashMainPanel",categories:"dashCategoriesPanel",offers:"dashOffersPanel",reviews:"dashReviewsPanel",faq:"dashFaqPanel",docs:"dashDocsPanel",inquiries:"dashInqPanel",mail:"dashMailPanel",employees:"dashEmployeesPanel",content:"dashContentPanel"};
+var DASH_ADMIN_ONLY={tour:1,main:1,portfolio:1,employees:1,content:1,categories:1,offers:1,reviews:1,faq:1,docs:1};
+var DASH_SECTIONS={tour:"tabTour",main:"tabMain",portfolio:"tabPortfolio",categories:"tabCategories",offers:"tabOffers",reviews:"tabReviews",faq:"tabFaq",docs:"tabDocs",inquiries:"tabInquiries",mail:"tabMail",employees:"tabEmployees",content:"tabContent"};
+var DASH_PANELS={tour:"dashTourPanel",main:"dashMainPanel",portfolio:"dashPortfolioPanel",categories:"dashCategoriesPanel",offers:"dashOffersPanel",reviews:"dashReviewsPanel",faq:"dashFaqPanel",docs:"dashDocsPanel",inquiries:"dashInqPanel",mail:"dashMailPanel",employees:"dashEmployeesPanel",content:"dashContentPanel"};
 var dashRoute="home";
 function syncDashCardBadges(){
   [["revBadge","cardRevBadge"],["inqBadge","cardInqBadge"],["mailBadge","cardMailBadge"],["revBadge","sideRevBadge"],["inqBadge","sideInqBadge"],["mailBadge","sideMailBadge"]].forEach(function(pair){
@@ -2370,6 +2370,7 @@ function switchDashTab(which,opts){
   if(which==="home"){renderDashboardStats();syncDashCardBadges();return;}
   if(which==="content"){renderSiteTextFields();fillContactForm();}
   if(which==="tour")renderTourAdmin();
+  if(which==="portfolio")renderPortfolioAdmin();
   if(which==="categories")renderCategoryManager();
   if(which==="offers")renderOfferAdmin();
   if(which==="reviews")renderReviewAdmin();
@@ -2660,7 +2661,7 @@ function renderDashboardStats(){
 }
 function renderDashboard(){
   applyPermissions();
-  renderDashboardStats();renderInquiries();renderMail();populateCategorySelects();renderCategoryManager();renderOfferAdmin();renderReviewAdmin();
+  renderDashboardStats();renderPortfolioAdmin();renderInquiries();renderMail();populateCategorySelects();renderCategoryManager();renderOfferAdmin();renderReviewAdmin();
   if(isAdminUser()){renderDesignList();renderEmployees();}else{return;}
   aqiqEl("dashList").innerHTML=!PRODUCTS.length?'<div class="empty"><span class="empty-ic" aria-hidden="true">✦</span><span class="serif">'+esc(t("emptyTitle"))+'</span>'+esc(t("addProductText"))+'</div>':PRODUCTS.map(function(p){
     return '<div class="dash-row'+(p.hidden?" is-hidden":"")+'">'+
@@ -2718,6 +2719,138 @@ aqiqEl("resetProductsBtn").addEventListener("click",function(){
 
 
 
+
+/* ---------- Portfolio (reference projects, modern design) ---------- */
+Object.assign(I18N.en,{"navPortfolio":"Portfolio","tabPortfolio":"Portfolio","secDescPortfolio":"Projects, photos, categories and sizes","portfolioEyebrow":"Our Portfolio","portfolioTitle":"Work we are <em>proud of</em>","portfolioText":"Showcasing our latest work across residential, commercial, and office spaces—designed and built with precision and style.","statProjectsDone":"Projects Completed","statClients":"Satisfied Clients","statYears":"Years Experience","statSaudiProducts":"Saudi Products","statSaudiMade":"Made in Saudi Arabia","portfolioCraftEyebrow":"Our Work in Action","portfolioCraftTitle":"Crafting Excellence Since 2012","portfolioCraftText":"For over a decade, Aqiq Furniture has been creating bespoke furniture and interior solutions that blend traditional craftsmanship with contemporary design.","portfolioCraft1":"Custom furniture design and manufacturing","portfolioCraft2":"Complete interior fit-out solutions","portfolioCraft3":"Project management from concept to completion","portfolioQuotesEyebrow":"Client Testimonials","portfolioQuote1":"“Aqiq Furniture transformed our gym space beyond expectations. Their attention to detail and understanding of our needs was impressive.”","portfolioQuote1Role":"Snap Fitness Owner","portfolioQuote2":"“The team at Aqiq Furniture delivered a stunning transformation of our apartment. Their design expertise and project management were exceptional.”","portfolioQuote2Role":"Duplex Apartment Owner","portfolioQuote3":"“Our new office space has improved employee morale and productivity. Aqiq Furniture understood our brand and created a space that reflects our values.”","portfolioQuote3Role":"Johnson Controls Manager","allProjects":"All Projects","viewProject":"View project","projectsWord":"projects","noProjects":"No projects in this category yet.","portfolioCategory":"Category","portfolioSize":"Size","portfolioLocation":"Location","portfolioYear":"Year","portfolioStart":"Start a similar project","portfolioManage":"Portfolio projects","portfolioManageText":"Add, edit, reorder, publish, hide or delete portfolio projects. Write English — Arabic auto-translates on save if left empty.","portfolioTitleField":"Project title (English) *","portfolioTitleAr":"Project title (Arabic, auto)","portfolioClient":"Client / label","portfolioDescField":"Description (English)","portfolioDescAr":"Description (Arabic, auto)","portfolioImages":"Project images","portfolioChooseImages":"Tap to upload project images","portfolioImagesHint":"Choose one or more JPG, PNG or WebP images. They are resized automatically. Delete any image below.","portfolioSave":"Save project","portfolioRestore":"Restore reference portfolio","portfolioSaved":"Portfolio project saved ✦","portfolioDeleted":"Portfolio project deleted ✦","portfolioErr":"Please add a project title and at least one image.","catCommercial":"Commercial","catHospitality":"Hospitality","catResidential":"Residential","catOffice":"Office","tfPortfolioEyebrow":"Portfolio eyebrow","tfPortfolioTitle":"Portfolio heading","tfPortfolioText":"Portfolio intro"});
+Object.assign(I18N.ar,{"navPortfolio":"أعمالنا","tabPortfolio":"أعمالنا","secDescPortfolio":"المشاريع والصور والفئات والمساحات","portfolioEyebrow":"أعمالنا","portfolioTitle":"أعمال <em>نفخر بها</em>","portfolioText":"نعرض أحدث أعمالنا في المساحات السكنية والتجارية والمكتبية — مصممة ومنفذة بدقة وأناقة.","statProjectsDone":"مشروع مكتمل","statClients":"عميل سعيد","statYears":"سنوات خبرة","statSaudiProducts":"منتج سعودي","statSaudiMade":"صُنع في السعودية","portfolioCraftEyebrow":"أعمالنا على أرض الواقع","portfolioCraftTitle":"نصنع التميز منذ 2012","portfolioCraftText":"منذ أكثر من عقد، تصنع عقيق للأثاث حلول أثاث وديكور مخصصة تمزج الحرفية التقليدية بالتصميم المعاصر.","portfolioCraft1":"تصميم وتصنيع أثاث مخصص","portfolioCraft2":"حلول تجهيز داخلي متكاملة","portfolioCraft3":"إدارة المشروع من الفكرة حتى الإنجاز","portfolioQuotesEyebrow":"آراء العملاء","portfolioQuote1":"«حوّلت عقيق للأثاث صالتنا الرياضية بما فاق توقعاتنا. كان اهتمامهم بالتفاصيل وفهمهم لاحتياجاتنا رائعاً.»","portfolioQuote1Role":"مالك سناب فيتنس","portfolioQuote2":"«قدّم فريق عقيق للأثاث تحولاً مذهلاً لشقتنا. كانت خبرتهم في التصميم وإدارة المشروع استثنائية.»","portfolioQuote2Role":"مالكة شقة الدوبلكس","portfolioQuote3":"«حسّنت مساحة مكتبنا الجديدة معنويات الموظفين وإنتاجيتهم. فهمت عقيق علامتنا وقدّمت مساحة تعكس قيمنا.»","portfolioQuote3Role":"مدير جونسون كنترولز","allProjects":"كل المشاريع","viewProject":"عرض المشروع","projectsWord":"مشروع","noProjects":"لا توجد مشاريع في هذه الفئة بعد.","portfolioCategory":"الفئة","portfolioSize":"المساحة","portfolioLocation":"الموقع","portfolioYear":"السنة","portfolioStart":"ابدأ مشروعاً مشابهاً","portfolioManage":"مشاريع أعمالنا","portfolioManageText":"أضف أو عدّل أو رتّب أو انشر أو أخفِ أو احذف مشاريع أعمالنا. اكتب بالإنجليزية — تُترجم العربية تلقائياً عند الحفظ إذا تُركت فارغة.","portfolioTitleField":"عنوان المشروع (إنجليزي) *","portfolioTitleAr":"عنوان المشروع (عربي، تلقائي)","portfolioClient":"العميل / التسمية","portfolioDescField":"الوصف (إنجليزي)","portfolioDescAr":"الوصف (عربي، تلقائي)","portfolioImages":"صور المشروع","portfolioChooseImages":"اضغط لرفع صور المشروع","portfolioImagesHint":"اختر صورة أو أكثر JPG أو PNG أو WebP. تُصغّر تلقائياً. احذف أي صورة بالأسفل.","portfolioSave":"حفظ المشروع","portfolioRestore":"استعادة مشاريع المرجع","portfolioSaved":"تم حفظ مشروع أعمالنا ✦","portfolioDeleted":"تم حذف مشروع أعمالنا ✦","portfolioErr":"يرجى إضافة عنوان المشروع وصورة واحدة على الأقل.","catCommercial":"تجاري","catHospitality":"ضيافة","catResidential":"سكني","catOffice":"مكتبي","tfPortfolioEyebrow":"عنوان أعمالنا الفرعي","tfPortfolioTitle":"عنوان أعمالنا","tfPortfolioText":"مقدمة أعمالنا"});
+var DEFAULT_PORTFOLIO=[
+{id:"portfolio-snap-fitness",title:"Snap Fitness 24/7",titleAr:"سناب فيتنس 24/7",client:"SNAP FITNESS",category:"Commercial",location:"Saudi Arabia",size:"1200 SQM",year:"",description:"Commercial gym fit-out with modern equipment and premium finishes. From empty space to state-of-the-art fitness facility in just 8 weeks.",descAr:"تجهيز صالة رياضية تجارية بمعدات عصرية وتشطيبات فاخرة. من مساحة فارغة إلى منشأة لياقة متطورة في 8 أسابيع فقط.",images:["assets/portfolio/snap-fitness.jpg","assets/portfolio/snap-fitness-detail.jpg"],hidden:false},
+{id:"portfolio-tunelife",title:"TuneLife Studio",titleAr:"استوديو تيون لايف",client:"TUNELIFE",category:"Commercial",location:"Saudi Arabia",size:"450 SQM",year:"",description:"Modern recording studio with acoustic optimization and creative design.",descAr:"استوديو تسجيل عصري بمعالجة صوتية محسّنة وتصميم إبداعي.",images:["assets/portfolio/tunelife-studio.jpg","assets/portfolio/tunelife-studio-detail.jpg"],hidden:false},
+{id:"portfolio-moroccan-spa",title:"Moroccan Spa",titleAr:"السبا المغربي",client:"MOROCCAN SPA",category:"Hospitality",location:"Saudi Arabia",size:"400 SQM",year:"",description:"Luxury spa with authentic Moroccan design elements and relaxing ambiance.",descAr:"سبا فاخر بعناصر تصميم مغربية أصيلة وأجواء مريحة.",images:["assets/portfolio/moroccan-spa.jpg","assets/portfolio/moroccan-spa-detail.jpg"],hidden:false},
+{id:"portfolio-duplex",title:"Duplex Apartment",titleAr:"شقة دوبلكس",client:"DUPLEX",category:"Residential",location:"Saudi Arabia",size:"370 SQM",year:"",description:"Luxurious duplex apartment with modern design and premium finishes.",descAr:"شقة دوبلكس فاخرة بتصميم عصري وتشطيبات راقية.",images:["assets/portfolio/duplex-apartment.jpg","assets/portfolio/duplex-apartment-detail.jpg"],hidden:false},
+{id:"portfolio-modern-apartment",title:"Modern Apartment",titleAr:"شقة عصرية",client:"APARTMENT",category:"Residential",location:"Saudi Arabia",size:"250 SQM",year:"",description:"Contemporary apartment design with smart space utilization.",descAr:"تصميم شقة معاصرة باستغلال ذكي للمساحة.",images:["assets/portfolio/modern-apartment.jpg","assets/portfolio/modern-apartment-detail.jpg"],hidden:false},
+{id:"portfolio-johnson-controls",title:"Johnson Controls Office",titleAr:"مكتب جونسون كنترولز",client:"JOHNSON CONTROLS",category:"Office",location:"Saudi Arabia",size:"400 SQM",year:"",description:"Professional office space with ergonomic furniture and modern design.",descAr:"مساحة مكتبية احترافية بأثاث مريح وتصميم عصري.",images:["assets/portfolio/johnson-controls-office.jpg","assets/portfolio/johnson-controls-office-detail.jpg"],hidden:false}];
+var PORTFOLIO=JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO));
+(function(){try{var arr=JSON.parse(localStorage.getItem("aqiq-portfolio-v1")||"null");if(Array.isArray(arr)&&arr.every(function(p){return p&&p.id&&p.title&&Array.isArray(p.images)&&p.images.length;}))PORTFOLIO=arr;}catch(e){}})();
+function savePortfolio(){try{localStorage.setItem("aqiq-portfolio-v1",JSON.stringify(PORTFOLIO));return true;}catch(e){return false;}}
+function portfolioById(id){for(var i=0;i<PORTFOLIO.length;i++)if(PORTFOLIO[i].id===id)return PORTFOLIO[i];return null;}
+function pfSrc(src){return window.__aqiqPortfolioSrc?window.__aqiqPortfolioSrc(src):importedSrc(src);}
+function pfTitle(p){return LANG==="ar"&&p.titleAr?p.titleAr:p.title;}
+function pfDesc(p){return LANG==="ar"&&p.descAr?p.descAr:(p.description||"");}
+function pfCat(c){var k="cat"+String(c||"").replace(/\s+/g,"");return I18N[LANG][k]||c||"";}
+var portfolioFilter="All",pfDetail=null,pfIndex=0,pfEditingId=null,pfPendingImages=[];
+function renderPortfolio(){
+  var grid=document.getElementById("portfolioGrid");if(!grid)return;
+  var cats=["All","Commercial","Hospitality","Residential","Office"];
+  PORTFOLIO.forEach(function(p){if(p.category&&cats.indexOf(p.category)<0)cats.push(p.category);});
+  var filters=document.getElementById("portfolioFilters");
+  if(filters)filters.innerHTML=cats.map(function(c){var on=portfolioFilter===c;return '<button class="chip'+(on?" active":"")+'" type="button" aria-pressed="'+on+'" data-portfolio-filter="'+esc(c)+'">'+esc(c==="All"?t("allProjects"):pfCat(c))+'</button>';}).join("");
+  var list=PORTFOLIO.filter(function(p){return !p.hidden&&(portfolioFilter==="All"||p.category===portfolioFilter);});
+  var result=document.getElementById("portfolioResult");if(result)result.textContent=list.length+" "+t("projectsWord")+" · "+(portfolioFilter==="All"?t("allProjects"):pfCat(portfolioFilter));
+  grid.setAttribute("aria-busy","false");
+  if(!list.length){grid.innerHTML='<div class="empty"><span class="serif">'+esc(t("noProjects"))+'</span></div>';return;}
+  grid.innerHTML=list.map(function(p,i){
+    return '<article class="portfolio-card'+(i===0&&portfolioFilter==="All"?" featured":"")+'" data-reveal style="--d:'+((i%3)*100)+'ms">'+
+    '<button class="pf-ph" type="button" data-portfolio-open="'+esc(p.id)+'" aria-label="'+esc(t("viewProject"))+': '+esc(pfTitle(p))+'"><img src="'+esc(pfSrc(p.images[0]))+'" alt="'+esc(pfTitle(p))+'" loading="lazy" decoding="async"><span class="pf-badge">'+esc(pfCat(p.category))+'</span>'+(p.size?'<span class="pf-size" dir="ltr">'+esc(p.size)+'</span>':'')+'</button>'+
+    '<div class="pf-card-body"><p class="pf-client-label">'+esc(p.client||pfCat(p.category))+'</p><h3>'+esc(pfTitle(p))+'</h3><p>'+esc(pfDesc(p))+'</p>'+
+    '<div class="pf-card-foot"><span>'+esc([p.location,p.year].filter(Boolean).join(" · "))+'</span><button class="add-btn" type="button" data-portfolio-open="'+esc(p.id)+'">'+esc(t("viewProject"))+'</button></div></div></article>';
+  }).join("");
+  if(typeof observeReveals==="function")observeReveals(grid);
+}
+function renderPfDetail(){
+  if(!pfDetail)return;var p=pfDetail;
+  pfIndex=((pfIndex%p.images.length)+p.images.length)%p.images.length;
+  var img=document.getElementById("pfImg");img.src=pfSrc(p.images[pfIndex]);img.alt=pfTitle(p);
+  document.getElementById("pfCount").textContent=(pfIndex+1)+" / "+p.images.length;
+  document.getElementById("pfCat").textContent=pfCat(p.category)+(p.size?" · "+p.size:"");
+  document.getElementById("pfTitle").textContent=pfTitle(p);
+  document.getElementById("pfClient").textContent=p.client||"";
+  document.getElementById("pfDesc").textContent=pfDesc(p);
+  document.getElementById("pfMetaCat").textContent=pfCat(p.category);
+  document.getElementById("pfMetaSize").textContent=p.size||"—";
+  document.getElementById("pfMetaLoc").textContent=p.location||"—";
+  document.getElementById("pfMetaYear").textContent=p.year||"—";
+  document.getElementById("pfThumbs").innerHTML=p.images.map(function(src,i){return '<button type="button" class="pf-thumb'+(i===pfIndex?" active":"")+'" data-pf-thumb="'+i+'" aria-label="Image '+(i+1)+'"><img src="'+esc(pfSrc(src))+'" alt=""></button>';}).join("");
+}
+function openPortfolio(id){var p=portfolioById(id);if(!p)return;pfDetail=p;pfIndex=0;renderPfDetail();var o=document.getElementById("portfolioDetail");o.hidden=false;o.setAttribute("aria-hidden","false");requestAnimationFrame(function(){o.classList.add("open");});document.body.style.overflow="hidden";var c=document.getElementById("pfClose");if(c)c.focus();}
+function closePortfolio(){var o=document.getElementById("portfolioDetail");if(!o)return;o.classList.remove("open");o.setAttribute("aria-hidden","true");setTimeout(function(){o.hidden=true;},250);document.body.style.overflow="";pfDetail=null;}
+document.addEventListener("click",function(e){
+  var f=e.target.closest?e.target.closest("[data-portfolio-filter]"):null;
+  if(f){portfolioFilter=f.dataset.portfolioFilter;renderPortfolio();return;}
+  var o=e.target.closest?e.target.closest("[data-portfolio-open]"):null;
+  if(o){openPortfolio(o.dataset.portfolioOpen);return;}
+  var th=e.target.closest?e.target.closest("[data-pf-thumb]"):null;
+  if(th){pfIndex=+th.dataset.pfThumb;renderPfDetail();}
+});
+(function(){var c=document.getElementById("pfClose");if(c)c.addEventListener("click",closePortfolio);
+ var prev=document.getElementById("pfPrev"),next=document.getElementById("pfNext"),start=document.getElementById("pfStart"),ov=document.getElementById("portfolioDetail");
+ if(prev)prev.addEventListener("click",function(){pfIndex--;renderPfDetail();});
+ if(next)next.addEventListener("click",function(){pfIndex++;renderPfDetail();});
+ if(start)start.addEventListener("click",closePortfolio);
+ if(ov)ov.addEventListener("click",function(e){if(e.target===ov)closePortfolio();});
+ document.addEventListener("keydown",function(e){if(!pfDetail)return;if(e.key==="Escape")closePortfolio();if(e.key==="ArrowLeft"){pfIndex--;renderPfDetail();}if(e.key==="ArrowRight"){pfIndex++;renderPfDetail();}});
+})();
+/* Dashboard portfolio manager */
+function renderPfThumbs(){var box=document.getElementById("pfFormThumbs");if(!box)return;box.innerHTML=pfPendingImages.map(function(src,i){return '<span class="up-thumb"><img src="'+esc(pfSrc(src))+'" alt=""><button type="button" data-pf-thumb-remove="'+i+'" aria-label="'+esc(t("removeImage"))+'">✕</button></span>';}).join("");}
+function resetPfForm(){pfEditingId=null;pfPendingImages=[];var f=document.getElementById("portfolioForm");if(f)f.reset();var e=document.getElementById("pfFormErr");if(e)e.textContent="";var c=document.getElementById("pfFormCancel");if(c)c.hidden=true;renderPfThumbs();}
+function renderPortfolioAdmin(){
+  var box=document.getElementById("portfolioAdminList");if(!box)return;
+  box.innerHTML=PORTFOLIO.map(function(p,i){
+    return '<div class="dash-row'+(p.hidden?" is-hidden":"")+'"><img src="'+esc(pfSrc(p.images[0]))+'" alt="'+esc(pfTitle(p))+'" loading="lazy">'+
+    '<div><h4>'+esc(pfTitle(p))+'</h4><p class="meta">'+esc(pfCat(p.category))+(p.size?' · <span dir="ltr">'+esc(p.size)+'</span>':'')+(p.location?' · '+esc(p.location):'')+' · '+p.images.length+' · '+esc(p.hidden?t("hidden"):t("published"))+'</p></div>'+
+    '<span class="row-actions"><button class="ctrl-btn" type="button" data-pf-up="'+esc(p.id)+'" '+(i===0?"disabled":"")+' aria-label="Move up">↑</button><button class="ctrl-btn" type="button" data-pf-down="'+esc(p.id)+'" '+(i===PORTFOLIO.length-1?"disabled":"")+' aria-label="Move down">↓</button>'+
+    '<button class="ctrl-btn" type="button" data-pf-edit="'+esc(p.id)+'">'+esc(t("edit"))+'</button>'+
+    '<button class="pub-btn'+(p.hidden?"":" on")+'" type="button" data-pf-pub="'+esc(p.id)+'" aria-pressed="'+String(!p.hidden)+'">'+esc(p.hidden?t("hidden"):t("published"))+'</button>'+
+    '<button class="del-btn" type="button" data-pf-delete="'+esc(p.id)+'">'+esc(t("delete"))+'</button></span></div>';
+  }).join("");
+}
+function refreshPortfolio(){savePortfolio();renderPortfolio();renderPortfolioAdmin();}
+(function(){
+ var form=document.getElementById("portfolioForm");if(!form)return;
+ var files=document.getElementById("pfFormFiles");
+ if(files)files.addEventListener("change",function(){
+   var list=Array.prototype.slice.call(this.files||[]);this.value="";
+   var err=document.getElementById("pfFormErr");err.textContent="";
+   if(pfPendingImages.length+list.length>12){err.textContent=t("errTooMany");return;}
+   var chain=Promise.resolve();
+   list.forEach(function(file){chain=chain.then(function(){return processImageFile(file);}).then(function(src){pfPendingImages.push(src);renderPfThumbs();}).catch(function(e){err.textContent=e.message;});});
+ });
+ var thumbs=document.getElementById("pfFormThumbs");
+ if(thumbs)thumbs.addEventListener("click",function(e){var b=e.target.closest("[data-pf-thumb-remove]");if(!b)return;pfPendingImages.splice(+b.dataset.pfThumbRemove,1);renderPfThumbs();});
+ var cancel=document.getElementById("pfFormCancel");if(cancel)cancel.addEventListener("click",resetPfForm);
+ var restore=document.getElementById("pfRestore");
+ if(restore)restore.addEventListener("click",function(){if(!this.dataset.armed){this.dataset.armed="1";this.textContent=t("resetProductsConfirm");return;}delete this.dataset.armed;this.textContent=t("portfolioRestore");PORTFOLIO=JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO));resetPfForm();refreshPortfolio();toast(t("resetDoneToast"));});
+ form.addEventListener("submit",async function(e){
+   e.preventDefault();
+   var title=document.getElementById("pfFormTitle").value.trim(),desc=document.getElementById("pfFormDesc").value.trim(),err=document.getElementById("pfFormErr");
+   if(!title||!pfPendingImages.length){err.textContent=t("portfolioErr");return;}
+   err.textContent="";
+   await autoFillArabic([[title,document.getElementById("pfFormTitleAr")],[desc,document.getElementById("pfFormDescAr")]],this,false);
+   var data={title:title,titleAr:document.getElementById("pfFormTitleAr").value.trim(),client:document.getElementById("pfFormClient").value.trim(),category:document.getElementById("pfFormCategory").value,location:document.getElementById("pfFormLocation").value.trim(),size:document.getElementById("pfFormSize").value.trim(),year:document.getElementById("pfFormYear").value.trim(),description:desc,descAr:document.getElementById("pfFormDescAr").value.trim(),images:pfPendingImages.slice(),hidden:document.getElementById("pfFormStatus").value==="hidden"};
+   if(pfEditingId){var p=portfolioById(pfEditingId);if(p)Object.assign(p,data);}
+   else PORTFOLIO.unshift(Object.assign({id:"portfolio-"+Date.now()},data));
+   if(!savePortfolio()){err.textContent=t("errStorage");return;}
+   resetPfForm();renderPortfolio();renderPortfolioAdmin();toast(t("portfolioSaved"));
+ });
+ var list=document.getElementById("portfolioAdminList");
+ if(list)list.addEventListener("click",function(e){
+   var edit=e.target.closest("[data-pf-edit]"),pub=e.target.closest("[data-pf-pub]"),del=e.target.closest("[data-pf-delete]"),up=e.target.closest("[data-pf-up]"),down=e.target.closest("[data-pf-down]");
+   function move(id,dir){var i=PORTFOLIO.findIndex(function(p){return p.id===id;}),j=i+dir;if(i<0||j<0||j>=PORTFOLIO.length)return;var x=PORTFOLIO[i];PORTFOLIO[i]=PORTFOLIO[j];PORTFOLIO[j]=x;refreshPortfolio();}
+   if(up){move(up.dataset.pfUp,-1);return;} if(down){move(down.dataset.pfDown,1);return;}
+   if(pub){var p=portfolioById(pub.dataset.pfPub);if(p){p.hidden=!p.hidden;refreshPortfolio();toast(t("savedToast"));}return;}
+   if(del){PORTFOLIO=PORTFOLIO.filter(function(p){return p.id!==del.dataset.pfDelete;});if(pfEditingId===del.dataset.pfDelete)resetPfForm();refreshPortfolio();toast(t("portfolioDeleted"));return;}
+   if(edit){var q=portfolioById(edit.dataset.pfEdit);if(!q)return;pfEditingId=q.id;pfPendingImages=q.images.slice();
+     document.getElementById("pfFormTitle").value=q.title||"";document.getElementById("pfFormTitleAr").value=q.titleAr||"";
+     document.getElementById("pfFormClient").value=q.client||"";document.getElementById("pfFormCategory").value=q.category||"Commercial";
+     document.getElementById("pfFormLocation").value=q.location||"";document.getElementById("pfFormSize").value=q.size||"";
+     document.getElementById("pfFormYear").value=q.year||"";document.getElementById("pfFormDesc").value=q.description||"";
+     document.getElementById("pfFormDescAr").value=q.descAr||"";document.getElementById("pfFormStatus").value=q.hidden?"hidden":"published";
+     document.getElementById("pfFormCancel").hidden=false;renderPfThumbs();form.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"start"});}
+ });
+})();
+renderPortfolio();renderPortfolioAdmin();
+
+
 /* ---------- Saudi Vision 2030 section ---------- */
 Object.assign(I18N.en,{"navVision": "Vision 2030", "visionEyebrow": "Saudi Vision 2030", "visionTitle": "Designing for <em>Saudi Arabia's future</em>", "visionIntro": "AQIQ designs in step with Saudi Vision 2030 — spaces that celebrate Saudi culture, support a thriving economy and build an ambitious nation, one room at a time.", "visionP1T": "Vibrant Society", "visionP1P": "Creating living spaces that celebrate Saudi culture while embracing modern aesthetics, fostering community, and enhancing quality of life through thoughtful design.", "visionP2T": "Thriving Economy", "visionP2P": "Designing commercial and residential spaces that support economic growth, innovation, and sustainability while incorporating local materials and craftsmanship.", "visionP3T": "Ambitious Nation", "visionP3P": "Developing forward-thinking interior solutions that reflect Saudi Arabia's global aspirations while preserving cultural identity and heritage in every detail.", "visionAlignEyebrow": "Our Alignment", "visionAlignTitle": "Our design alignment with <em>Vision 2030</em>", "visionAlignText": "Five commitments shape every AQIQ project — from the first sketch to the final cushion.", "visionA1T": "Sustainable Cities", "visionA1P": "Eco-friendly materials & energy-efficient designs", "visionA2T": "Cultural Heritage", "visionA2P": "Modern interpretations of traditional elements", "visionA3T": "Innovation", "visionA3P": "Smart home integration & cutting-edge solutions", "visionA4T": "Community", "visionA4P": "Spaces that foster connection & wellbeing", "visionA5T": "Sustainability", "visionA5P": "Environmentally conscious design choices", "visionCtaEyebrow": "Made in Saudi Arabia", "visionCtaTitle": "Designing for Saudi Arabia's <em>future</em>", "visionCtaText": "Let us help you create spaces that not only reflect your personal style but also contribute to the realization of Saudi Vision 2030 through innovative, culturally rich, and sustainable interior design.", "visionCtaBtn": "Start a Project", "tfVisionEyebrow": "Vision 2030 — small line", "tfVisionTitle": "Vision 2030 heading", "tfVisionIntro": "Vision 2030 — description", "tfVisionP1T": "Vision pillar 1 title", "tfVisionP1P": "Vision pillar 1 text", "tfVisionP2T": "Vision pillar 2 title", "tfVisionP2P": "Vision pillar 2 text", "tfVisionP3T": "Vision pillar 3 title", "tfVisionP3P": "Vision pillar 3 text", "tfVisionAlignTitle": "Vision alignment heading", "tfVisionCtaTitle": "Vision CTA heading", "tfVisionCtaText": "Vision CTA text"});
 Object.assign(I18N.ar,{"navVision": "رؤية 2030", "visionEyebrow": "رؤية السعودية 2030", "visionTitle": "نصمم من أجل <em>مستقبل السعودية</em>", "visionIntro": "تصمم عقيق بما يتماشى مع رؤية السعودية 2030 — مساحات تحتفي بالثقافة السعودية، وتدعم اقتصاداً مزدهراً، وتبني وطناً طموحاً، غرفةً بعد غرفة.", "visionP1T": "مجتمع حيوي", "visionP1P": "نبتكر مساحات معيشة تحتفي بالثقافة السعودية وتحتضن الجماليات العصرية، وتعزز روح المجتمع وترتقي بجودة الحياة عبر تصميم مدروس.", "visionP2T": "اقتصاد مزدهر", "visionP2P": "نصمم مساحات تجارية وسكنية تدعم النمو الاقتصادي والابتكار والاستدامة، مع توظيف الخامات والحرفية المحلية.", "visionP3T": "وطن طموح", "visionP3P": "نطوّر حلولاً داخلية مستقبلية تعكس طموحات المملكة العالمية مع الحفاظ على الهوية الثقافية والتراث في كل تفصيلة.", "visionAlignEyebrow": "توافقنا مع الرؤية", "visionAlignTitle": "توافق تصاميمنا مع <em>رؤية 2030</em>", "visionAlignText": "خمسة التزامات تشكّل كل مشروع في عقيق — من أول رسم إلى آخر وسادة.", "visionA1T": "مدن مستدامة", "visionA1P": "خامات صديقة للبيئة وتصاميم موفرة للطاقة", "visionA2T": "التراث الثقافي", "visionA2P": "تفسيرات عصرية للعناصر التقليدية", "visionA3T": "الابتكار", "visionA3P": "تكامل المنزل الذكي وحلول متطورة", "visionA4T": "المجتمع", "visionA4P": "مساحات تعزز التواصل والرفاهية", "visionA5T": "الاستدامة", "visionA5P": "خيارات تصميم واعية بالبيئة", "visionCtaEyebrow": "صُنع في السعودية", "visionCtaTitle": "نصمم من أجل <em>مستقبل السعودية</em>", "visionCtaText": "دعنا نساعدك على ابتكار مساحات لا تعكس ذوقك الشخصي فحسب، بل تسهم أيضاً في تحقيق رؤية السعودية 2030 عبر تصميم داخلي مبتكر وغني بالثقافة ومستدام.", "visionCtaBtn": "ابدأ مشروعك", "tfVisionEyebrow": "رؤية 2030 — السطر الصغير", "tfVisionTitle": "عنوان رؤية 2030", "tfVisionIntro": "رؤية 2030 — الوصف", "tfVisionP1T": "عنوان الركيزة الأولى", "tfVisionP1P": "نص الركيزة الأولى", "tfVisionP2T": "عنوان الركيزة الثانية", "tfVisionP2P": "نص الركيزة الثانية", "tfVisionP3T": "عنوان الركيزة الثالثة", "tfVisionP3P": "نص الركيزة الثالثة", "tfVisionAlignTitle": "عنوان التوافق مع الرؤية", "tfVisionCtaTitle": "عنوان الدعوة الختامية", "tfVisionCtaText": "نص الدعوة الختامية"});
@@ -2727,7 +2860,7 @@ var TEXT_FIELDS=[
  ["topbar","tfTopbar",1],["heroEyebrow","tfHeroEyebrow",0],["heroLine1","tfHeroLine1",0],["heroLine2","tfHeroLine2",0],
  ["heroLede","tfHeroLede",1],["explore","tfExplore",0],["viewDesigns","tfViewDesigns",0],
  ["catTitle","tfCatTitle",1],["colEyebrow","tfColEyebrow",0],["colTitle","tfColTitle",1],["colText","tfColText",1],
- ["designsEyebrow","tfDesignsEyebrow",0],["designsTitle","tfDesignsTitle",1],["designsText","tfDesignsText",1],
+ ["designsEyebrow","tfDesignsEyebrow",0],["designsTitle","tfDesignsTitle",1],["designsText","tfDesignsText",1],["portfolioEyebrow","tfPortfolioEyebrow",0],["portfolioTitle","tfPortfolioTitle",1],["portfolioText","tfPortfolioText",1],
  ["svcEyebrow","tfSvcEyebrow",0],["svcTitle","tfSvcTitle",1],["svcText","tfSvcText",1],
  ["storyEyebrow","tfStoryEyebrow",0],["storyTitle","tfStoryTitle",1],["storyP1","tfStoryP1",1],["storyP2","tfStoryP2",1],
  ["visionEyebrow","tfVisionEyebrow",0],["visionTitle","tfVisionTitle",1],["visionIntro","tfVisionIntro",1],
