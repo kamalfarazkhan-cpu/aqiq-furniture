@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261225-19";var AQIQ_VERSION="20261225-19";
+window.__aqiqVersion="20261225-20";var AQIQ_VERSION="20261225-20";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -589,8 +589,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261225-19")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261225-19");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261225-20")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261225-20");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -2410,7 +2410,7 @@ if(DASH_PAGE)window.addEventListener("hashchange",function(){
   if(currentUser())switchDashTab(dashHashRoute(),{fromHash:true});
 });
 setInterval(syncDashCardBadges,1500);
-/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20261225-19) ===== */
+/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20261225-20) ===== */
 var DASH_GROUPS={home:"dashGroupOverview",main:"dashGroupShop",categories:"dashGroupShop",catalog:"dashGroupShop",offers:"dashGroupShop",tour:"dashGroupContent",portfolio:"dashGroupContent",about:"dashGroupContent",reviews:"dashGroupContent",faq:"dashGroupContent",content:"dashGroupContent",services:"dashGroupContent",media:"dashGroupContent",docs:"dashGroupBusiness",inquiries:"dashGroupBusiness",mail:"dashGroupBusiness",employees:"dashGroupBusiness"};
 function updateDashChrome(which){
   var g=document.getElementById("dashCrumbGroup"),here=document.getElementById("dashCrumbHere"),sep=document.getElementById("dashCrumbSep2");
@@ -3297,11 +3297,11 @@ var CAT_SERVICES=[
  {id:"consultation",icon:"✎",titleKey:"lgConsult",descKey:"lgHeroCardP",includes:["lgIncConcept","lgIncMaterial","lgIncStyling"]}
 ];
 
-/* ===== Services highlight (20261225-19): dashboard-managed, home + Services tab + catalog ===== */
+/* ===== Services highlight (20261225-20): dashboard-managed, home + Services tab + catalog ===== */
 var SVC_CUSTOM={overrides:{},custom:[],order:null};
 try{var _sv=JSON.parse(localStorage.getItem("aqiq-services-v1")||"null");if(_sv&&typeof _sv==="object")SVC_CUSTOM=Object.assign(SVC_CUSTOM,_sv);}catch(e){}
 function saveServices(){try{localStorage.setItem("aqiq-services-v1",JSON.stringify(SVC_CUSTOM));return true;}catch(e){return false;}}
-/* v20261225-19 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
+/* v20261225-20 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
 (function(){var old={"Indoor Interior Design":1,"Electrical Design — Indoor & Commercial":1,"Mechanical Design — Indoor & Commercial":1,"التصميم الداخلي":1,"التصميم الكهربائي — داخلي وتجاري":1,"التصميم الميكانيكي — داخلي وتجاري":1};var changed=false;
 ["indoor","electrical","mechanical"].forEach(function(id){var o=SVC_CUSTOM.overrides&&SVC_CUSTOM.overrides[id];if(o&&(old[o.title]||old[o.titleAr])){delete o.title;delete o.titleAr;delete o.desc;delete o.descAr;changed=true;}});
 if(changed)saveServices();})();
@@ -5300,7 +5300,7 @@ window.__aqiqOpenProductDetail=openDetail;
 })();
 
 /* LAGO template images + carousel */
-/* v20261225-19 home HQ: LAGO screenshot crops were 165-627px wide and stretched
+/* v20261225-20 home HQ: LAGO screenshot crops were 165-627px wide and stretched
    over 430-1440px slots (blur + baked-in UI fragments). Home slots now use the
    highest-resolution existing AQIQ photos (1200-1600px tour renders, portfolio
    and imported project photos). Dashboard/home override: localStorage
@@ -5687,7 +5687,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
 })();
 
 
-/* v20261225-19 preview: home scroll animation + automation (preview only) */
+/* v20261225-20 preview: home scroll animation + automation (preview only) */
 (function(){
   if(!document.body||!document.body.classList.contains("shop-page"))return;
   if(!document.querySelector(".lago-hero"))return;
@@ -5879,7 +5879,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
   }
 })();
 
-/* ===== v20261225-19: full-view photos + professional catalog ===== */
+/* ===== v20261225-20: full-view photos + professional catalog ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catProContents:"Contents",catProPrice:"Price",catProStarting:"Starting from",catProFeatures:"Features",catProSpecs:"Specifications",catProOptions:"Options",catProView:"View details",catProFull:"Full view",catProClose:"Close",catProZoomIn:"Zoom in",catProZoomOut:"Zoom out",catProReset:"Reset",catProShowDesc:"Show descriptions",catProShowFeat:"Show features",catProShowSpecs:"Show specifications",catProPieces:"pieces",catProBack:"Visit our showroom",catProNote:"Every piece can be customized in size, material and colour. Contact AQIQ for a quotation."});
@@ -6106,7 +6106,7 @@ window.__aqiqCatalogHtml=function(){return catalogHtmlDoc(false);};
 renderFullCatalog();
 })();
 
-/* ===== v20261225-19: 5 selectable catalog designs (dashboard-managed, preview) ===== */
+/* ===== v20261225-20: 5 selectable catalog designs (dashboard-managed, preview) ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catDesignHead:"Catalog design (choose 1 of 20)",catDesignText:"Select a design — it applies to the website Catalog tab, the downloadable PDF/HTML catalog and the WhatsApp catalog. Preview it on the website before publishing.",catDesignPreview:"Preview catalog on website",catDesignActive:"Active design",catDesignSelect:"Select design",catDesignSaved:"Catalog design saved ✦",
@@ -6123,13 +6123,13 @@ catDesignGallery:"10 · Gallery Grid",catDesignGalleryD:"Three-column gallery, p
 catDesignCompact:"11 · Compact List",catDesignCompactD:"Small thumb rows — fast price-list browsing.",
 catDesignShowcase:"12 · Showcase Center",catDesignShowcaseD:"Centered text under a tall showcase photo.",
 catDesignNoir:"13 · Noir Black & White",catDesignNoirD:"Black and white, grayscale photos, bold type.",
-catDesignSand:"14 · Desert Sand",catDesignSandD:"Warm sand tones, soft rounded cards.",
-catDesignRoyal:"15 · Royal Navy & Gold",catDesignRoyalD:"Navy panels with gold lines, formal.",
-catDesignRose:"16 · Rose Blush",catDesignRoseD:"Soft blush pink, elegant and light.",
-catDesignForest:"17 · Forest Botanical",catDesignForestD:"Light botanical green, natural feel.",
-catDesignSlate:"18 · Slate Modern",catDesignSlateD:"Slate grey-blue, sharp modern edges.",
-catDesignTerracotta:"19 · Terracotta Warm",catDesignTerracottaD:"Terracotta clay tones, warm craft feel.",
-catDesignMarble:"20 · Marble White & Gold",catDesignMarbleD:"White marble look, gold double frames, centered."});
+catDesignSand:"14 · Desert Sand",catDesignSandD:"Staggered arch-photo masonry, warm sand.",
+catDesignRoyal:"15 · Royal Navy & Gold",catDesignRoyalD:"Centered double-frame navy & gold formal.",
+catDesignRose:"16 · Rose Blush",catDesignRoseD:"Alternating blush rows, pill photos.",
+catDesignForest:"17 · Forest Botanical",catDesignForestD:"Botanical leaf-corner grid, featured first.",
+catDesignSlate:"18 · Slate Modern",catDesignSlateD:"Mono table rows, sharp slate price list.",
+catDesignTerracotta:"19 · Terracotta Warm",catDesignTerracottaD:"Zigzag offset arch cards, clay tones.",
+catDesignMarble:"20 · Marble White & Gold",catDesignMarbleD:"Single-column framed marble showcase."});
 Object.assign(I18N.ar,{catDesignHead:"تصميم الكتالوج (اختر ١ من ٢٠)",catDesignText:"اختر تصميماً — يُطبق على تبويب الكتالوج في الموقع والكتالوج القابل للتنزيل PDF/HTML وكتالوج واتساب. عاينه على الموقع قبل النشر.",catDesignPreview:"معاينة الكتالوج على الموقع",catDesignActive:"التصميم النشط",catDesignSelect:"اختيار التصميم",catDesignSaved:"تم حفظ تصميم الكتالوج ✦",
 catDesignLuxury:"١ · فخامة داكنة ذهبية",catDesignLuxuryD:"فحمي داكن وخطوط ذهبية وخط أنيق — مظهر معرض فاخر.",
 catDesignClassic:"٢ · كلاسيكي كريمي نظيف",catDesignClassicD:"كريمي دافئ وبني ناعم، كلاسيكي وهادئ.",
@@ -6210,13 +6210,13 @@ var DOC_CSS={
  compact:".grid{grid-template-columns:1fr;gap:6px}.card{flex-direction:row;align-items:center}.card .ph{width:140px;flex:none;height:110px}.card .desc,.card ul,.card h5,.card .opts{display:none}body{background:#f3f4f6;color:#22262b;font-family:system-ui,sans-serif}.cover{background:#fff;color:#22262b}.cover img.logo{filter:none}.card,.svc{background:#fff;border-color:#d9dee6;border-radius:8px}.gold{color:#475569}.foot{background:#22262b;color:#fff}",
  showcase:".grid{grid-template-columns:1fr 1fr;gap:26px}.card .ph{height:340px}.card .body{align-items:center;text-align:center}body{background:#fdfaf3;color:#2b2118}.cover{background:#fdfaf3;color:#2b2118;text-align:center}.cover img.logo{filter:none;margin-inline:auto}.card,.svc{background:#fff;border-color:#ead9b0;border-radius:24px}.gold{color:#a16207}.foot{background:#2b2118;color:#fdfaf3}",
  noir:".grid{grid-template-columns:1fr 1fr;gap:18px}.card .ph img{filter:grayscale(1) contrast(1.08)}body{background:#0a0a0a;color:#f5f5f5}.cover{background:#0a0a0a;color:#f5f5f5}.card,.svc{background:#161616;border-color:#3a3a3a;border-radius:0;color:#f5f5f5}.gold{color:#fff}.foot{background:#000;color:#fff}",
- sand:".grid{grid-template-columns:repeat(3,1fr);gap:16px}.card .ph{height:210px}body{background:#f3e5cf;color:#4a3220}.cover{background:linear-gradient(150deg,#fdf6e9,#ecd9b8);color:#4a3220}.cover img.logo{filter:none}.card,.svc{background:#fdf6e9;border-color:#dec39a;border-radius:28px}.gold{color:#b0793f}.foot{background:#4a3220;color:#f3e5cf}",
- royal:".grid{grid-template-columns:1fr 1fr;gap:22px}.card .ph{height:280px}body{background:#0e1a33;color:#eef2fb}.cover{background:radial-gradient(800px 460px at 85% -10%,#1d3a6e,#0e1a33 62%);color:#eef2fb}.card,.svc{background:#16264a;border-color:#33507f;color:#eef2fb}.gold{color:#d8b36a}.foot{background:#081226;color:#eef2fb}",
- rose:".grid{grid-template-columns:repeat(3,1fr);gap:16px}.card .ph{height:210px}body{background:#fdf1f2;color:#4a2430}.cover{background:linear-gradient(150deg,#fff,#fbe3e7);color:#4a2430}.cover img.logo{filter:none}.card,.svc{background:#fff;border-color:#f0ccd3;border-radius:20px}.gold{color:#be5a72}.foot{background:#4a2430;color:#fdf1f2}",
- forest:".grid{grid-template-columns:repeat(3,1fr);gap:16px}.card .ph{height:210px}body{background:#eef5ec;color:#1d3524}.cover{background:linear-gradient(150deg,#fff,#dcefe0);color:#1d3524}.cover img.logo{filter:none}.card,.svc{background:#fff;border-color:#c4dcc8}.gold{color:#2f7d4f}.foot{background:#1d3524;color:#eef5ec}",
- slate:".grid{grid-template-columns:repeat(3,1fr);gap:10px}.card .ph{height:160px}.card .desc,.card ul,.card h5{display:none}body{background:#e8edf2;color:#1e293b;font-family:system-ui,sans-serif}.cover{background:#fff;color:#1e293b;border-bottom:6px solid #0369a1}.cover img.logo{filter:none}.card,.svc{background:#fff;border-color:#c3d0de;border-radius:4px}.gold{color:#0369a1}.foot{background:#1e293b;color:#fff}",
- terracotta:".grid{grid-template-columns:1fr 1fr;gap:22px}.card .ph{height:280px}body{background:#f9ece4;color:#47261a}.cover{background:linear-gradient(150deg,#fffaf6,#f3d9c6);color:#47261a}.cover img.logo{filter:none}.card,.svc{background:#fffaf6;border-color:#eac9b4}.gold{color:#c05621}.foot{background:#47261a;color:#f9ece4}",
- marble:".grid{grid-template-columns:1fr 1fr;gap:26px}.card .ph{height:300px}.card .body{align-items:center;text-align:center}.card,.svc{outline:1px solid #c9a45c;outline-offset:-7px}body{background:#fbfaf7;color:#2a2620}.cover{background:#fbfaf7;color:#2a2620;text-align:center;border-bottom:8px double #c9a45c}.cover img.logo{filter:none;margin-inline:auto}.card,.svc{background:#fff;border-color:#d9c9a3;border-radius:6px}.gold{color:#a8834a}.foot{background:#2a2620;color:#fbfaf7}"};
+ sand:".grid{grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}.card:nth-child(even){margin-top:34px}.card .ph{height:300px;border-radius:999px 999px 18px 18px;overflow:hidden}body{background:#f3e5cf;color:#4a3220}.cover{background:linear-gradient(150deg,#fdf6e9,#ecd9b8);color:#4a3220}.cover img.logo{filter:none}.card,.svc{background:#fdf6e9;border-color:#dec39a;border-radius:28px}.gold{color:#b0793f}.foot{background:#4a3220;color:#f3e5cf}",
+ royal:".grid{grid-template-columns:1fr 1fr;gap:22px}.card{text-align:center;border:3px double #d8b36a}.card .body{align-items:center}.card .ph{height:280px;margin:14px;border:1px solid #d8b36a}body{background:#0e1a33;color:#eef2fb}.cover{background:radial-gradient(800px 460px at 85% -10%,#1d3a6e,#0e1a33 62%);color:#eef2fb}.card,.svc{background:#16264a;border-color:#33507f;color:#eef2fb}.gold{color:#d8b36a}.foot{background:#081226;color:#eef2fb}",
+ rose:".grid{grid-template-columns:1fr;gap:16px}.card{flex-direction:row;align-items:center}.card:nth-child(even){flex-direction:row-reverse}.card .ph{width:38%;flex:none;height:240px;border-radius:999px;overflow:hidden;margin:14px}body{background:#fdf1f2;color:#4a2430}.cover{background:linear-gradient(150deg,#fff,#fbe3e7);color:#4a2430}.cover img.logo{filter:none}.card,.svc{background:#fff;border-color:#f0ccd3;border-radius:20px}.gold{color:#be5a72}.foot{background:#4a2430;color:#fdf1f2}",
+ forest:".grid{grid-template-columns:repeat(3,1fr);gap:16px}.card:first-child{grid-column:span 2}.card{border-radius:0 52px 0 52px;overflow:hidden}.card .ph{height:240px;border-radius:0 52px 0 0}body{background:#eef5ec;color:#1d3524}.cover{background:linear-gradient(150deg,#fff,#dcefe0);color:#1d3524}.cover img.logo{filter:none}.card,.svc{background:#fff;border-color:#c4dcc8}.gold{color:#2f7d4f}.foot{background:#1d3524;color:#eef5ec}",
+ slate:".grid{grid-template-columns:1fr;gap:0}.card{flex-direction:row;align-items:center;border-radius:0;font-family:ui-monospace,monospace}.card .ph{width:170px;flex:none;height:130px}.card .desc,.card ul,.card h5{display:none}body{background:#e8edf2;color:#1e293b;font-family:system-ui,sans-serif}.cover{background:#fff;color:#1e293b;border-bottom:6px solid #0369a1}.cover img.logo{filter:none}.card,.svc{background:#fff;border-color:#c3d0de;border-radius:4px}.gold{color:#0369a1}.foot{background:#1e293b;color:#fff}",
+ terracotta:".grid{grid-template-columns:1fr 1fr;gap:30px}.card:nth-child(even){margin-top:46px}.card .ph{height:300px;border-radius:160px 160px 0 0;overflow:hidden}body{background:#f9ece4;color:#47261a}.cover{background:linear-gradient(150deg,#fffaf6,#f3d9c6);color:#47261a}.cover img.logo{filter:none}.card,.svc{background:#fffaf6;border-color:#eac9b4}.gold{color:#c05621}.foot{background:#47261a;color:#f9ece4}",
+ marble:".grid{grid-template-columns:1fr;max-width:760px;margin-inline:auto;gap:34px}.card .ph{height:420px;margin:18px}.card .body{align-items:center;text-align:center}.card,.svc{outline:1px solid #c9a45c;outline-offset:-7px}body{background:#fbfaf7;color:#2a2620}.cover{background:#fbfaf7;color:#2a2620;text-align:center;border-bottom:8px double #c9a45c}.cover img.logo{filter:none;margin-inline:auto}.card,.svc{background:#fff;border-color:#d9c9a3;border-radius:6px}.gold{color:#a8834a}.foot{background:#2a2620;color:#fbfaf7}"};
 var _doc=catalogHtmlDoc;
 catalogHtmlDoc=function(forPrint){
  var id=designId(),h=_doc(forPrint);
@@ -6254,7 +6254,7 @@ buildPicker();applyDesign();renderFullCatalog();
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-lang],#langToggle,.lang-btn"))setTimeout(function(){var p=document.getElementById("catDesignPicker");if(p)p.remove();buildPicker();applyDesign();renderFullCatalog();},350);});
 })();
 
-/* ===== v20261225-19: high-quality picture rendering ===== */
+/* ===== v20261225-20: high-quality picture rendering ===== */
 (function(){
 "use strict";
 function enhance(img){
