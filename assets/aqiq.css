@@ -2852,3 +2852,14 @@ body.dash-classic .svc-check input{width:26px;height:26px;accent-color:#c9a45c;m
 /* v20261225-9 nav order fit */
 @media(max-width:1380px){.topnav-links a{padding:8px 9px;font-size:10.5px;letter-spacing:.04em}}
 @media(max-width:1180px){.topnav-links a{padding:8px 7px;font-size:10px}}
+
+/* ===== v20261225-10: clearly visible high-quality pictures ===== */
+img{image-rendering:auto;image-rendering:high-quality}
+.card .ph img,.cat-prod-photo img,.pd-main-img,.pd-thumb img,.catalog-card .cat-ph img,.cat-shop-item img,.design-card .ph img,.lago-hero-media img,.pf-stage-img,.tour-img,.about-room img,.cat-svc img,.fv-img{
+ object-fit:contain;filter:contrast(1.045) saturate(1.06) brightness(1.01);backface-visibility:hidden;transform:translateZ(0)}
+.hero3d-main img,.hero3d-back img{object-fit:cover}
+.lago-hero-media img{filter:contrast(1.05) saturate(1.07)}
+.logo-img{filter:none!important;image-rendering:auto}
+.fv-img{max-width:min(96vw,1600px);max-height:86dvh;width:auto;height:auto}
+@media(max-width:640px){.cat-prod-photo{height:240px}.card .ph img{padding:10px}}
+.card .ph img,.cat-prod-photo img,.pd-main-img,.catalog-card .cat-ph img{filter:contrast(1.045) saturate(1.06) brightness(1.01)!important}

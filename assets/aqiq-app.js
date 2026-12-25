@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261225-9";var AQIQ_VERSION="20261225-9";
+window.__aqiqVersion="20261225-10";var AQIQ_VERSION="20261225-10";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -587,8 +587,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261225-9")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261225-9");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261225-10")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261225-10");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -1292,14 +1292,14 @@ function processImageFile(file){
     var url=URL.createObjectURL(file),img=new Image();
     img.onload=function(){
       try{
-        var max=1600,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+        var max=2400,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
         var w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
         var canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
         var ctx=canvas.getContext("2d");
         ctx.fillStyle="#14110c";ctx.fillRect(0,0,w,h);
-        ctx.drawImage(img,0,0,w,h);
+        ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(img,0,0,w,h);
         URL.revokeObjectURL(url);
-        resolve(canvas.toDataURL("image/jpeg",0.82));
+        resolve(canvas.toDataURL("image/jpeg",0.92));
       }catch(err){
         URL.revokeObjectURL(url);
         if(file.size<2.5*1024*1024)readAsDataUrl(file).then(resolve,reject);
@@ -2408,7 +2408,7 @@ if(DASH_PAGE)window.addEventListener("hashchange",function(){
   if(currentUser())switchDashTab(dashHashRoute(),{fromHash:true});
 });
 setInterval(syncDashCardBadges,1500);
-/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20261225-9) ===== */
+/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20261225-10) ===== */
 var DASH_GROUPS={home:"dashGroupOverview",main:"dashGroupShop",categories:"dashGroupShop",catalog:"dashGroupShop",offers:"dashGroupShop",tour:"dashGroupContent",portfolio:"dashGroupContent",about:"dashGroupContent",reviews:"dashGroupContent",faq:"dashGroupContent",content:"dashGroupContent",services:"dashGroupContent",docs:"dashGroupBusiness",inquiries:"dashGroupBusiness",mail:"dashGroupBusiness",employees:"dashGroupBusiness"};
 function updateDashChrome(which){
   var g=document.getElementById("dashCrumbGroup"),here=document.getElementById("dashCrumbHere"),sep=document.getElementById("dashCrumbSep2");
@@ -3295,11 +3295,11 @@ var CAT_SERVICES=[
  {id:"consultation",icon:"✎",titleKey:"lgConsult",descKey:"lgHeroCardP",includes:["lgIncConcept","lgIncMaterial","lgIncStyling"]}
 ];
 
-/* ===== Services highlight (20261225-9): dashboard-managed, home + Services tab + catalog ===== */
+/* ===== Services highlight (20261225-10): dashboard-managed, home + Services tab + catalog ===== */
 var SVC_CUSTOM={overrides:{},custom:[],order:null};
 try{var _sv=JSON.parse(localStorage.getItem("aqiq-services-v1")||"null");if(_sv&&typeof _sv==="object")SVC_CUSTOM=Object.assign(SVC_CUSTOM,_sv);}catch(e){}
 function saveServices(){try{localStorage.setItem("aqiq-services-v1",JSON.stringify(SVC_CUSTOM));return true;}catch(e){return false;}}
-/* v20261225-9 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
+/* v20261225-10 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
 (function(){var old={"Indoor Interior Design":1,"Electrical Design — Indoor & Commercial":1,"Mechanical Design — Indoor & Commercial":1,"التصميم الداخلي":1,"التصميم الكهربائي — داخلي وتجاري":1,"التصميم الميكانيكي — داخلي وتجاري":1};var changed=false;
 ["indoor","electrical","mechanical"].forEach(function(id){var o=SVC_CUSTOM.overrides&&SVC_CUSTOM.overrides[id];if(o&&(old[o.title]||old[o.titleAr])){delete o.title;delete o.titleAr;delete o.desc;delete o.descAr;changed=true;}});
 if(changed)saveServices();})();
@@ -5459,7 +5459,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
 })();
 
 
-/* v20261225-9 preview: home scroll animation + automation (preview only) */
+/* v20261225-10 preview: home scroll animation + automation (preview only) */
 (function(){
   if(!document.body||!document.body.classList.contains("shop-page"))return;
   if(!document.querySelector(".lago-hero"))return;
@@ -5651,7 +5651,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
   }
 })();
 
-/* ===== v20261225-9: full-view photos + professional catalog ===== */
+/* ===== v20261225-10: full-view photos + professional catalog ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catProContents:"Contents",catProPrice:"Price",catProStarting:"Starting from",catProFeatures:"Features",catProSpecs:"Specifications",catProOptions:"Options",catProView:"View details",catProFull:"Full view",catProClose:"Close",catProZoomIn:"Zoom in",catProZoomOut:"Zoom out",catProReset:"Reset",catProShowDesc:"Show descriptions",catProShowFeat:"Show features",catProShowSpecs:"Show specifications",catProPieces:"pieces",catProBack:"Visit our showroom",catProNote:"Every piece can be customized in size, material and colour. Contact AQIQ for a quotation."});
@@ -5878,7 +5878,7 @@ window.__aqiqCatalogHtml=function(){return catalogHtmlDoc(false);};
 renderFullCatalog();
 })();
 
-/* ===== v20261225-9: 5 selectable catalog designs (dashboard-managed, preview) ===== */
+/* ===== v20261225-10: 5 selectable catalog designs (dashboard-managed, preview) ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catDesignHead:"Catalog design (choose 1 of 5)",catDesignText:"Select a design — it applies to the website Catalog tab, the downloadable PDF/HTML catalog and the WhatsApp catalog. Preview it on the website before publishing.",catDesignPreview:"Preview catalog on website",catDesignActive:"Active design",catDesignSelect:"Select design",catDesignSaved:"Catalog design saved ✦",
@@ -5964,4 +5964,24 @@ function buildPicker(){
 buildPicker();applyDesign();renderFullCatalog();
 /* re-apply labels after language toggle re-renders */
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-lang],#langToggle,.lang-btn"))setTimeout(function(){var p=document.getElementById("catDesignPicker");if(p)p.remove();buildPicker();applyDesign();renderFullCatalog();},350);});
+})();
+
+/* ===== v20261225-10: high-quality picture rendering ===== */
+(function(){
+"use strict";
+function enhance(img){
+ if(!img||img.dataset.hq)return;img.dataset.hq="1";
+ img.decoding="async";
+ var hero=img.closest&&img.closest(".hero3d,.lago-hero-media");
+ var logo=img.classList&&img.classList.contains("logo-img");
+ if(hero||logo){img.loading="eager";try{img.fetchPriority="high";}catch(e){}}
+ else{if(!img.getAttribute("loading"))img.loading="lazy";try{img.fetchPriority="low";}catch(e){}}
+ if(!img.getAttribute("sizes"))img.setAttribute("sizes","(max-width:640px) 100vw,(max-width:1100px) 50vw,720px");
+ /* srcset with the highest-res source we have (embedded original), no upscale candidates */
+ var src=img.getAttribute("src");
+ if(src&&src.indexOf("data:")!==0&&!img.getAttribute("srcset"))img.setAttribute("srcset",src+" 1600w");
+}
+function scan(root){(root||document).querySelectorAll("img").forEach(enhance);}
+scan(document);
+new MutationObserver(function(muts){muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==="IMG")enhance(n);else if(n.querySelectorAll)scan(n);}});});}).observe(document.documentElement,{childList:true,subtree:true});
 })();
