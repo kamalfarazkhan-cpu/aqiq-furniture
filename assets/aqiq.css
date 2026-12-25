@@ -2849,3 +2849,6 @@ body.dash-classic .svc-check input{width:26px;height:26px;accent-color:#c9a45c;m
 #catalog[data-cat-design="heritage"] .cat-full-stats{color:#e6c987}
 #catalog[data-cat-design="luxury"] .cat-full-stats{color:#d8b36a}
 #catalog[data-cat-design] .sec-head h2 em{color:var(--cat-accent)!important}
+/* v20261225-9 nav order fit */
+@media(max-width:1380px){.topnav-links a{padding:8px 9px;font-size:10.5px;letter-spacing:.04em}}
+@media(max-width:1180px){.topnav-links a{padding:8px 7px;font-size:10px}}
