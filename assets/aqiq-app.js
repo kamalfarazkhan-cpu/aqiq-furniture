@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261224-4";var AQIQ_VERSION="20261224-4";
+window.__aqiqVersion="20261225-2";var AQIQ_VERSION="20261225-2";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -15,6 +15,8 @@ var I18N={en:{"topbar": "Complimentary white-glove delivery &nbsp;·&nbsp; <b>Th
 
 Object.assign(I18N.en,{"design":"design","designs":"designs","navDesigns":"Designs","viewDesigns":"View Room Designs","designsEyebrow":"Room Designs","designsTitle":"Designed <em>rooms</em>","designsText":"Whole-room compositions from the tour. Love one? Request it and our team will adapt it to your space and budget.","allDesigns":"All Designs","kitchen":"Kitchen","office":"Office","render":"render","renders":"renders","viewRenders":"View Renders","previewDesign":"Preview design","closePreview":"Close preview","prevRender":"Previous render","nextRender":"Next render","noDesignsTitle":"No designs here — yet.","noDesignsText":"Try another room, or upload a new design from the dashboard.","uploadDesign":"Upload a new design","uploadDesignText":"Add a title, room and summary, then upload your 3D render images. The design appears in the gallery on the website right away.","designTitle":"Design title","designTitlePh":"e.g. Marble & Gold Living Room","roomType":"Room type","summary":"Summary","summaryPh":"A few words about this design — materials, mood, finishes…","status":"Status","renderImages":"3D render images","chooseImages":"Tap to upload render images","renderImagesHint":"You can choose several images at once (JPG, PNG, WebP). They are resized for the website automatically.","renderUrls":"…or paste image URLs (optional)","renderUrlsPh":"One image link per line — https://…","publishDesign":"Publish design","saveDesign":"Save design","editDesign":"Edit design","edit":"Edit","cancelEdit":"Cancel editing","designsManage":"Your designs","designsManageText":"Preview, edit, publish, hide or delete designs. Published designs show in the gallery.","manageProducts":"Products","statDesigns":"Designs","errDesign":"Please add a design title.","errDesignImages":"Please upload at least one render image, or paste an image URL.","errImageType":"Only image files can be uploaded.","errImageSize":"That image is too large — please choose one under 15 MB.","errTooMany":"A design can have up to 12 render images.","errStorage":"This browser's storage is full. Delete an older design or use smaller images, then try again.","processingImages":"Preparing images…","addedDesignToast":"published in the designs gallery ✦","savedHiddenToast":"saved — hidden from the gallery for now ✦","updatedDesignToast":"Design updated — the gallery is refreshed ✦","deletedDesignToast":"Design deleted ✦","resetDesigns":"Restore sample designs","resetDesignsConfirm":"Tap again to restore samples","resetDesignsDoneToast":"Sample designs restored ✦","removeImage":"Remove image","viewGallery":"View gallery"});
 Object.assign(I18N.ar,{"design":"تصميم","designs":"تصاميم","navDesigns":"التصاميم والعروض","viewDesigns":"شاهد التصاميم والعروض ثلاثية الأبعاد","designsEyebrow":"التصاميم والعروض ثلاثية الأبعاد","designsTitle":"تصاميم جديدة،<br><em>بعرضٍ يليق بها.</em>","designsText":"تصفح تصاميم داخلية وعروضاً ثلاثية الأبعاد من مشغل عقيق — غرف معيشة ونوم ومطابخ ومكاتب. اضغط أي تصميم لمعاينة كل صورة عن قرب.","allDesigns":"كل التصاميم","kitchen":"المطبخ","office":"المكتب","render":"صورة","renders":"صور","viewRenders":"شاهد الصور","previewDesign":"معاينة التصميم","closePreview":"إغلاق المعاينة","prevRender":"الصورة السابقة","nextRender":"الصورة التالية","noDesignsTitle":"لا توجد تصاميم هنا — بعد.","noDesignsText":"جرّب غرفة أخرى، أو ارفع تصميماً جديداً من لوحة التحكم.","uploadDesign":"رفع تصميم جديد","uploadDesignText":"أضف العنوان والغرفة والملخص، ثم ارفع صور العرض ثلاثي الأبعاد. سيظهر التصميم في معرض الموقع فوراً.","designTitle":"عنوان التصميم","designTitlePh":"مثال: غرفة معيشة بالرخام والذهب","roomType":"نوع الغرفة","summary":"الملخص","summaryPh":"كلمات قليلة عن هذا التصميم — الخامات والأجواء والتشطيبات…","status":"الحالة","renderImages":"صور العرض ثلاثي الأبعاد","chooseImages":"اضغط لرفع صور العرض","renderImagesHint":"يمكنك اختيار عدة صور دفعة واحدة (JPG أو PNG أو WebP). تُصغّر تلقائياً لتناسب الموقع.","renderUrls":"…أو الصق روابط الصور (اختياري)","renderUrlsPh":"رابط صورة واحد في كل سطر — https://…","publishDesign":"نشر التصميم","saveDesign":"حفظ التصميم","editDesign":"تعديل التصميم","edit":"تعديل","cancelEdit":"إلغاء التعديل","designsManage":"تصاميمك","designsManageText":"عاين التصاميم أو عدّلها أو انشرها أو أخفها أو احذفها. التصاميم المنشورة تظهر في المعرض.","manageProducts":"المنتجات","statDesigns":"التصاميم","errDesign":"يرجى إضافة عنوان للتصميم.","errDesignImages":"يرجى رفع صورة عرض واحدة على الأقل، أو لصق رابط صورة.","errImageType":"يمكن رفع ملفات الصور فقط.","errImageSize":"هذه الصورة كبيرة جداً — اختر صورة أقل من 15 ميغابايت.","errTooMany":"يمكن أن يحتوي التصميم على 12 صورة كحد أقصى.","errStorage":"مساحة تخزين هذا المتصفح ممتلئة. احذف تصميماً قديماً أو استخدم صوراً أصغر ثم حاول مجدداً.","processingImages":"جارٍ تجهيز الصور…","addedDesignToast":"نُشر في معرض التصاميم ✦","savedHiddenToast":"حُفظ — مخفي عن المعرض حالياً ✦","updatedDesignToast":"تم تحديث التصميم — المعرض محدّث ✦","deletedDesignToast":"تم حذف التصميم ✦","resetDesigns":"استعادة التصاميم التجريبية","resetDesignsConfirm":"اضغط مرة أخرى لاستعادة التجريبية","resetDesignsDoneToast":"تمت استعادة التصاميم التجريبية ✦","removeImage":"إزالة الصورة","viewGallery":"عرض المعرض"});
+Object.assign(I18N.en,{"lgMastEyebrow":"Interior Design Studio · Riyadh","lgMastTag":"Bespoke furniture & interiors, crafted in Saudi Arabia.","lgMadeSaudi":"Made in Saudi Arabia","lgProjectsDone":"Projects completed"});
+Object.assign(I18N.ar,{"lgMastEyebrow":"استوديو تصميم داخلي · الرياض","lgMastTag":"أثاث وتصاميم داخلية حسب الطلب، صُنعت في السعودية.","lgMadeSaudi":"صُنع في السعودية","lgProjectsDone":"مشروع منجز"});
 
 Object.assign(I18N.en,{"navServices":"Services","svcEyebrow":"Services","svcTitle":"We design, <em>you live</em>","svcText":"From a single corner to the full home — measured, designed, delivered and installed by one team.","requestService":"Request this service","svcLivingT":"Living Room Design","svcLivingP":"Layout, sofa, lighting and storage composed around how you actually live.","svcBedroomT":"Bedroom Design","svcBedroomP":"Beds, wardrobes and calm palettes for deeper sleep.","svcKitchenT":"Kitchen Design","svcKitchenP":"Islands, cabinetry and stone — measured and installed by our team.","svcOfficeT":"Office Design","svcOfficeP":"Home offices and workspaces with presence and focus.","svcFullT":"Full Home Design","svcFullP":"Every room, one language — from first sketch to final cushion.","svcCustomT":"Custom Furniture","svcCustomP":"A piece made only for you — sketched, rendered in 3D, then hand-finished in our atelier.","inqEyebrow":"Start a project","inqTitle":"Tell us about <em>your room.</em>","inqText":"Send a design inquiry and our team will reply with next steps, ideas and a quotation in SAR.","inqStep1":"Share your room, budget and what you dream of.","inqStep2":"We reply on your preferred channel to discuss details.","inqStep3":"You preview the design and 3D renders before we build.","inqName":"Your name *","inqPhone":"Phone / WhatsApp *","inqEmail":"Email (optional)","inqCity":"City","inqService":"Service needed *","inqChoose":"Choose a service…","roomFullHome":"Full home","roomOther":"Other","inqBudget":"Budget (SAR)","budget1":"Under SAR 10,000","budget2":"SAR 10,000 – 25,000","budget3":"SAR 25,000 – 50,000","budget4":"SAR 50,000 – 100,000","budget5":"Over SAR 100,000","budget6":"Not sure yet","inqSize":"Room size","inqSizePh":"e.g. 5 × 4 m","inqContact":"Preferred contact method","contactWhats":"WhatsApp","contactPhone":"Phone call","contactEmail":"Email","inqMessage":"Message / details","inqMessagePh":"Tell us about the space, the style you love, colours, timing…","inqSend":"Send design inquiry","inqOkTitle":"Thank you — inquiry received ✦","inqOkText":"Our design team will contact you soon on your preferred channel.","inqAgain":"Send another inquiry","inqErrRequired":"Please add your name, phone / WhatsApp and the service you need.","inqErrPhone":"Please enter a valid phone / WhatsApp number.","inqErrEmail":"That email address does not look right.","inqToast":"Inquiry sent — <b>thank you</b> ✦","tabMain":"Designs & Products","tabInquiries":"Inquiries","inqManage":"Client inquiries","inqManageText":"Design inquiries sent from the website. Update the status as you work with each client.","inqEmptyTitle":"No inquiries yet.","inqEmptyText":"When a client sends a design inquiry from the website, it will appear here.","statInquiries":"Inquiries","statNewInquiries":"New inquiries","statusNew":"New","statusContacted":"Contacted","statusQuoted":"Quoted","statusDone":"Done","inqClient":"Client","inqPrefers":"Prefers","inqStatusSaved":"Inquiry status saved ✦","inqDeleted":"Inquiry deleted ✦"});
 Object.assign(I18N.ar,{"navServices":"الخدمات","svcEyebrow":"خدمات التصميم الداخلي","svcTitle":"نصمم الغرفة،<br><em>وأنت تعيش فيها.</em>","svcText":"من ركن واحد إلى منزل كامل — يصمم فريق عقيق التوزيع والألوان والأثاث واللمسات الأخيرة، ثم يعرض عليك الصور ثلاثية الأبعاد قبل صناعة أي شيء.","requestService":"اطلب هذه الخدمة","svcLivingT":"تصميم غرفة المعيشة","svcLivingP":"غرفة معيشة مصممة لأمسيات طويلة — الجلوس والإضاءة والألوان والقطع التي تجعلها غرفتك.","svcBedroomT":"تصميم غرفة النوم","svcBedroomP":"راحة تتشكل في ضوء ناعم — السرير والتخزين وألوان هادئة لصباحات أبطأ.","svcKitchenT":"تصميم المطبخ","svcKitchenP":"مطبخ دافئ للاجتماع — التوزيع والخزائن والحجر وتفاصيل ذهبية تعمل بجمال.","svcOfficeT":"تصميم المكتب","svcOfficeP":"مكتب هادئ بمساحة للتركيز — مكتب وتخزين وضوء يُبقي الأفكار متدفقة.","svcFullT":"تصميم منزل كامل","svcFullP":"كل الغرف، وفخامة هادئة واحدة — منزل كامل يصممه عقيق ويعرضه ويفرشه.","svcCustomT":"أثاث حسب الطلب","svcCustomP":"قطعة تُصنع لك وحدك — تُرسم وتُعرض ثلاثية الأبعاد ثم تُشطّب يدوياً في مشغلنا.","inqEyebrow":"ابدأ مشروعاً","inqTitle":"أخبرنا عن <em>غرفتك.</em>","inqText":"أرسل طلب تصميم وسيرد فريقنا بالخطوات التالية والأفكار وعرض سعر بالريال السعودي.","inqStep1":"شاركنا غرفتك وميزانيتك وما تحلم به.","inqStep2":"نرد عليك عبر قناتك المفضلة لمناقشة التفاصيل.","inqStep3":"تعاين التصميم والصور ثلاثية الأبعاد قبل أن نصنع.","inqName":"اسمك *","inqPhone":"الهاتف / واتساب *","inqEmail":"البريد الإلكتروني (اختياري)","inqCity":"المدينة","inqService":"الخدمة المطلوبة *","inqChoose":"اختر خدمة…","roomFullHome":"منزل كامل","roomOther":"أخرى","inqBudget":"الميزانية (SAR)","budget1":"أقل من SAR 10,000","budget2":"SAR 10,000 – 25,000","budget3":"SAR 25,000 – 50,000","budget4":"SAR 50,000 – 100,000","budget5":"أكثر من SAR 100,000","budget6":"لست متأكداً بعد","inqSize":"حجم الغرفة","inqSizePh":"مثال: 5 × 4 م","inqContact":"طريقة التواصل المفضلة","contactWhats":"واتساب","contactPhone":"مكالمة هاتفية","contactEmail":"البريد الإلكتروني","inqMessage":"الرسالة / التفاصيل","inqMessagePh":"أخبرنا عن المساحة والطراز الذي تحبه والألوان والتوقيت…","inqSend":"أرسل طلب التصميم","inqOkTitle":"شكراً — تم استلام طلبك ✦","inqOkText":"سيتواصل معك فريق التصميم قريباً عبر قناتك المفضلة.","inqAgain":"أرسل طلباً آخر","inqErrRequired":"يرجى إضافة اسمك ورقم الهاتف / واتساب والخدمة التي تحتاجها.","inqErrPhone":"يرجى إدخال رقم هاتف / واتساب صحيح.","inqErrEmail":"يبدو أن البريد الإلكتروني غير صحيح.","inqToast":"تم إرسال الطلب — <b>شكراً لك</b> ✦","tabMain":"التصاميم والمنتجات","tabInquiries":"الطلبات","inqManage":"طلبات العملاء","inqManageText":"طلبات التصميم المرسلة من الموقع. حدّث الحالة أثناء عملك مع كل عميل.","inqEmptyTitle":"لا توجد طلبات بعد.","inqEmptyText":"عندما يرسل عميل طلب تصميم من الموقع، سيظهر هنا.","statInquiries":"الطلبات","statNewInquiries":"طلبات جديدة","statusNew":"جديد","statusContacted":"تم التواصل","statusQuoted":"تم التسعير","statusDone":"منجز","inqClient":"العميل","inqPrefers":"يفضل","inqStatusSaved":"تم حفظ حالة الطلب ✦","inqDeleted":"تم حذف الطلب ✦"});
@@ -31,6 +33,8 @@ var AR_PRODUCTS={"sunday-sofa": {"detail": "مكانك المفضل للاستر
 var BADGE_AR={"Made in Saudi Arabia":"صُنع في السعودية","A new favorite": "المفضل الجديد", "Made for rest": "صُنع للراحة", "A slow-living pick": "اختيار للحياة الهادئة"};
 Object.assign(I18N.en,{"tabMail": "Mail", "tabEmployees": "Employees", "quickMailT": "Company mail", "quickMailP": "Inbox, sent and new messages", "quickEmployeesT": "Employees", "quickEmployeesP": "Add staff logins and roles", "roleAdmin": "Admin", "roleEmployee": "Employee", "loginText": "Log in with your username and password. Employees: use the login your admin created for you.", "createText": "First visit? Create the admin login for this preview dashboard. Then add employee logins in Dashboard → Employees. Everything is saved only in this browser.", "previewNote": "<b>Preview only:</b> logins, employees and mail live in your browser (localStorage), not on a server. Your downloadable real website has the full secure dashboard.", "realSiteNote": "<b>Preview dashboard:</b> designs, products, employees and mail here are saved only in this browser. Your downloadable real website has the full secure dashboard — and it can run free (see the free launch + email guide in the download).", "freeLoginNote": "<span class=\"free-badge\">Free</span><b>Free company mail is built in.</b> The admin creates employee logins in Dashboard → Employees; each employee then signs in here with their own username and password to use Mail and Inquiries.", "mailTitle": "Company mail", "mailText": "Free built-in mail for your team — send to one employee, several, or everyone at once. New client inquiries also arrive here for the admin.", "freeMailNote": "<span class=\"free-badge\">Free</span><b>Free built-in company mail (preview).</b> Messages are saved in this browser, so try the full flow here: compose, send to all, sign out, and sign in as an employee to see it in their inbox. Sending/receiving external email (like Gmail addresses) needs the free SMTP / Zoho Mail setup in your real hosted website — the step-by-step guide is included in the download.", "mailCompose": "Compose", "mailSearchPh": "Search mail…", "mailTo": "To", "mailSubject": "Subject", "mailBody": "Message", "mailAttach": "Attachments (optional)", "mailAttachHint": "Small files (up to 1 MB each) are attached in this preview; larger files are listed by name and size only.", "mailSend": "Send", "mailCancel": "Cancel", "mailInbox": "Inbox", "mailSent": "Sent", "mailArchived": "Archived", "mailAll": "All employees / whole team", "mailYou": "you", "mailFrom": "From", "mailToLbl": "To", "mailDate": "Date", "mailReply": "Reply", "mailArchive": "Archive", "mailUnarchive": "Move to inbox", "mailMarkRead": "Mark as read", "mailMarkUnread": "Mark as unread", "mailBack": "← Back to list", "mailNoSubject": "(no subject)", "mailEmptyInboxTitle": "Your inbox is clear.", "mailEmptyInboxText": "New messages from your team will appear here.", "mailEmptySentTitle": "Nothing sent yet.", "mailEmptySentText": "Tap Compose to write to your team.", "mailEmptyArchivedTitle": "Nothing archived.", "mailEmptyArchivedText": "Archived messages will wait for you here.", "mailNoResultsTitle": "No messages match.", "mailNoResultsText": "Try a different search word.", "mailErrRecipients": "Please choose at least one recipient.", "mailErrBody": "Please write a subject or a message.", "mailSentToast": "Message sent ✦", "mailDeletedToast": "Message deleted ✦", "mailArchivedToast": "Message archived ✦", "mailUnarchivedToast": "Moved back to inbox ✦", "mailAttachNameOnly": "name & size only in preview", "mailDownload": "Download", "mailInquiryKind": "Client inquiry", "mailRe": "Re: ", "mailWrote": "wrote", "statUnreadMail": "Unread mail", "statEmployees": "Employees", "overviewEmployee": "Unread mail: {unread} · New client inquiries: {inquiries}", "empTitle": "Employees", "empText": "Create a login for each employee. Employees sign in with their own username and password and see Mail and Inquiries; admins see everything.", "freeEmpNote": "<span class=\"free-badge\">Free</span><b>Free employee accounts (preview).</b> Accounts and mail are saved in this browser for trying the system. In your real hosted website they live on your free hosting, and external email uses the free SMTP / Zoho Mail guide included in the download.", "empName": "Employee name", "empRole": "Role", "empAdd": "Add employee", "empListTitle": "Your team", "empActive": "Active", "empInactive": "Deactivated", "empMainAdmin": "Main admin", "empDeactivate": "Deactivate", "empActivate": "Activate", "empDeleteConfirm": "Tap again to delete", "empErrFill": "Please add a name, username and password.", "empErrUsername": "Username: 2–32 letters, numbers, dots, dashes or underscores — no spaces.", "empErrTaken": "That username is already taken. Choose another.", "empAddedToast": "employee login created ✦", "empDeletedToast": "Employee deleted ✦", "empDeactivatedToast": "Employee deactivated — they can no longer sign in ✦", "empActivatedToast": "Employee activated ✦", "empEmptyTitle": "No employees yet.", "empEmptyText": "Add your first employee above — they will get a welcome message in their inbox.", "errDeactivated": "This account is deactivated. Please ask your admin.", "welcomeMailSubject": "Welcome to AQIQ company mail ✦", "welcomeMailBody": "Welcome to the team!\n\nThis is your free built-in AQIQ company mail. From here you can:\n• Read messages in your Inbox\n• Compose and send to one colleague, several, or the whole team\n• Reply, search, archive and delete\n• See client design inquiries in the Inquiries tab\n\n— AQIQ", "welcomeAdminSubject": "Your free AQIQ mail + employee system is ready ✦", "welcomeAdminBody": "Welcome, admin!\n\nYour free built-in company mail is ready:\n1. Go to Dashboard → Employees and create a login for each employee.\n2. In Mail, tap Compose and send to one employee, several, or All employees / whole team.\n3. New client design inquiries arrive here in your inbox automatically.\n4. Employees sign in with their own username and password and see Mail + Inquiries; you see everything.\n\nThis preview saves everything in this browser. For the real website running free online — with external email via free SMTP / Zoho Mail — follow the free launch + email guide included in your download.\n\n— AQIQ", "inqMailSubject": "New design inquiry", "inqMailFrom": "AQIQ Website"});
 Object.assign(I18N.ar,{"tabMail": "البريد", "tabEmployees": "الموظفون", "quickMailT": "بريد الشركة", "quickMailP": "الوارد والمرسل ورسائل جديدة", "quickEmployeesT": "الموظفون", "quickEmployeesP": "أضف حسابات الفريق وأدوارهم", "roleAdmin": "مدير", "roleEmployee": "موظف", "loginText": "سجّل الدخول باسم المستخدم وكلمة المرور. للموظفين: استخدموا الحساب الذي أنشأه المدير لكم.", "createText": "زيارتك الأولى؟ أنشئ حساب المدير للوحة تحكم المعاينة هذه، ثم أضف حسابات الموظفين من لوحة التحكم ← الموظفون. كل شيء يُحفظ في هذا المتصفح فقط.", "previewNote": "<b>معاينة فقط:</b> الحسابات والموظفون والبريد محفوظة في متصفحك (localStorage) وليس على خادم. موقعك الحقيقي القابل للتنزيل يحتوي لوحة التحكم الآمنة الكاملة.", "realSiteNote": "<b>لوحة تحكم المعاينة:</b> التصاميم والمنتجات والموظفون والبريد هنا تُحفظ في هذا المتصفح فقط. موقعك الحقيقي القابل للتنزيل يحتوي لوحة التحكم الآمنة الكاملة — ويمكن تشغيله مجاناً (راجع دليل الإطلاق والبريد المجاني في التنزيل).", "freeLoginNote": "<span class=\"free-badge\">مجاني</span><b>بريد الشركة المجاني مدمج.</b> ينشئ المدير حسابات الموظفين من لوحة التحكم ← الموظفون، ثم يسجّل كل موظف الدخول هنا باسم المستخدم وكلمة المرور الخاصين به لاستخدام البريد والطلبات.", "mailTitle": "بريد الشركة", "mailText": "بريد مجاني مدمج لفريقك — أرسل لموظف واحد أو عدة موظفين أو للجميع دفعة واحدة. طلبات العملاء الجديدة تصل هنا أيضاً للمدير.", "freeMailNote": "<span class=\"free-badge\">مجاني</span><b>بريد شركة مجاني مدمج (معاينة).</b> تُحفظ الرسائل في هذا المتصفح، فجرّب العملية كاملة هنا: اكتب رسالة، أرسلها للجميع، سجّل الخروج، ثم ادخل كموظف لتراها في بريده الوارد. إرسال واستقبال البريد الخارجي (مثل عناوين Gmail) يحتاج إعداد SMTP / Zoho Mail المجاني في موقعك الحقيقي — والدليل خطوة بخطوة موجود في التنزيل.", "mailCompose": "رسالة جديدة", "mailSearchPh": "ابحث في البريد…", "mailTo": "إلى", "mailSubject": "الموضوع", "mailBody": "الرسالة", "mailAttach": "المرفقات (اختياري)", "mailAttachHint": "الملفات الصغيرة (حتى 1 ميغابايت لكل ملف) تُرفق في هذه المعاينة؛ الملفات الأكبر تُذكر بالاسم والحجم فقط.", "mailSend": "إرسال", "mailCancel": "إلغاء", "mailInbox": "الوارد", "mailSent": "المرسل", "mailArchived": "المؤرشف", "mailAll": "كل الموظفين / الفريق كاملاً", "mailYou": "أنت", "mailFrom": "من", "mailToLbl": "إلى", "mailDate": "التاريخ", "mailReply": "رد", "mailArchive": "أرشفة", "mailUnarchive": "نقل إلى الوارد", "mailMarkRead": "تعليم كمقروء", "mailMarkUnread": "تعليم كغير مقروء", "mailBack": "العودة إلى القائمة ←", "mailNoSubject": "(بدون موضوع)", "mailEmptyInboxTitle": "بريدك الوارد فارغ.", "mailEmptyInboxText": "ستظهر هنا الرسائل الجديدة من فريقك.", "mailEmptySentTitle": "لا شيء مرسل بعد.", "mailEmptySentText": "اضغط «رسالة جديدة» للكتابة لفريقك.", "mailEmptyArchivedTitle": "لا شيء مؤرشف.", "mailEmptyArchivedText": "الرسائل المؤرشفة ستنتظرك هنا.", "mailNoResultsTitle": "لا توجد رسائل مطابقة.", "mailNoResultsText": "جرّب كلمة بحث مختلفة.", "mailErrRecipients": "يرجى اختيار مستلم واحد على الأقل.", "mailErrBody": "يرجى كتابة موضوع أو رسالة.", "mailSentToast": "تم إرسال الرسالة ✦", "mailDeletedToast": "تم حذف الرسالة ✦", "mailArchivedToast": "تمت أرشفة الرسالة ✦", "mailUnarchivedToast": "أُعيدت إلى الوارد ✦", "mailAttachNameOnly": "الاسم والحجم فقط في المعاينة", "mailDownload": "تنزيل", "mailInquiryKind": "طلب عميل", "mailRe": "رد: ", "mailWrote": "كتب", "statUnreadMail": "بريد غير مقروء", "statEmployees": "الموظفون", "overviewEmployee": "بريد غير مقروء: {unread} · طلبات عملاء جديدة: {inquiries}", "empTitle": "الموظفون", "empText": "أنشئ حساباً لكل موظف. يسجّل الموظفون الدخول باسم المستخدم وكلمة المرور الخاصين بهم ويرون البريد والطلبات؛ والمدير يرى كل شيء.", "freeEmpNote": "<span class=\"free-badge\">مجاني</span><b>حسابات موظفين مجانية (معاينة).</b> تُحفظ الحسابات والبريد في هذا المتصفح لتجربة النظام. في موقعك الحقيقي تعيش على استضافتك المجانية، والبريد الخارجي يستخدم دليل SMTP / Zoho Mail المجاني الموجود في التنزيل.", "empName": "اسم الموظف", "empRole": "الدور", "empAdd": "إضافة موظف", "empListTitle": "فريقك", "empActive": "نشط", "empInactive": "معطّل", "empMainAdmin": "المدير الرئيسي", "empDeactivate": "تعطيل", "empActivate": "تفعيل", "empDeleteConfirm": "اضغط مرة أخرى للحذف", "empErrFill": "يرجى إضافة الاسم واسم المستخدم وكلمة المرور.", "empErrUsername": "اسم المستخدم: 2–32 حرفاً أو رقماً أو نقطة أو شرطة — بدون مسافات.", "empErrTaken": "اسم المستخدم هذا مستخدم من قبل. اختر اسماً آخر.", "empAddedToast": "تم إنشاء حساب الموظف ✦", "empDeletedToast": "تم حذف الموظف ✦", "empDeactivatedToast": "تم تعطيل الموظف — لن يستطيع تسجيل الدخول ✦", "empActivatedToast": "تم تفعيل الموظف ✦", "empEmptyTitle": "لا يوجد موظفون بعد.", "empEmptyText": "أضف أول موظف من الأعلى — سيصله ترحيب في بريده الوارد.", "errDeactivated": "هذا الحساب معطّل. يرجى مراجعة المدير.", "welcomeMailSubject": "أهلاً بك في بريد شركة عقيق ✦", "welcomeMailBody": "أهلاً بك في الفريق!\n\nهذا بريد شركة عقيق المجاني المدمج. من هنا يمكنك:\n• قراءة الرسائل في البريد الوارد\n• كتابة وإرسال رسالة لزميل واحد أو عدة زملاء أو الفريق كاملاً\n• الرد والبحث والأرشفة والحذف\n• رؤية طلبات تصميم العملاء في تبويب الطلبات\n\n— عقيق", "welcomeAdminSubject": "نظام بريد وموظفي عقيق المجاني جاهز ✦", "welcomeAdminBody": "أهلاً بك أيها المدير!\n\nبريد شركتك المجاني المدمج جاهز:\n1. اذهب إلى لوحة التحكم ← الموظفون وأنشئ حساباً لكل موظف.\n2. في البريد، اضغط «رسالة جديدة» وأرسل لموظف واحد أو عدة موظفين أو كل الموظفين / الفريق كاملاً.\n3. طلبات تصميم العملاء الجديدة تصل هنا إلى بريدك الوارد تلقائياً.\n4. يسجّل الموظفون الدخول بحساباتهم ويرون البريد والطلبات؛ وأنت ترى كل شيء.\n\nهذه المعاينة تحفظ كل شيء في هذا المتصفح. لتشغيل الموقع الحقيقي مجاناً على الإنترنت — مع بريد خارجي عبر SMTP / Zoho Mail المجاني — اتبع دليل الإطلاق والبريد المجاني الموجود في التنزيل.\n\n— عقيق", "inqMailSubject": "طلب تصميم جديد", "inqMailFrom": "موقع عقيق"});
+Object.assign(I18N.en,{"lgStudio": "Studio", "lgApproach": "Our Approach", "lgCraft": "Craftsmanship", "lgProcess": "Process", "lgSvc1": "Interior Design", "lgSvc2": "Bespoke Furniture", "lgSvc3": "Space Styling", "lgCustom": "Custom Space Solutions", "lgConsult": "Consultation", "lgProjects": "Projects", "lgSelected": "Selected Creations", "lgConnect": "Connect", "lgBook": "Book a Consultation", "lgHeroCardT": "Tailored design solutions for timeless spaces", "lgHeroCardP": "Explore residential spaces, private retreats, and custom-made pieces created with a balance of function, craftsmanship, and timeless aesthetics.", "lgExploreSvc": "Explore services →", "lgApproachP": "We believe the most enduring spaces are shaped through a careful balance of individuality, function, and craftsmanship. Every interior begins with understanding how people live, what they value, and how a space should feel — then translating those ideas into considered forms, materials, and details that remain meaningful long after they are created.", "lgApproachSide": "From tailored interiors to handcrafted furniture, every element is designed as part of one considered vision. Through thoughtful proportions, refined materials, and close attention to detail, we create spaces that feel distinctly personal while carrying a sense of lasting elegance.", "lgIncludes": "Includes", "lgSvc1P": "We transform spaces into personalized environments that reflect your lifestyle, preferences, and vision. From initial concepts to final execution, every element is thoughtfully considered to create spaces that feel balanced, functional, and timeless.", "lgSvc2P": "Each furniture piece is carefully crafted to complement its surroundings, combining refined materials, precise detailing, and exceptional craftsmanship to create pieces that are unique to every space.", "lgSvc3P": "We curate the finishing elements of a space through carefully selected textures, colors, and decorative details, creating a cohesive atmosphere that enhances the overall character of the interior.", "lgIncSpace": "Space Planning", "lgIncConcept": "Concept Development", "lgIncMaterial": "Material Selection", "lgIncStyling": "Interior Styling", "lgIncCustom": "Custom Furniture Design", "lgIncHand": "Handmade Production", "lgIncInstall": "Furniture Installation", "lgIncArrange": "Furniture Arrangement", "lgIncDecor": "Decorative Elements", "lgIncLight": "Lighting Selection", "lgIncFinal": "Final Styling", "lgWhat": "What We Create", "lgTailoredT": "Tailored Environments For Modern Living", "lgSpacesT": "Spaces Designed With Intention", "lgSpacesP": "From private residences to hospitality environments, we create thoughtfully considered interiors and bespoke furniture that balance timeless aesthetics, functionality, and craftsmanship.", "lgSpace1": "Private Residences", "lgSpace2": "Luxury Villas", "lgSpace3": "Hospitality", "lgSpace4": "Commercial Interiors", "lgJournal": "Studio Journal", "lgJournalT": "Stories behind our spaces, materials, and craftsmanship.", "lgJ1": "Project Reveal", "lgJ2": "Craftsmanship", "lgJ3": "Design Philosophy", "lgJ4": "Material Exploration", "lgJ5": "Behind The Process", "lgJ1P": "A look into our latest residential project, where architectural balance, handcrafted details, and carefully selected materials come together to create a warm and refined living experience.", "lgJ2P": "Exploring the process behind our bespoke pieces — from material selection and craftsmanship to the final details that make every creation unique.", "lgJ3P": "An insight into our approach to interior design, where functionality, emotion, and aesthetics are carefully balanced to create meaningful environments.", "lgJ4P": "Discover how textures, finishes, and natural elements influence the atmosphere and identity of each space we create.", "lgJ5P": "A closer look at the thoughtful process behind every project — where ideas are refined, materials are selected, and spaces come to life.", "lgJ1C": "Residential", "lgJ2C": "Furniture", "lgJ3C": "Materials", "lgJ4C": "Hospitality", "lgJ5C": "Process", "lgAllStories": "Explore All Stories", "lgWhy": "Why AQIQ", "lgWhyT": "A more personal way to create space", "lgContactK": "Contact Us", "lgCtaT": "Begin your journey with AQIQ and experience a personalized approach to interior design and handcrafted furniture.", "lgGetInTouch": "Get in Touch", "tfLgHeroCardT": "LAGO hero card — title", "tfLgApproachP": "Our Approach — large text", "tfLgTailoredT": "Tailored Environments — title", "tfLgSpacesT": "Spaces Designed — title", "tfLgJournalT": "Studio Journal — title", "tfLgWhyT": "Why AQIQ — title", "tfLgCtaT": "Consultation CTA — title"});
+Object.assign(I18N.ar,{"lgStudio": "الاستوديو", "lgApproach": "نهجنا", "lgCraft": "الحرفية", "lgProcess": "العملية", "lgSvc1": "التصميم الداخلي", "lgSvc2": "أثاث حسب الطلب", "lgSvc3": "تنسيق المساحات", "lgCustom": "حلول مساحات مخصصة", "lgConsult": "استشارة", "lgProjects": "المشاريع", "lgSelected": "أعمال مختارة", "lgConnect": "تواصل", "lgBook": "احجز استشارة", "lgHeroCardT": "حلول تصميم مصممة خصيصاً لمساحات خالدة", "lgHeroCardP": "اكتشف المساحات السكنية والملاذات الخاصة والقطع المصنوعة حسب الطلب بتوازن بين الوظيفة والحرفية والجمال الخالد.", "lgExploreSvc": "اكتشف الخدمات ←", "lgApproachP": "نؤمن بأن المساحات الأكثر بقاءً تتشكل عبر توازن دقيق بين الفردية والوظيفة والحرفية. يبدأ كل تصميم داخلي بفهم كيف يعيش الناس وما يقدّرونه وكيف يجب أن يشعروا بالمكان — ثم ترجمة تلك الأفكار إلى أشكال وخامات وتفاصيل مدروسة تبقى ذات معنى بعد إنشائها بوقت طويل.", "lgApproachSide": "من التصاميم الداخلية المصممة خصيصاً إلى الأثاث المصنوع يدوياً، يُصمم كل عنصر كجزء من رؤية واحدة مدروسة، بأبعاد متوازنة وخامات راقية واهتمام بالتفاصيل.", "lgIncludes": "يشمل", "lgSvc1P": "نحوّل المساحات إلى بيئات شخصية تعكس أسلوب حياتك وتفضيلاتك ورؤيتك، من الفكرة الأولى حتى التنفيذ النهائي.", "lgSvc2P": "تُصنع كل قطعة أثاث بعناية لتكمل محيطها، بخامات راقية وتفاصيل دقيقة وحرفية استثنائية.", "lgSvc3P": "ننسّق العناصر النهائية للمساحة عبر خامات وألوان وتفاصيل مختارة بعناية لخلق أجواء متماسكة.", "lgIncSpace": "تخطيط المساحات", "lgIncConcept": "تطوير الفكرة", "lgIncMaterial": "اختيار الخامات", "lgIncStyling": "التنسيق الداخلي", "lgIncCustom": "تصميم أثاث مخصص", "lgIncHand": "إنتاج يدوي", "lgIncInstall": "تركيب الأثاث", "lgIncArrange": "ترتيب الأثاث", "lgIncDecor": "عناصر ديكورية", "lgIncLight": "اختيار الإضاءة", "lgIncFinal": "اللمسات النهائية", "lgWhat": "ماذا نصنع", "lgTailoredT": "بيئات مصممة خصيصاً لحياة عصرية", "lgSpacesT": "مساحات مصممة بقصد", "lgSpacesP": "من المساكن الخاصة إلى بيئات الضيافة، نصنع تصاميم داخلية وأثاثاً حسب الطلب يوازن بين الجمال الخالد والوظيفة والحرفية.", "lgSpace1": "مساكن خاصة", "lgSpace2": "فلل فاخرة", "lgSpace3": "ضيافة", "lgSpace4": "مساحات تجارية", "lgJournal": "يوميات الاستوديو", "lgJournalT": "قصص خلف مساحاتنا وخاماتنا وحرفيتنا.", "lgJ1": "كشف مشروع", "lgJ2": "الحرفية", "lgJ3": "فلسفة التصميم", "lgJ4": "استكشاف الخامات", "lgJ5": "خلف العملية", "lgJ1P": "نظرة على أحدث مشاريعنا السكنية حيث يجتمع التوازن المعماري والتفاصيل اليدوية والخامات المختارة بعناية.", "lgJ2P": "استكشاف عملية صنع قطعنا المصممة حسب الطلب — من اختيار الخامات حتى اللمسات الأخيرة.", "lgJ3P": "نظرة على نهجنا في التصميم الداخلي حيث تتوازن الوظيفة والمشاعر والجمال.", "lgJ4P": "اكتشف كيف تؤثر الخامات والتشطيبات والعناصر الطبيعية في أجواء كل مساحة نصنعها.", "lgJ5P": "نظرة أقرب على العملية المدروسة خلف كل مشروع — حيث تُصقل الأفكار وتُختار الخامات وتنبض المساحات بالحياة.", "lgJ1C": "سكني", "lgJ2C": "أثاث", "lgJ3C": "خامات", "lgJ4C": "ضيافة", "lgJ5C": "عملية", "lgAllStories": "اكتشف كل القصص", "lgWhy": "لماذا عقيق", "lgWhyT": "طريقة أكثر شخصية لصنع المساحة", "lgContactK": "تواصل معنا", "lgCtaT": "ابدأ رحلتك مع عقيق وجرّب نهجاً شخصياً في التصميم الداخلي والأثاث المصنوع يدوياً.", "lgGetInTouch": "تواصل معنا", "tfLgHeroCardT": "بطاقة البطل — العنوان", "tfLgApproachP": "نهجنا — النص الكبير", "tfLgTailoredT": "البيئات المصممة — العنوان", "tfLgSpacesT": "المساحات المصممة — العنوان", "tfLgJournalT": "يوميات الاستوديو — العنوان", "tfLgWhyT": "لماذا عقيق — العنوان", "tfLgCtaT": "دعوة الاستشارة — العنوان"});
 var SITE_TEXT={en:{},ar:{}};
 try{var _st=JSON.parse(localStorage.getItem("aqiq-site-text-v1")||"null");if(_st&&_st.en&&_st.ar)SITE_TEXT=_st;}catch(e){}
 /* Design migration: old saved hero text must not restore the old homepage */
@@ -493,9 +497,9 @@ aqiqEl("closeModal").addEventListener("click",closeModal);
 modal.addEventListener("click",function(e){if(e.target===modal)closeModal();});
 aqiqEl("mAdd").addEventListener("click",function(){if(modalId){closeModal();addToBag(modalId,true);}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!viewerOverlay.classList.contains("open")){closeModal();closeDrawer();}});
-aqiqEl("newsForm").addEventListener("submit",function(e){e.preventDefault();var em=aqiqEl("newsEmail"),err=aqiqEl("newsErr");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err.textContent=t("newsInvalid");em.setAttribute("aria-invalid","true");em.focus();return;}err.textContent="";em.removeAttribute("aria-invalid");this.hidden=true;aqiqEl("newsOk").hidden=false;toast(t("newsToast"));});
-function buildMarquee(){var words=t("marquee");var seq=words.map(function(w){return "<span>"+esc(w)+"<i>✦</i></span>";}).join("");
-aqiqEl("marquee").innerHTML=seq+seq;}
+var _nf=aqiqEl("newsForm");if(_nf)_nf.addEventListener("submit",function(e){e.preventDefault();var em=aqiqEl("newsEmail"),err=aqiqEl("newsErr");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err.textContent=t("newsInvalid");em.setAttribute("aria-invalid","true");em.focus();return;}err.textContent="";em.removeAttribute("aria-invalid");this.hidden=true;aqiqEl("newsOk").hidden=false;toast(t("newsToast"));});
+function buildMarquee(){var _m=aqiqEl("marquee");if(!_m)return;var words=t("marquee");var seq=words.map(function(w){return "<span>"+esc(w)+"<i>✦</i></span>";}).join("");
+_m.innerHTML=seq+seq;}
 buildMarquee();
 
 
@@ -578,8 +582,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261224-4")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261224-4");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261225-2")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261225-2");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -1176,6 +1180,7 @@ function renderDesigns(){
     '<div class="foot"><button class="add-btn" type="button" data-design-open="'+esc(d.id)+'">'+esc(t("viewRenders"))+'</button>'+(hasModel3d(d)?'<button class="view3d-btn" type="button" data-view3d-design="'+esc(d.id)+'">'+esc(t("view3d"))+'</button>':'')+'</div></div></article>';
   }).join("");
   if(typeof observeReveals==="function")observeReveals(grid);
+ if(typeof renderFullCatalog==="function")renderFullCatalog();
 }
 document.addEventListener("click",function(e){
   var c=e.target.closest?e.target.closest("[data-design-filter]"):null;if(!c)return;
@@ -2029,7 +2034,7 @@ function applyLang(lang,persist){
   applyTheme(THEME,false);
   if(typeof updateSlideCaption==="function")updateSlideCaption();
   buildMarquee();renderFilterTabs();populateCategorySelects();renderCategoryManager();renderOffers();renderReviews();renderOfferAdmin();renderReviewAdmin();renderFaqs();renderFaqAdmin();renderTourAdmin();if(!DASH_PAGE)buildHeroTour();renderGrid();renderCart();
-  renderDesigns();renderPortfolio();renderPortfolioAdmin();renderAbout();renderAboutAdmin();if(pfDetail)renderPfDetail();renderInquiries();applyContact();
+  renderDesigns();renderCatalog();renderCatalogAdmin();if(catDetail)renderCatDetail();renderPortfolio();renderPortfolioAdmin();renderAbout();renderAboutAdmin();if(pfDetail)renderPfDetail();renderInquiries();applyContact();
   refreshViewerLang();renderPendingModel("design");renderPendingModel("product");
   if(lbDesign)renderLightbox();
   updateDesignFormMode();
@@ -2322,9 +2327,9 @@ function applyPermissions(){
   updateMailBadge();
   if(me&&DASH_ADMIN_ONLY[dashRoute]&&!admin)switchDashTab("home",{replace:true});
 }
-var DASH_ADMIN_ONLY={tour:1,main:1,portfolio:1,about:1,employees:1,content:1,categories:1,offers:1,reviews:1,faq:1,docs:1};
-var DASH_SECTIONS={tour:"tabTour",main:"tabMain",portfolio:"tabPortfolio",about:"tabAbout",categories:"tabCategories",offers:"tabOffers",reviews:"tabReviews",faq:"tabFaq",docs:"tabDocs",inquiries:"tabInquiries",mail:"tabMail",employees:"tabEmployees",content:"tabContent"};
-var DASH_PANELS={tour:"dashTourPanel",main:"dashMainPanel",portfolio:"dashPortfolioPanel",about:"dashAboutPanel",categories:"dashCategoriesPanel",offers:"dashOffersPanel",reviews:"dashReviewsPanel",faq:"dashFaqPanel",docs:"dashDocsPanel",inquiries:"dashInqPanel",mail:"dashMailPanel",employees:"dashEmployeesPanel",content:"dashContentPanel"};
+var DASH_ADMIN_ONLY={tour:1,main:1,catalog:1,portfolio:1,about:1,employees:1,content:1,categories:1,offers:1,reviews:1,faq:1,docs:1};
+var DASH_SECTIONS={tour:"tabTour",main:"tabMain",catalog:"tabCatalog",portfolio:"tabPortfolio",about:"tabAbout",categories:"tabCategories",offers:"tabOffers",reviews:"tabReviews",faq:"tabFaq",docs:"tabDocs",inquiries:"tabInquiries",mail:"tabMail",employees:"tabEmployees",content:"tabContent"};
+var DASH_PANELS={tour:"dashTourPanel",main:"dashMainPanel",catalog:"dashCatalogPanel",portfolio:"dashPortfolioPanel",about:"dashAboutPanel",categories:"dashCategoriesPanel",offers:"dashOffersPanel",reviews:"dashReviewsPanel",faq:"dashFaqPanel",docs:"dashDocsPanel",inquiries:"dashInqPanel",mail:"dashMailPanel",employees:"dashEmployeesPanel",content:"dashContentPanel"};
 var dashRoute="home";
 function syncDashCardBadges(){
   [["revBadge","cardRevBadge"],["inqBadge","cardInqBadge"],["mailBadge","cardMailBadge"],["revBadge","sideRevBadge"],["inqBadge","sideInqBadge"],["mailBadge","sideMailBadge"]].forEach(function(pair){
@@ -2370,6 +2375,7 @@ function switchDashTab(which,opts){
   if(which==="home"){renderDashboardStats();syncDashCardBadges();return;}
   if(which==="content"){renderSiteTextFields();fillContactForm();}
   if(which==="tour")renderTourAdmin();
+  if(which==="catalog")renderCatalogAdmin();
   if(which==="portfolio")renderPortfolioAdmin();
   if(which==="about")renderAboutAdmin();
   if(which==="categories")renderCategoryManager();
@@ -2592,7 +2598,7 @@ aqiqEl("closeDash").addEventListener("click",closeDashboard);
 dashOverlay.addEventListener("click",function(e){if(!DASH_PAGE&&e.target===dashOverlay)closeDashboard();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!DASH_PAGE&&!aqiqEl("lightbox").classList.contains("open")&&!viewerOverlay.classList.contains("open"))closeDashboard();});
 aqiqEl("viewShopBtn").addEventListener("click",function(){if(DASH_PAGE){goShop("#collection");return;}closeDashboard();aqiqEl("collection").scrollIntoView({behavior:"smooth"});});
-aqiqEl("viewGalleryBtn").addEventListener("click",function(){if(DASH_PAGE){goShop("#designs");return;}closeDashboard();aqiqEl("designs").scrollIntoView({behavior:"smooth"});});
+aqiqEl("viewGalleryBtn").addEventListener("click",function(){if(DASH_PAGE){goShop("#catalog");return;}closeDashboard();aqiqEl("catalog").scrollIntoView({behavior:"smooth"});});
 aqiqEl("createForm").addEventListener("submit",function(e){e.preventDefault();
   var u=aqiqEl("createUser").value.trim(),p1=aqiqEl("createPass").value,p2=aqiqEl("createPass2").value,err=aqiqEl("createErr");
   if(!u||!p1||!p2){err.textContent=t("errFill");return;}
@@ -2662,7 +2668,7 @@ function renderDashboardStats(){
 }
 function renderDashboard(){
   applyPermissions();
-  renderDashboardStats();renderPortfolioAdmin();renderInquiries();renderMail();populateCategorySelects();renderCategoryManager();renderOfferAdmin();renderReviewAdmin();
+  renderDashboardStats();renderCatalogAdmin();renderPortfolioAdmin();renderInquiries();renderMail();populateCategorySelects();renderCategoryManager();renderOfferAdmin();renderReviewAdmin();
   if(isAdminUser()){renderDesignList();renderEmployees();}else{return;}
   aqiqEl("dashList").innerHTML=!PRODUCTS.length?'<div class="empty"><span class="empty-ic" aria-hidden="true">✦</span><span class="serif">'+esc(t("emptyTitle"))+'</span>'+esc(t("addProductText"))+'</div>':PRODUCTS.map(function(p){
     return '<div class="dash-row'+(p.hidden?" is-hidden":"")+'">'+
@@ -2727,14 +2733,14 @@ Object.assign(I18N.ar,{"pfKeyFeatures":"الميزات الرئيسية","pfChal
 var DEFAULT_PORTFOLIO=[{"id": "portfolio-snap-fitness", "title": "Snap Fitness 24/7", "titleAr": "سناب فيتنس 24/7", "client": "SNAP FITNESS", "label": "SNAP FITNESS", "color": "#ecab13", "category": "Commercial", "location": "", "size": "1200 SQM", "year": "", "description": "Commercial gym fit-out with modern equipment and premium finishes", "descAr": "تجهيز صالة رياضية تجارية بمعدات عصرية وتشطيبات فاخرة", "longDescription": "A comprehensive gym fit-out project featuring state-of-the-art fitness equipment, premium finishes, and optimized space planning for member flow and experience.", "features": ["Modern equipment layout and installation", "Premium flooring solutions for different workout areas", "Custom locker rooms and shower facilities", "Reception and lounge area with contemporary design", "Lighting design optimized for different zones"], "challenge": "Creating a space that accommodates diverse workout activities while maintaining a cohesive design aesthetic.", "solution": "Implemented zoning strategy with distinct areas for cardio, strength training, and group classes, connected by a unifying design language.", "showcaseTitle": "Snap Fitness Transformation", "showcaseText": "From empty space to state-of-the-art fitness facility in just 8 weeks", "images": [], "hidden": false}, {"id": "portfolio-tunelife", "title": "TuneLife Studio", "titleAr": "استوديو تيون لايف", "client": "TUNELIFE", "label": "TUNELIFE", "color": "#3b82f6", "category": "Commercial", "location": "", "size": "450 SQM", "year": "", "description": "Modern recording studio with acoustic optimization and creative design", "descAr": "استوديو تسجيل عصري بمعالجة صوتية محسّنة وتصميم إبداعي", "longDescription": "A professional recording studio designed with acoustic precision and creative inspiration in mind, featuring both recording and production spaces.", "features": ["Acoustic treatment for optimal sound quality", "Professional recording booths and control rooms", "Creative lounge area for artists", "Custom-built equipment racks and furniture", "Specialized lighting for different moods and functions"], "challenge": "Balancing acoustic requirements with aesthetic appeal and creative atmosphere.", "solution": "Integrated acoustic panels into the design as feature elements, using materials and colors that enhance both sound quality and visual appeal.", "showcaseTitle": "TuneLife Studio", "showcaseText": "Acoustically optimized recording studio with creative design elements", "images": [], "hidden": false}, {"id": "portfolio-moroccan-spa", "title": "Moroccan Spa", "titleAr": "السبا المغربي", "client": "MOROCCAN SPA", "label": "MOROCCAN SPA", "color": "#a855f7", "category": "Hospitality", "location": "", "size": "400 SQM", "year": "", "description": "Luxury spa with authentic Moroccan design elements and relaxing ambiance", "descAr": "سبا فاخر بعناصر تصميم مغربية أصيلة وأجواء مريحة", "longDescription": "A luxury spa experience featuring authentic Moroccan design elements, creating a tranquil oasis for relaxation and rejuvenation.", "features": ["Traditional Moroccan zellige tile work", "Custom-made hammam facilities", "Relaxation areas with authentic decor", "Treatment rooms with specialized lighting", "Reception area with intricate woodwork"], "challenge": "Incorporating authentic Moroccan design elements while meeting modern spa functionality requirements.", "solution": "Collaborated with Moroccan artisans for authentic elements while integrating modern spa technology and amenities seamlessly.", "showcaseTitle": "Moroccan Spa", "showcaseText": "Authentic Moroccan design creating a tranquil oasis for relaxation", "images": [], "hidden": false}, {"id": "portfolio-duplex", "title": "Duplex Apartment", "titleAr": "شقة دوبلكس", "client": "DUPLEX", "label": "DUPLEX", "color": "#22c55e", "category": "Residential", "location": "", "size": "370 SQM", "year": "", "description": "Luxurious duplex apartment with modern design and premium finishes", "descAr": "شقة دوبلكس فاخرة بتصميم عصري وتشطيبات راقية", "longDescription": "A luxurious duplex apartment transformation featuring modern design, premium materials, and intelligent space utilization across two levels.", "features": ["Open-plan living area with double-height ceiling", "Custom kitchen with premium appliances", "Master suite with walk-in closet and ensuite", "Home office with built-in shelving", "Terrace with outdoor living space"], "challenge": "Creating visual continuity between the two levels while maintaining distinct functional zones.", "solution": "Used a consistent material palette throughout with feature elements that draw the eye vertically, creating connection between floors.", "showcaseTitle": "Duplex Apartment", "showcaseText": "Luxurious living space with modern design and premium finishes", "images": [], "hidden": false}, {"id": "portfolio-modern-apartment", "title": "Modern Apartment", "titleAr": "شقة عصرية", "client": "APARTMENT", "label": "APARTMENT", "color": "#eab308", "category": "Residential", "location": "", "size": "250 SQM", "year": "", "description": "Contemporary apartment design with smart space utilization", "descAr": "تصميم شقة معاصرة باستغلال ذكي للمساحة", "longDescription": "A contemporary apartment design focusing on clean lines, smart storage solutions, and a neutral color palette with strategic accent elements.", "features": ["Custom built-in storage throughout", "Open kitchen-living area", "Multi-functional furniture pieces", "Smart home integration", "Balcony with seamless indoor-outdoor connection"], "challenge": "Maximizing functionality in a compact space without compromising on aesthetic appeal.", "solution": "Implemented custom multi-functional furniture and strategic storage solutions that maintain clean lines and open feel.", "showcaseTitle": "Modern Apartment", "showcaseText": "Smart space utilization in a contemporary apartment design", "images": [], "hidden": false}, {"id": "portfolio-johnson-controls", "title": "Johnson Controls Office", "titleAr": "مكتب جونسون كنترولز", "client": "JOHNSON CONTROLS", "label": "JOHNSON CONTROLS", "color": "#ef4444", "category": "Office", "location": "", "size": "400 SQM", "year": "", "description": "Professional office space with ergonomic furniture and modern design", "descAr": "مساحة مكتبية احترافية بأثاث مريح وتصميم عصري", "longDescription": "A professional office space designed for productivity and collaboration, featuring ergonomic furniture, modern technology integration, and brand-aligned design.", "features": ["Open-plan workspace with collaborative zones", "Private offices and meeting rooms", "Reception area with brand elements", "Breakout spaces for informal meetings", "Technology-integrated presentation areas"], "challenge": "Balancing open collaborative spaces with areas for focused work and private meetings.", "solution": "Created a zoning strategy with clear transitions between collaborative, focused, and private work areas while maintaining design consistency.", "showcaseTitle": "Johnson Controls Office", "showcaseText": "Professional workspace with ergonomic furniture and modern design", "images": [], "hidden": false}];
 var PORTFOLIO=JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO));
 (function(){try{var arr=JSON.parse(localStorage.getItem("aqiq-portfolio-v1")||"null");if(Array.isArray(arr)&&arr.every(function(p){return p&&p.id&&p.title&&Array.isArray(p.images);}))PORTFOLIO=arr;
-if(localStorage.getItem("aqiq-portfolio-version")!=="20261224-4-exact"){var oldDesc={"portfolio-snap-fitness":"Commercial gym fit-out with modern equipment and premium finishes. From empty space to state-of-the-art fitness facility in just 8 weeks."};
+if(localStorage.getItem("aqiq-portfolio-version")!=="20261224-6-exact"){var oldDesc={"portfolio-snap-fitness":"Commercial gym fit-out with modern equipment and premium finishes. From empty space to state-of-the-art fitness facility in just 8 weeks."};
 PORTFOLIO.forEach(function(p){var d=null;DEFAULT_PORTFOLIO.forEach(function(x){if(x.id===p.id)d=x;});if(!d)return;
 ["label","color","longDescription","features","challenge","solution","showcaseTitle","showcaseText"].forEach(function(k){if(p[k]==null||p[k]==="")p[k]=JSON.parse(JSON.stringify(d[k]));});
 if(oldDesc[p.id]&&p.description===oldDesc[p.id])p.description=d.description;
 if(p.description===d.description+".")p.description=d.description;
 if(p.location==="Saudi Arabia")p.location="";
 if(p.images.length&&p.images.every(function(s){return String(s).indexOf("assets/portfolio/")===0;}))p.images=[];});
-localStorage.setItem("aqiq-portfolio-version","20261224-4-exact");try{localStorage.setItem("aqiq-portfolio-v1",JSON.stringify(PORTFOLIO));}catch(e){}}}catch(e){}})();
+localStorage.setItem("aqiq-portfolio-version","20261224-6-exact");try{localStorage.setItem("aqiq-portfolio-v1",JSON.stringify(PORTFOLIO));}catch(e){}}}catch(e){}})();
 function savePortfolio(){try{localStorage.setItem("aqiq-portfolio-v1",JSON.stringify(PORTFOLIO));return true;}catch(e){return false;}}
 function portfolioById(id){for(var i=0;i<PORTFOLIO.length;i++)if(PORTFOLIO[i].id===id)return PORTFOLIO[i];return null;}
 function pfSrc(src){return window.__aqiqPortfolioSrc?window.__aqiqPortfolioSrc(src):importedSrc(src);}
@@ -2760,6 +2766,7 @@ function renderPortfolio(){
     '<div class="pf-card-foot"><span>'+esc([p.location,p.year].filter(Boolean).join(" · "))+'</span><button class="add-btn" type="button" data-portfolio-open="'+esc(p.id)+'">'+esc(t("viewProject"))+'</button></div></div></article>';
   }).join("");
   if(typeof observeReveals==="function")observeReveals(grid);
+  if(typeof renderPfStage==="function")renderPfStage(false);
 }
 function renderPfDetail(){
   if(!pfDetail)return;var p=pfDetail;
@@ -2797,6 +2804,92 @@ document.addEventListener("click",function(e){
  if(start)start.addEventListener("click",closePortfolio);
  if(ov)ov.addEventListener("click",function(e){if(e.target===ov)closePortfolio();});
  document.addEventListener("keydown",function(e){if(!pfDetail)return;if(e.key==="Escape")closePortfolio();if(e.key==="ArrowLeft"){pfIndex--;renderPfDetail();}if(e.key==="ArrowRight"){pfIndex++;renderPfDetail();}});
+})();
+/* ---------- Portfolio cinematic stage (reference-video presentation) ---------- */
+var PF_STAGE_FALLBACK={"portfolio-snap-fitness":"assets/imported/project-snap-fitness-gym.jpg","portfolio-tunelife":"assets/imported/project-tunelife-studio.jpg","portfolio-moroccan-spa":"i6","portfolio-duplex":"assets/imported/project-luxury-duplex-apartment.jpg","portfolio-modern-apartment":"i3","portfolio-johnson-controls":"assets/imported/project-modern-office-space.jpg"};
+var pfStageIdx=0,pfStagePlaying=false,pfStageTimer=null,pfStageVisible=false,pfStageHotspot=-1;
+function pfStageList(){return PORTFOLIO.filter(function(p){return !p.hidden;});}
+function pfStageProject(){var l=pfStageList();if(!l.length)return null;pfStageIdx=((pfStageIdx%l.length)+l.length)%l.length;return l[pfStageIdx];}
+function pfStageImgSrc(p){if(p.images&&p.images.length)return pfSrc(p.images[0]);var f=PF_STAGE_FALLBACK[p.id];if(f)return catImgSrc(f);return window.__AQIQ_ASSETS.i3;}
+function renderPfStage(animate){
+ var stage=document.getElementById("pfStageTour");if(!stage)return;
+ var list=pfStageList(),p=pfStageProject();
+ if(!p){stage.hidden=true;return;}
+ stage.hidden=false;
+ var img=document.getElementById("pfStageImg");
+ var src=pfStageImgSrc(p);
+ if(img.getAttribute("src")!==src){img.src=src;}
+ img.alt=pfTitle(p);
+ img.classList.remove("pf-camera");void img.offsetWidth;
+ if(!REDUCED)img.classList.add("pf-camera");
+ document.getElementById("pfStageNo").textContent=String(pfStageIdx+1).padStart(2,"0")+" / "+String(list.length).padStart(2,"0");
+ document.getElementById("pfStageCat").textContent=pfCat(p.category);
+ document.getElementById("pfStageSize").textContent=p.size||"";
+ document.getElementById("pfStageTitle").textContent=pfTitle(p);
+ document.getElementById("pfStageDesc").textContent=pfDesc(p);
+ var tabs=document.getElementById("pfStageTabs");
+ tabs.innerHTML=list.map(function(x,i){return '<button class="tour-tab'+(i===pfStageIdx?" active":"")+'" type="button" role="tab" aria-selected="'+(i===pfStageIdx)+'" data-pf-stage-tab="'+i+'">'+esc(pfTitle(x))+'</button>';}).join("");
+ var active=tabs.querySelector(".tour-tab.active");
+ if(active)active.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"nearest",inline:"center"});
+ var spots=[{x:34,y:58},{x:58,y:42},{x:76,y:64}];
+ var feats=(p.features||[]).slice(0,3);
+ document.getElementById("pfStageHotspots").innerHTML=feats.map(function(f,i){
+  return '<button class="about-hotspot pf-hotspot'+(i===pfStageHotspot?" active":"")+'" type="button" data-pf-hotspot="'+i+'" style="left:'+spots[i].x+'%;top:'+spots[i].y+'%" aria-label="'+esc(f)+'"><span></span></button>';
+ }).join("");
+ var popup=document.getElementById("pfStagePopup");
+ if(pfStageHotspot>-1&&feats[pfStageHotspot]){
+  popup.hidden=false;
+  document.getElementById("pfStagePopupTitle").textContent=pfTitle(p);
+  document.getElementById("pfStagePopupText").textContent=feats[pfStageHotspot];
+ }else popup.hidden=true;
+ var play=document.getElementById("pfPlayAll");
+ if(play)play.textContent=pfStagePlaying?t("pauseAll"):t("playAll");
+ var bar=document.getElementById("pfStageProgressBar");
+ if(bar){bar.style.transition="none";bar.style.width="0%";void bar.offsetWidth;
+  if(pfStagePlaying&&!REDUCED){bar.style.transition="width 5.2s linear";bar.style.width="100%";}}
+}
+function pfStageGo(i){pfStageIdx=i;pfStageHotspot=-1;renderPfStage(true);pfStageRestart();}
+function pfStageRestart(){
+ clearInterval(pfStageTimer);pfStageTimer=null;
+ if(pfStagePlaying&&pfStageVisible&&!REDUCED){
+  pfStageTimer=setInterval(function(){pfStageIdx++;pfStageHotspot=-1;renderPfStage(true);},5200);
+ }
+}
+function pfStageSetPlaying(on){pfStagePlaying=!!on&&!REDUCED;renderPfStage(false);pfStageRestart();}
+document.addEventListener("click",function(e){
+ var tab=e.target.closest?e.target.closest("[data-pf-stage-tab]"):null;
+ if(tab){pfStageGo(+tab.dataset.pfStageTab);return;}
+ var hs=e.target.closest?e.target.closest("[data-pf-hotspot]"):null;
+ if(hs){var i=+hs.dataset.pfHotspot;pfStageHotspot=(pfStageHotspot===i?-1:i);if(pfStageHotspot>-1)pfStageSetPlaying(false);else renderPfStage(false);return;}
+});
+(function(){
+ var play=document.getElementById("pfPlayAll");
+ if(play)play.addEventListener("click",function(){pfStageSetPlaying(!pfStagePlaying);});
+ var prev=document.getElementById("pfStagePrev"),next=document.getElementById("pfStageNext"),open=document.getElementById("pfStageOpen"),close=document.getElementById("pfStagePopupClose");
+ if(prev)prev.addEventListener("click",function(){pfStageGo(pfStageIdx-1);});
+ if(next)next.addEventListener("click",function(){pfStageGo(pfStageIdx+1);});
+ if(open)open.addEventListener("click",function(){var p=pfStageProject();if(p){pfStageSetPlaying(false);openPortfolio(p.id);}});
+ if(close)close.addEventListener("click",function(){pfStageHotspot=-1;renderPfStage(false);});
+ var stage=document.getElementById("pfStageTour");
+ if(stage&&"IntersectionObserver" in window){
+  new IntersectionObserver(function(entries){
+   entries.forEach(function(en){
+    var was=pfStageVisible;pfStageVisible=en.isIntersecting;
+    if(pfStageVisible&&!was&&!REDUCED){pfStagePlaying=true;renderPfStage(true);}
+    pfStageRestart();
+   });
+  },{threshold:.35}).observe(stage);
+  /* mouse tilt like the reference camera */
+  var tilt=document.getElementById("pfStageTilt");
+  if(tilt&&!REDUCED){
+   stage.addEventListener("pointermove",function(ev){
+    var r=stage.getBoundingClientRect();
+    var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+    tilt.style.transform="perspective(1400px) rotateY("+(x*2.4).toFixed(2)+"deg) rotateX("+(-y*2.4).toFixed(2)+"deg)";
+   });
+   stage.addEventListener("pointerleave",function(){tilt.style.transform="";});
+  }
+ }
 })();
 /* Dashboard portfolio manager */
 function renderPfThumbs(){var box=document.getElementById("pfFormThumbs");if(!box)return;box.innerHTML=pfPendingImages.map(function(src,i){return '<span class="up-thumb"><img src="'+esc(pfSrc(src))+'" alt=""><button type="button" data-pf-thumb-remove="'+i+'" aria-label="'+esc(t("removeImage"))+'">✕</button></span>';}).join("");}
@@ -2861,6 +2954,399 @@ function refreshPortfolio(){savePortfolio();renderPortfolio();renderPortfolioAdm
  });
 })();
 renderPortfolio();renderPortfolioAdmin();
+
+
+
+/* ---------- Showroom Catalog (RoomSketch-style design boards) ---------- */
+Object.assign(I18N.en,{"navCatalog":"Catalog","tabCatalog":"Catalog","secDescCatalog":"Showroom design boards, styles, before/after and shop-the-look","catalogEyebrow":"Showroom Catalog","catalogTitle":"Design boards,<br><em>shop the look</em>","catalogText":"Explore styled room boards by style — slide before & after, check the floor plan, and shop every piece in the look with SAR prices.","catalogStyle":"Style","catalogAllStyles":"All Styles","catalogSaved":"Saved","catalogBoards":"boards","catalogNoBoards":"No boards in this style yet.","catalogViewBoard":"View board","catalogBefore":"Before","catalogAfter":"After","catalogFloorPlan":"Floor plan","catalogShopLook":"Shop the look","catalogLookTotal":"Complete look","catalogAddAll":"Add all to Bag","catalogWhatsLook":"Order look via WhatsApp","catalogSaveBoard":"♥ Save board","catalogSavedBoard":"♥ Saved","catalogShare":"Share","catalogDownload":"Download summary","catalogLinkCopied":"Board link copied ✦","catalogBoardSaved":"Board saved ♥","catalogBoardUnsaved":"Board removed from saved","catalogAddedAll":"Complete look added to bag ✦","catalogManage":"Showroom catalog boards","catalogManageText":"Add, edit, reorder, publish, hide or delete catalog design boards. Write English — Arabic auto-translates on save if left empty.","catalogTitleField":"Board title (English) *","catalogTitleAr":"Board title (Arabic, auto)","catalogStyleField":"Style","catalogRoomField":"Room","catalogDescField":"Description (English)","catalogDescAr":"Description (Arabic, auto)","catalogAfterImage":"After / furnished image","catalogChooseAfter":"Tap to upload after image","catalogImageHint":"JPG, PNG or WebP — resized automatically.","catalogBeforeImage":"Before / empty image (optional)","catalogChooseBefore":"Tap to upload before image","catalogBeforeHint":"Leave empty to show a plain version of the after image.","catalogProductsField":"Shop-the-look products","catalogPinsField":"Floor plan pins — one per line: product-id | x% | y%","catalogSave":"Save board","catalogRestore":"Restore showroom catalog","catalogErr":"Please add a board title.","catalogSavedToast":"Catalog board saved ✦","catalogDeleted":"Catalog board deleted","styleModern":"Modern","styleScandinavian":"Scandinavian","styleBoho":"Boho","styleJapandi":"Japandi","styleNeoClassic":"Neo-Classic","styleLuxury":"Luxury"});
+Object.assign(I18N.ar,{"navCatalog":"الكتالوج","tabCatalog":"الكتالوج","secDescCatalog":"لوحات تصميم صالة العرض والأنماط وقبل/بعد وتسوّق الإطلالة","catalogEyebrow":"كتالوج صالة العرض","catalogTitle":"لوحات تصميم،<br><em>تسوّق الإطلالة</em>","catalogText":"استكشف لوحات غرف مصممة حسب النمط — حرّك منزلق قبل وبعد، واطّلع على مخطط الأرضية، وتسوّق كل قطعة في الإطلالة بأسعار الريال السعودي.","catalogStyle":"النمط","catalogAllStyles":"كل الأنماط","catalogSaved":"المحفوظة","catalogBoards":"لوحة","catalogNoBoards":"لا توجد لوحات في هذا النمط بعد.","catalogViewBoard":"عرض اللوحة","catalogBefore":"قبل","catalogAfter":"بعد","catalogFloorPlan":"مخطط الأرضية","catalogShopLook":"تسوّق الإطلالة","catalogLookTotal":"الإطلالة الكاملة","catalogAddAll":"أضف الكل إلى الحقيبة","catalogWhatsLook":"اطلب الإطلالة عبر واتساب","catalogSaveBoard":"♥ حفظ اللوحة","catalogSavedBoard":"♥ محفوظة","catalogShare":"مشاركة","catalogDownload":"تنزيل الملخص","catalogLinkCopied":"تم نسخ رابط اللوحة ✦","catalogBoardSaved":"تم حفظ اللوحة ♥","catalogBoardUnsaved":"أُزيلت اللوحة من المحفوظة","catalogAddedAll":"أُضيفت الإطلالة الكاملة إلى الحقيبة ✦","catalogManage":"لوحات كتالوج صالة العرض","catalogManageText":"أضف أو عدّل أو أعد ترتيب أو انشر أو أخفِ أو احذف لوحات تصميم الكتالوج. اكتب بالإنجليزية — تُترجم العربية تلقائياً عند الحفظ إذا تُركت فارغة.","catalogTitleField":"عنوان اللوحة (إنجليزي) *","catalogTitleAr":"عنوان اللوحة (عربي، تلقائي)","catalogStyleField":"النمط","catalogRoomField":"الغرفة","catalogDescField":"الوصف (إنجليزي)","catalogDescAr":"الوصف (عربي، تلقائي)","catalogAfterImage":"صورة بعد / المفروشة","catalogChooseAfter":"اضغط لرفع صورة بعد","catalogImageHint":"JPG أو PNG أو WebP — يُعاد تحجيمها تلقائياً.","catalogBeforeImage":"صورة قبل / الفارغة (اختياري)","catalogChooseBefore":"اضغط لرفع صورة قبل","catalogBeforeHint":"اتركها فارغة لعرض نسخة بسيطة من صورة بعد.","catalogProductsField":"منتجات تسوّق الإطلالة","catalogPinsField":"دبابيس مخطط الأرضية — سطر لكل دبوس: product-id | x% | y%","catalogSave":"حفظ اللوحة","catalogRestore":"استعادة كتالوج صالة العرض","catalogErr":"يرجى إضافة عنوان للوحة.","catalogSavedToast":"تم حفظ لوحة الكتالوج ✦","catalogDeleted":"تم حذف لوحة الكتالوج","styleModern":"عصري","styleScandinavian":"إسكندنافي","styleBoho":"بوهيمي","styleJapandi":"جاباندي","styleNeoClassic":"نيو كلاسيك","styleLuxury":"فاخر"});
+var CATALOG_STYLES=["Modern","Scandinavian","Boho","Japandi","Neo-Classic","Luxury"];
+var DEFAULT_CATALOG=[
+ {id:"catalog-modern-living",title:"Modern Living Room",titleAr:"غرفة معيشة عصرية",style:"Modern",room:"Living Room",roomAr:"غرفة المعيشة",description:"Charcoal and brushed gold — modular seating composed for long Saudi evenings, with a sculpted chaise by the glass.",descAr:"فحمي وذهبي مصقول — مقاعد معيارية مصممة لأمسيات سعودية طويلة، مع كرسي استرخاء منحوت بجانب الزجاج.",image:"i3",beforeImage:"",products:["modular-sofa-set","chaise-lounge-sofa","sideboard-buffet-cabinet","modular-bookshelf"],pins:[{productId:"modular-sofa-set",x:32,y:48},{productId:"chaise-lounge-sofa",x:72,y:38},{productId:"sideboard-buffet-cabinet",x:50,y:82},{productId:"modular-bookshelf",x:86,y:70}]},
+ {id:"catalog-scandi-bedroom",title:"Scandinavian Bedroom",titleAr:"غرفة نوم إسكندنافية",style:"Scandinavian",room:"Bedroom",roomAr:"غرفة النوم",description:"Light timber, layered linen and calm proportions — a restful Scandinavian bedroom built around the platform bed.",descAr:"خشب فاتح وبياضات متطبقة ونسب هادئة — غرفة نوم إسكندنافية مريحة تتمحور حول السرير ذي القاعدة.",image:"i2",beforeImage:"",products:["king-size-platform-bed","versatile-daybed","queen-upholstered-bed"],pins:[{productId:"king-size-platform-bed",x:42,y:45},{productId:"versatile-daybed",x:78,y:68},{productId:"queen-upholstered-bed",x:18,y:78}]},
+ {id:"catalog-japandi-lounge",title:"Japandi Lounge",titleAr:"استراحة جاباندي",style:"Japandi",room:"Living Room",roomAr:"غرفة المعيشة",description:"Japanese restraint meets Scandinavian warmth — low seating, honest materials and one perfect corner to slow down.",descAr:"بساطة يابانية تلتقي بدفء إسكندنافي — مقاعد منخفضة ومواد أصيلة وركن مثالي للهدوء.",image:"i6",beforeImage:"",products:["chaise-lounge-sofa","convertible-sleeper-sofa","neo-classic"],pins:[{productId:"chaise-lounge-sofa",x:38,y:52},{productId:"convertible-sleeper-sofa",x:70,y:40},{productId:"neo-classic",x:58,y:78}]},
+ {id:"catalog-luxury-master",title:"Luxury Master Suite",titleAr:"الجناح الرئيسي الفاخر",style:"Luxury",room:"Master Suite",roomAr:"الجناح الرئيسي",description:"The private wing — canopy drama, hotel calm and generous proportions in hushed gold tones.",descAr:"الجناح الخاص — فخامة المظلة وهدوء الفنادق ومساحات واسعة بدرجات ذهبية هادئة.",image:"i9",beforeImage:"",products:["luxury-canopy-bed","queen-upholstered-bed","luxury-velvet-sofa"],pins:[{productId:"luxury-canopy-bed",x:45,y:42},{productId:"queen-upholstered-bed",x:78,y:66},{productId:"luxury-velvet-sofa",x:22,y:76}]},
+ {id:"catalog-neoclassic-dining",title:"Neo-Classic Dining",titleAr:"غرفة طعام نيو كلاسيك",style:"Neo-Classic",room:"Dining Room",roomAr:"غرفة الطعام",description:"Room for one more, always — an extendable table, upholstered chairs and a display cabinet for the good pieces.",descAr:"مكان لشخص إضافي دائماً — طاولة قابلة للتمديد وكراسٍ منجدة وخزانة عرض للقطع الجميلة.",image:"assets/imported/project-fine-dining-restaurant.jpg",beforeImage:"",products:["extendable-dining-table","upholstered-dining-chairs","china-display-cabinet","sideboard-buffet-cabinet"],pins:[{productId:"extendable-dining-table",x:45,y:50},{productId:"upholstered-dining-chairs",x:68,y:36},{productId:"china-display-cabinet",x:86,y:72},{productId:"sideboard-buffet-cabinet",x:16,y:80}]},
+ {id:"catalog-modern-office",title:"Modern Office",titleAr:"مكتب عصري",style:"Modern",room:"Office",roomAr:"المكتب",description:"Productivity meets style — executive desk, ergonomic seating and modular storage in one composed workspace.",descAr:"إنتاجية تلتقي بالأناقة — مكتب تنفيذي ومقاعد مريحة وتخزين معياري في مساحة عمل متناسقة.",image:"assets/imported/project-modern-office-space.jpg",beforeImage:"",products:["executive-desk","ergonomic-office-chair","modular-bookshelf","office-credenza"],pins:[{productId:"executive-desk",x:40,y:45},{productId:"ergonomic-office-chair",x:62,y:60},{productId:"modular-bookshelf",x:84,y:34},{productId:"office-credenza",x:20,y:80}]},
+ {id:"catalog-boho-outdoor",title:"Boho Outdoor Terrace",titleAr:"شرفة خارجية بوهيمية",style:"Boho",room:"Outdoor",roomAr:"الخارجي",description:"Evening air and deep outdoor seats — a relaxed boho terrace for family gatherings under the sky.",descAr:"هواء المساء ومقاعد خارجية عميقة — شرفة بوهيمية مريحة لتجمعات العائلة تحت السماء.",image:"assets/imported/outdoor-sectional-sofa.jpg",beforeImage:"",products:["outdoor-sectional-sofa","hanging-swing-chair","outdoor-fire-pit-set","outdoor-daybed"],pins:[{productId:"outdoor-sectional-sofa",x:38,y:52},{productId:"hanging-swing-chair",x:76,y:36},{productId:"outdoor-fire-pit-set",x:60,y:74},{productId:"outdoor-daybed",x:16,y:78}]},
+ {id:"catalog-luxury-kitchen",title:"Luxury Kitchen & Island",titleAr:"مطبخ فاخر مع جزيرة",style:"Luxury",room:"Kitchen",roomAr:"المطبخ",description:"An island made for mornings — stone, timber stools and pendants in a row, finished like furniture.",descAr:"جزيرة صُنعت للصباحات — حجر وكراسٍ خشبية ومصابيح معلقة في صف، بتشطيب يليق بالأثاث.",image:"i1",beforeImage:"",products:["kitchen-island","modern-bar-stools","round-dining-table","dining-bench"],pins:[{productId:"kitchen-island",x:45,y:52},{productId:"modern-bar-stools",x:66,y:68},{productId:"round-dining-table",x:82,y:36},{productId:"dining-bench",x:18,y:80}]}
+];
+var CATALOG=JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+(function(){try{var arr=JSON.parse(localStorage.getItem("aqiq-catalog-v1")||"null");if(Array.isArray(arr)&&arr.every(function(b){return b&&b.id&&b.title;}))CATALOG=arr;}catch(e){}})();
+function saveCatalog(){try{localStorage.setItem("aqiq-catalog-v1",JSON.stringify(CATALOG));return true;}catch(e){return false;}}
+function catalogById(id){for(var i=0;i<CATALOG.length;i++)if(CATALOG[i].id===id)return CATALOG[i];return null;}
+function catImgSrc(src){if(!src)return window.__AQIQ_ASSETS.i3;if(/^i\d+$/.test(src))return window.__AQIQ_ASSETS[src]||window.__AQIQ_ASSETS.i3;return importedSrc(src);}
+function catTitle(b){return LANG==="ar"&&b.titleAr?b.titleAr:b.title;}
+function catDesc(b){return LANG==="ar"&&b.descAr?b.descAr:(b.description||"");}
+function catStyleName(s){var k="style"+String(s||"").replace(/[^A-Za-z]/g,"");return I18N[LANG][k]||s||"";}
+function catRoomName(b){return LANG==="ar"&&b.roomAr?b.roomAr:(b.room||"");}
+function catProducts(b){return (b.products||[]).map(function(id){return byId[id];}).filter(Boolean);}
+function catTotal(b){return catProducts(b).reduce(function(s,p){return s+salePrice(p);},0);}
+var catalogFilter="All",catalogSavedOnly=false,catDetail=null,catEditingId=null,catPendingAfter="",catPendingBefore="";
+var CATALOG_FAVS=[];try{var _cf=JSON.parse(localStorage.getItem("aqiq-catalog-favs-v1")||"[]");if(Array.isArray(_cf))CATALOG_FAVS=_cf;}catch(e){}
+function saveCatalogFavs(){try{localStorage.setItem("aqiq-catalog-favs-v1",JSON.stringify(CATALOG_FAVS));}catch(e){}}
+function isCatFav(id){return CATALOG_FAVS.indexOf(id)>-1;}
+function renderCatalog(){
+ var grid=document.getElementById("catalogGrid");if(!grid)return;
+ var styles=["All"].concat(CATALOG_STYLES);
+ CATALOG.forEach(function(b){if(b.style&&styles.indexOf(b.style)<0)styles.push(b.style);});
+ var filters=document.getElementById("catalogFilters");
+ if(filters)filters.innerHTML=styles.map(function(s){var on=catalogFilter===s;return '<button class="chip'+(on?" active":"")+'" type="button" aria-pressed="'+on+'" data-catalog-filter="'+esc(s)+'">'+esc(s==="All"?t("catalogAllStyles"):catStyleName(s))+'</button>';}).join("");
+ var sc=document.getElementById("catalogSavedCount");if(sc)sc.textContent=CATALOG_FAVS.length;
+ var sb=document.getElementById("catalogSavedBtn");if(sb){sb.classList.toggle("active",catalogSavedOnly);sb.setAttribute("aria-pressed",String(catalogSavedOnly));}
+ var list=CATALOG.filter(function(b){return !b.hidden&&(catalogFilter==="All"||b.style===catalogFilter)&&(!catalogSavedOnly||isCatFav(b.id));});
+ var result=document.getElementById("catalogResult");if(result)result.textContent=list.length+" "+t("catalogBoards")+" · "+(catalogSavedOnly?t("catalogSaved"):(catalogFilter==="All"?t("catalogAllStyles"):catStyleName(catalogFilter)));
+ grid.setAttribute("aria-busy","false");
+ if(!list.length){grid.innerHTML='<div class="empty"><span class="serif">'+esc(t("catalogNoBoards"))+'</span></div>';return;}
+ grid.innerHTML=list.map(function(b,i){
+  var prods=catProducts(b);
+  return '<article class="catalog-card'+(i===0&&catalogFilter==="All"&&!catalogSavedOnly?" featured":"")+'" data-reveal style="--d:'+((i%3)*100)+'ms">'+
+  '<button class="cat-ph" type="button" data-catalog-open="'+esc(b.id)+'" aria-label="'+esc(t("catalogViewBoard"))+': '+esc(catTitle(b))+'"><img src="'+esc(catImgSrc(b.image))+'" alt="'+esc(catTitle(b))+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.__AQIQ_ASSETS.i3"><span class="cat-badge">'+esc(catStyleName(b.style))+'</span><span class="cat-room-badge">'+esc(catRoomName(b))+'</span></button>'+
+  '<div class="cat-card-body"><h3>'+esc(catTitle(b))+'</h3><p>'+esc(catDesc(b))+'</p>'+
+  '<div class="cat-thumbs">'+prods.slice(0,4).map(function(p){return '<img src="'+esc(importedSrc(p.image))+'" alt="'+esc(prodName(p))+'" loading="lazy" onerror="this.onerror=null;this.src=window.__AQIQ_ASSETS.i0">';}).join("")+'</div>'+
+  '<div class="cat-card-foot"><span class="cat-look-price">'+esc(t("catalogLookTotal"))+' <b>'+money(catTotal(b))+'</b></span>'+
+  '<span class="cat-card-btns"><button class="cat-fav-btn'+(isCatFav(b.id)?" on":"")+'" type="button" data-catalog-fav="'+esc(b.id)+'" aria-pressed="'+isCatFav(b.id)+'" aria-label="'+esc(t("catalogSaveBoard"))+'">♥</button>'+
+  '<button class="add-btn" type="button" data-catalog-open="'+esc(b.id)+'">'+esc(t("catalogViewBoard"))+'</button></span></div></div></article>';
+ }).join("");
+ if(typeof observeReveals==="function")observeReveals(grid);
+}
+function setBA(v){
+ var wrap=document.getElementById("catBeforeWrap"),handle=document.getElementById("catBAHandle"),range=document.getElementById("catBARange"),ba=document.getElementById("catBA");
+ v=Math.max(0,Math.min(100,+v||0));
+ if(wrap)wrap.style.width=v+"%";
+ if(handle)handle.style.left=v+"%";
+ if(range&&+range.value!==v)range.value=v;
+ if(ba){var w=ba.clientWidth;var img=document.getElementById("catBeforeImg");if(img&&w)img.style.width=w+"px";}
+}
+function renderCatDetail(){
+ if(!catDetail)return;var b=catDetail;
+ document.getElementById("catMeta").textContent=catStyleName(b.style)+" · "+catRoomName(b);
+ document.getElementById("catTitle").textContent=catTitle(b);
+ document.getElementById("catDesc").textContent=catDesc(b);
+ var after=document.getElementById("catAfterImg");after.src=catImgSrc(b.image);after.alt=catTitle(b);
+ var before=document.getElementById("catBeforeImg");before.src=catImgSrc(b.beforeImage||b.image);before.alt="";
+ before.classList.toggle("cat-ba-plain",!b.beforeImage);
+ var saveBtn=document.getElementById("catSaveBtn");saveBtn.textContent=isCatFav(b.id)?t("catalogSavedBoard"):t("catalogSaveBoard");saveBtn.setAttribute("aria-pressed",String(isCatFav(b.id)));saveBtn.classList.toggle("on",isCatFav(b.id));
+ document.getElementById("catShareBtn").textContent=t("catalogShare");
+ document.getElementById("catDownloadBtn").textContent=t("catalogDownload");
+ document.getElementById("catAddAllBtn").textContent=t("catalogAddAll");
+ var pins=(b.pins&&b.pins.length?b.pins:catProducts(b).map(function(p,i){return {productId:p.id,x:20+i*20,y:35+(i%2)*30};})).filter(function(pin){return byId[pin.productId];});
+ var plan=document.getElementById("catPlan");
+ plan.innerHTML='<span class="cat-plan-room">'+esc(catRoomName(b))+'</span><span class="cat-plan-door" aria-hidden="true"></span>'+pins.map(function(pin,i){
+  var p=byId[pin.productId];
+  return '<button class="cat-pin" type="button" data-cat-pin="'+esc(p.id)+'" style="left:'+Math.max(4,Math.min(96,+pin.x||50))+'%;top:'+Math.max(6,Math.min(94,+pin.y||50))+'%" aria-label="'+(i+1)+'. '+esc(prodName(p))+'">'+(i+1)+'</button>';
+ }).join("");
+ document.getElementById("catPlanLegend").innerHTML=pins.map(function(pin,i){var p=byId[pin.productId];return '<li><b>'+(i+1)+'</b> '+esc(prodName(p))+' <span>'+money(salePrice(p))+'</span></li>';}).join("");
+ var prods=catProducts(b);
+ document.getElementById("catShopList").innerHTML=prods.map(function(p){
+  return '<div class="cat-shop-item"><img src="'+esc(importedSrc(p.image))+'" alt="'+esc(prodName(p))+'" loading="lazy" onerror="this.onerror=null;this.src=window.__AQIQ_ASSETS.i0">'+
+  '<div class="cat-shop-info"><h5>'+esc(prodName(p))+'</h5><p>'+esc(catName(p.category))+'</p><span class="cat-shop-price">'+priceHtml(p)+'</span></div>'+
+  '<div class="cat-shop-btns"><button class="add-btn" type="button" data-board-add="'+esc(p.id)+'">'+esc(t("addBag"))+'</button>'+
+  '<button class="ctrl-btn" type="button" data-cat-view="'+esc(p.id)+'">'+esc(t("catalogViewBoard").split(" ")[0])+'</button>'+
+  '<button class="wa-btn cat-wa" type="button" data-cat-wa="'+esc(p.id)+'" aria-label="WhatsApp">✆</button></div></div>';
+ }).join("");
+ document.getElementById("catLookTotal").textContent=money(catTotal(b));
+ requestAnimationFrame(function(){setBA(50);});
+}
+function openCatalog(id){var b=catalogById(id);if(!b)return;catDetail=b;renderCatDetail();var o=document.getElementById("catalogDetail");o.hidden=false;o.setAttribute("aria-hidden","false");requestAnimationFrame(function(){o.classList.add("open");setBA(50);});document.body.style.overflow="hidden";try{history.replaceState(null,"","#catalog-"+id);}catch(e){}var c=document.getElementById("catClose");if(c)c.focus();}
+function closeCatalog(){var o=document.getElementById("catalogDetail");if(!o)return;o.classList.remove("open");o.setAttribute("aria-hidden","true");setTimeout(function(){o.hidden=true;},250);document.body.style.overflow="";catDetail=null;try{history.replaceState(null,"","#catalog");}catch(e){}}
+function toggleCatFav(id){
+ var i=CATALOG_FAVS.indexOf(id);
+ if(i>-1){CATALOG_FAVS.splice(i,1);toast(esc(t("catalogBoardUnsaved")));}else{CATALOG_FAVS.push(id);toast(esc(t("catalogBoardSaved")));}
+ saveCatalogFavs();renderCatalog();if(catDetail&&catDetail.id===id)renderCatDetail();
+}
+function catBoardUrl(b){return window.location.href.split("#")[0]+"#catalog-"+b.id;}
+function catSummaryText(b){
+ var lines=catProducts(b).map(function(p,i){return (i+1)+". "+prodName(p)+" — "+money(salePrice(p));});
+ return catTitle(b)+" ("+catStyleName(b.style)+" · "+catRoomName(b)+")\n"+catDesc(b)+"\n\n"+t("catalogShopLook")+":\n"+lines.join("\n")+"\n\n"+t("catalogLookTotal")+": "+money(catTotal(b))+"\n"+catBoardUrl(b);
+}
+document.addEventListener("click",function(e){
+ var f=e.target.closest?e.target.closest("[data-catalog-filter]"):null;
+ if(f){catalogFilter=f.dataset.catalogFilter;renderCatalog();return;}
+ var fav=e.target.closest?e.target.closest("[data-catalog-fav]"):null;
+ if(fav){toggleCatFav(fav.dataset.catalogFav);return;}
+ var o=e.target.closest?e.target.closest("[data-catalog-open]"):null;
+ if(o){openCatalog(o.dataset.catalogOpen);return;}
+ var pin=e.target.closest?e.target.closest("[data-cat-pin]"):null;
+ if(pin){var pid=pin.dataset.catPin;document.querySelectorAll(".cat-pin").forEach(function(x){x.classList.toggle("active",x===pin);});var item=document.querySelector('[data-board-add="'+pid+'"]');if(item){var row=item.closest(".cat-shop-item");if(row){row.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"center"});row.classList.add("flash");setTimeout(function(){row.classList.remove("flash");},1400);}}return;}
+ var add=e.target.closest?e.target.closest("[data-board-add]"):null;
+ if(add){addToBag(add.dataset.boardAdd,false);return;}
+ var view=e.target.closest?e.target.closest("[data-cat-view]"):null;
+ if(view){var vid=view.dataset.catView;closeCatalog();setTimeout(function(){if(typeof openDetail==="function")openDetail(vid);else openModal(vid);},280);return;}
+ var wa=e.target.closest?e.target.closest("[data-cat-wa]"):null;
+ if(wa){var p=byId[wa.dataset.catWa];if(p)waOpen(waProductMessage(p));return;}
+});
+(function(){
+ var c=document.getElementById("catClose");if(c)c.addEventListener("click",closeCatalog);
+ var ov=document.getElementById("catalogDetail");if(ov)ov.addEventListener("click",function(e){if(e.target===ov)closeCatalog();});
+ document.addEventListener("keydown",function(e){if(catDetail&&e.key==="Escape")closeCatalog();});
+ var range=document.getElementById("catBARange");
+ if(range)range.addEventListener("input",function(){setBA(this.value);});
+ var ba=document.getElementById("catBA");
+ if(ba){var drag=false;
+  function fromEvent(ev){var r=ba.getBoundingClientRect();var x=(ev.touches?ev.touches[0].clientX:ev.clientX);setBA((x-r.left)/r.width*100);}
+  ba.addEventListener("pointerdown",function(ev){if(ev.target===range)return;drag=true;fromEvent(ev);});
+  ba.addEventListener("pointermove",function(ev){if(drag)fromEvent(ev);});
+  window.addEventListener("pointerup",function(){drag=false;});
+  window.addEventListener("resize",function(){if(catDetail)setBA(range?range.value:50);});
+ }
+ var savedBtn=document.getElementById("catalogSavedBtn");
+ if(savedBtn)savedBtn.addEventListener("click",function(){catalogSavedOnly=!catalogSavedOnly;renderCatalog();});
+ var saveBtn=document.getElementById("catSaveBtn");if(saveBtn)saveBtn.addEventListener("click",function(){if(catDetail)toggleCatFav(catDetail.id);});
+ var shareBtn=document.getElementById("catShareBtn");
+ if(shareBtn)shareBtn.addEventListener("click",function(){if(!catDetail)return;var url=catBoardUrl(catDetail);
+  if(navigator.share){navigator.share({title:catTitle(catDetail),text:catSummaryText(catDetail),url:url}).catch(function(){});return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast(esc(t("catalogLinkCopied")));}).catch(function(){waOpen(catSummaryText(catDetail));});}
+  else waOpen(catSummaryText(catDetail));
+ });
+ var dl=document.getElementById("catDownloadBtn");
+ if(dl)dl.addEventListener("click",function(){if(!catDetail)return;var b=catDetail;
+  var html="<!doctype html><html lang=\""+LANG+"\"><head><meta charset=\"utf-8\"><title>"+esc(catTitle(b))+" — AQIQ Catalog</title><style>body{font-family:Georgia,serif;background:#0c0b09;color:#f2ead9;padding:40px}h1{color:#e6c987}li{margin:8px 0}.total{font-size:22px;color:#e6c987}</style></head><body><p>AQIQ Furniture &amp; Designs — Showroom Catalog</p><h1>"+esc(catTitle(b))+"</h1><p>"+esc(catStyleName(b.style))+" · "+esc(catRoomName(b))+"</p><p>"+esc(catDesc(b))+"</p><h2>"+esc(t("catalogShopLook"))+"</h2><ol>"+catProducts(b).map(function(p){return "<li>"+esc(prodName(p))+" — "+money(salePrice(p))+"</li>";}).join("")+"</ol><p class=\"total\">"+esc(t("catalogLookTotal"))+": "+money(catTotal(b))+"</p><p>"+esc(catBoardUrl(b))+"</p></body></html>";
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download=b.id+"-summary.html";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+ });
+ var addAll=document.getElementById("catAddAllBtn");
+ if(addAll)addAll.addEventListener("click",function(){if(!catDetail)return;catProducts(catDetail).forEach(function(p){cart[p.id]=(cart[p.id]||0)+1;});renderCart();toast(esc(t("catalogAddedAll")));closeCatalog();setTimeout(openDrawer,300);});
+ var whats=document.getElementById("catWhatsBtn");
+ if(whats)whats.addEventListener("click",function(){if(catDetail)waOpen(catSummaryText(catDetail));});
+ /* deep link #catalog-<id> */
+ function fromHash(){var m=/^#catalog-(.+)$/.exec(window.location.hash||"");if(m&&catalogById(m[1]))openCatalog(m[1]);}
+ window.addEventListener("hashchange",fromHash);
+ setTimeout(fromHash,600);
+})();
+/* Dashboard catalog manager */
+function renderCatFormThumbs(){
+ var a=document.getElementById("catFormAfterThumb"),b=document.getElementById("catFormBeforeThumb");
+ if(a)a.innerHTML=catPendingAfter?'<span class="up-thumb"><img src="'+esc(catImgSrc(catPendingAfter))+'" alt=""><button type="button" data-cat-img-remove="after" aria-label="'+esc(t("removeImage"))+'">✕</button></span>':"";
+ if(b)b.innerHTML=catPendingBefore?'<span class="up-thumb"><img src="'+esc(catImgSrc(catPendingBefore))+'" alt=""><button type="button" data-cat-img-remove="before" aria-label="'+esc(t("removeImage"))+'">✕</button></span>':"";
+}
+function renderCatProductPicker(selected){
+ var box=document.getElementById("catFormProducts");if(!box)return;
+ var sel=selected||[];
+ box.innerHTML=PRODUCTS.map(function(p){
+  return '<label class="cat-pick"><input type="checkbox" value="'+esc(p.id)+'"'+(sel.indexOf(p.id)>-1?" checked":"")+'><img src="'+esc(importedSrc(p.image))+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=window.__AQIQ_ASSETS.i0"><span>'+esc(p.name)+'<small>'+money(p.price)+'</small></span></label>';
+ }).join("");
+}
+function resetCatForm(){catEditingId=null;catPendingAfter="";catPendingBefore="";var f=document.getElementById("catalogForm");if(f)f.reset();var e=document.getElementById("catFormErr");if(e)e.textContent="";var c=document.getElementById("catFormCancel");if(c)c.hidden=true;renderCatFormThumbs();renderCatProductPicker([]);}
+function renderCatalogAdmin(){
+ if(typeof renderCatDlAdmin==="function")renderCatDlAdmin();
+ var box=document.getElementById("catalogAdminList");if(!box)return;
+ if(!document.getElementById("catFormProducts").children.length)renderCatProductPicker([]);
+ box.innerHTML=CATALOG.map(function(b,i){
+  return '<div class="dash-row'+(b.hidden?" is-hidden":"")+'"><img src="'+esc(catImgSrc(b.image))+'" alt="'+esc(catTitle(b))+'" loading="lazy">'+
+  '<div><h4>'+esc(catTitle(b))+'</h4><p class="meta">'+esc(catStyleName(b.style))+' · '+esc(catRoomName(b))+' · '+(b.products||[]).length+' · '+money(catTotal(b))+' · '+esc(b.hidden?t("hidden"):t("published"))+'</p></div>'+
+  '<span class="row-actions"><button class="ctrl-btn" type="button" data-board-up="'+esc(b.id)+'" '+(i===0?"disabled":"")+' aria-label="Move up">↑</button><button class="ctrl-btn" type="button" data-board-down="'+esc(b.id)+'" '+(i===CATALOG.length-1?"disabled":"")+' aria-label="Move down">↓</button>'+
+  '<button class="ctrl-btn" type="button" data-board-edit="'+esc(b.id)+'">'+esc(t("edit"))+'</button>'+
+  '<button class="pub-btn'+(b.hidden?"":" on")+'" type="button" data-board-pub="'+esc(b.id)+'" aria-pressed="'+String(!b.hidden)+'">'+esc(b.hidden?t("hidden"):t("published"))+'</button>'+
+  '<button class="del-btn" type="button" data-board-delete="'+esc(b.id)+'">'+esc(t("delete"))+'</button></span></div>';
+ }).join("");
+}
+function refreshCatalog(){saveCatalog();renderCatalog();renderCatalogAdmin();}
+(function(){
+ var form=document.getElementById("catalogForm");if(!form)return;
+ function wireFile(id,which){
+  var input=document.getElementById(id);if(!input)return;
+  input.addEventListener("change",function(){
+   var file=(this.files||[])[0];this.value="";if(!file)return;
+   var err=document.getElementById("catFormErr");err.textContent="";
+   processImageFile(file).then(function(src){if(which==="after")catPendingAfter=src;else catPendingBefore=src;renderCatFormThumbs();}).catch(function(e){err.textContent=e.message;});
+  });
+ }
+ wireFile("catFormAfterFile","after");wireFile("catFormBeforeFile","before");
+ form.addEventListener("click",function(e){var b=e.target.closest("[data-cat-img-remove]");if(!b)return;if(b.dataset.catImgRemove==="after")catPendingAfter="";else catPendingBefore="";renderCatFormThumbs();});
+ var cancel=document.getElementById("catFormCancel");if(cancel)cancel.addEventListener("click",resetCatForm);
+ var restore=document.getElementById("catRestore");
+ if(restore)restore.addEventListener("click",function(){if(!this.dataset.armed){this.dataset.armed="1";this.textContent=t("resetProductsConfirm");return;}delete this.dataset.armed;this.textContent=t("catalogRestore");CATALOG=JSON.parse(JSON.stringify(DEFAULT_CATALOG));resetCatForm();refreshCatalog();toast(t("resetDoneToast"));});
+ form.addEventListener("submit",async function(e){
+  e.preventDefault();
+  var title=document.getElementById("catFormTitle").value.trim(),desc=document.getElementById("catFormDesc").value.trim(),err=document.getElementById("catFormErr");
+  if(!title){err.textContent=t("catalogErr");return;}
+  err.textContent="";
+  await autoFillArabic([[title,document.getElementById("catFormTitleAr")],[desc,document.getElementById("catFormDescAr")]],this,false);
+  var products=Array.prototype.slice.call(document.querySelectorAll("#catFormProducts input:checked")).map(function(x){return x.value;});
+  var pins=document.getElementById("catFormPins").value.split("\n").map(function(line){
+   var parts=line.split("|").map(function(s){return s.trim();});
+   if(parts.length<3||!byId[parts[0]])return null;
+   return {productId:parts[0],x:Math.max(4,Math.min(96,+parts[1]||50)),y:Math.max(6,Math.min(94,+parts[2]||50))};
+  }).filter(Boolean);
+  if(!pins.length)pins=products.map(function(id,i){return {productId:id,x:20+(i%4)*20,y:35+Math.floor(i/4)*30};});
+  var existing=catEditingId?catalogById(catEditingId):null;
+  var data={title:title,titleAr:document.getElementById("catFormTitleAr").value.trim(),style:document.getElementById("catFormStyle").value,room:document.getElementById("catFormRoom").value,roomAr:existing?existing.roomAr||"":"",description:desc,descAr:document.getElementById("catFormDescAr").value.trim(),image:catPendingAfter||(existing?existing.image:"i3"),beforeImage:catPendingBefore,products:products,pins:pins,hidden:document.getElementById("catFormStatus").value==="hidden"};
+  if(existing)Object.assign(existing,data);
+  else CATALOG.unshift(Object.assign({id:"catalog-"+Date.now()},data));
+  if(!saveCatalog()){err.textContent=t("errStorage");return;}
+  resetCatForm();renderCatalog();renderCatalogAdmin();toast(t("catalogSavedToast"));
+ });
+ var list=document.getElementById("catalogAdminList");
+ if(list)list.addEventListener("click",function(e){
+  var edit=e.target.closest("[data-board-edit]"),pub=e.target.closest("[data-board-pub]"),del=e.target.closest("[data-board-delete]"),up=e.target.closest("[data-board-up]"),down=e.target.closest("[data-board-down]");
+  function move(id,dir){var i=CATALOG.findIndex(function(b){return b.id===id;}),j=i+dir;if(i<0||j<0||j>=CATALOG.length)return;var x=CATALOG[i];CATALOG[i]=CATALOG[j];CATALOG[j]=x;refreshCatalog();}
+  if(up){move(up.dataset.boardUp,-1);return;} if(down){move(down.dataset.boardDown,1);return;}
+  if(pub){var b=catalogById(pub.dataset.boardPub);if(b){b.hidden=!b.hidden;refreshCatalog();toast(t("savedToast"));}return;}
+  if(del){CATALOG=CATALOG.filter(function(b){return b.id!==del.dataset.boardDelete;});if(catEditingId===del.dataset.boardDelete)resetCatForm();refreshCatalog();toast(t("catalogDeleted"));return;}
+  if(edit){var q=catalogById(edit.dataset.boardEdit);if(!q)return;catEditingId=q.id;catPendingAfter=q.image||"";catPendingBefore=q.beforeImage||"";
+   document.getElementById("catFormTitle").value=q.title||"";document.getElementById("catFormTitleAr").value=q.titleAr||"";
+   document.getElementById("catFormStyle").value=q.style||"Modern";document.getElementById("catFormRoom").value=q.room||"Living Room";
+   document.getElementById("catFormDesc").value=q.description||"";document.getElementById("catFormDescAr").value=q.descAr||"";
+   document.getElementById("catFormStatus").value=q.hidden?"hidden":"published";
+   document.getElementById("catFormPins").value=(q.pins||[]).map(function(pin){return pin.productId+" | "+pin.x+" | "+pin.y;}).join("\n");
+   renderCatProductPicker(q.products||[]);renderCatFormThumbs();
+   document.getElementById("catFormCancel").hidden=false;form.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"start"});}
+ });
+})();
+renderCatalog();renderCatalogAdmin();
+
+/* ---------- Full downloadable catalog (products + services + boards) ---------- */
+Object.assign(I18N.en,{"catDlPdf":"Download Catalog PDF","catDlHtml":"Download HTML","catShareWhats":"WhatsApp catalog","catProductsHead":"Products & Furniture","catServicesHead":"Services","catBoardsHead":"Design Boards","catDlManage":"Downloadable catalog","catDlManageText":"Choose cover, products, services, order and prices for the downloadable catalog. Write English — Arabic auto-translates if empty.","catCoverTitle":"Cover title (English)","catCoverTitleAr":"Cover title (Arabic, auto)","catCoverSub":"Cover subtitle (English)","catCoverSubAr":"Cover subtitle (Arabic, auto)","catCoverImage":"Cover image","catCoverChoose":"Tap to upload cover image","catShowPrices":"Show prices","catPricesShow":"Show prices","catPricesHide":"Hide prices","catDlProducts":"Products included (tick + ↑↓ order)","catDlServices":"Services included","catDlSave":"Save downloadable catalog","catDlReset":"Reset catalog selection","catDlSaved":"Downloadable catalog saved ✦","catDlDefaultTitle":"AQIQ Furniture Catalog","catDlDefaultSub":"Products, furniture, services and design boards — crafted in Saudi Arabia.","catDlItems":"items","catDlCats":"categories","catDlSvc":"services","catDlBoards":"boards","catDlContact":"Contact","catDlGenerated":"Catalog generated from the AQIQ website. Prices in Saudi Riyal (SAR).","catDlShareText":"AQIQ Furniture Catalog — products, furniture, services and design boards. Download it here:"});
+Object.assign(I18N.ar,{"catDlPdf":"تنزيل الكتالوج PDF","catDlHtml":"تنزيل HTML","catShareWhats":"كتالوج واتساب","catProductsHead":"المنتجات والأثاث","catServicesHead":"الخدمات","catBoardsHead":"لوحات التصميم","catDlManage":"الكتالوج القابل للتنزيل","catDlManageText":"اختر الغلاف والمنتجات والخدمات والترتيب والأسعار للكتالوج القابل للتنزيل. اكتب بالإنجليزية — تُترجم العربية تلقائياً إذا تُركت فارغة.","catCoverTitle":"عنوان الغلاف (إنجليزي)","catCoverTitleAr":"عنوان الغلاف (عربي، تلقائي)","catCoverSub":"العنوان الفرعي للغلاف (إنجليزي)","catCoverSubAr":"العنوان الفرعي للغلاف (عربي، تلقائي)","catCoverImage":"صورة الغلاف","catCoverChoose":"اضغط لرفع صورة الغلاف","catShowPrices":"إظهار الأسعار","catPricesShow":"إظهار الأسعار","catPricesHide":"إخفاء الأسعار","catDlProducts":"المنتجات المشمولة (اختر + الترتيب ↑↓)","catDlServices":"الخدمات المشمولة","catDlSave":"حفظ الكتالوج القابل للتنزيل","catDlReset":"إعادة تعيين اختيار الكتالوج","catDlSaved":"تم حفظ الكتالوج القابل للتنزيل ✦","catDlDefaultTitle":"كتالوج أثاث عقيق","catDlDefaultSub":"منتجات وأثاث وخدمات ولوحات تصميم — صُنع في المملكة العربية السعودية.","catDlItems":"منتج","catDlCats":"فئات","catDlSvc":"خدمات","catDlBoards":"لوحات","catDlContact":"تواصل معنا","catDlGenerated":"تم إنشاء الكتالوج من موقع عقيق. الأسعار بالريال السعودي.","catDlShareText":"كتالوج أثاث عقيق — منتجات وأثاث وخدمات ولوحات تصميم. حمّله من هنا:"});
+var CAT_SERVICES=[
+ {id:"interior",titleKey:"lgSvc1",descKey:"lgSvc1P",includes:["lgIncSpace","lgIncConcept","lgIncMaterial","lgIncStyling"]},
+ {id:"bespoke",titleKey:"lgSvc2",descKey:"lgSvc2P",includes:["lgIncCustom","lgIncMaterial","lgIncHand","lgIncInstall"]},
+ {id:"styling",titleKey:"lgSvc3",descKey:"lgSvc3P",includes:["lgIncArrange","lgIncDecor","lgIncLight","lgIncFinal"]},
+ {id:"custom",titleKey:"lgCustom",descKey:"lgSvc2P",includes:["lgIncCustom","lgIncSpace","lgIncInstall"]},
+ {id:"consultation",titleKey:"lgConsult",descKey:"lgHeroCardP",includes:["lgIncConcept","lgIncMaterial","lgIncStyling"]}
+];
+var CAT_DL_DEFAULT={title:"",titleAr:"",subtitle:"",subtitleAr:"",coverImage:"",showPrices:true,productIds:null,serviceIds:null};
+var CAT_DL=JSON.parse(JSON.stringify(CAT_DL_DEFAULT));
+try{var _cd=JSON.parse(localStorage.getItem("aqiq-catalog-download-v1")||"null");if(_cd&&typeof _cd==="object")Object.assign(CAT_DL,_cd);}catch(e){}
+var catDlDraftOrder=null,catDlPendingCover=null;
+function saveCatDl(){try{localStorage.setItem("aqiq-catalog-download-v1",JSON.stringify(CAT_DL));return true;}catch(e){return false;}}
+function catDlProducts(){var ids=CAT_DL.productIds;var list=(Array.isArray(ids)?ids.map(function(id){return byId[id];}).filter(Boolean):PRODUCTS.slice());return list.filter(function(p){return !p.hidden;});}
+function catDlServices(){var ids=CAT_DL.serviceIds;return CAT_SERVICES.filter(function(s){return !Array.isArray(ids)||ids.indexOf(s.id)>-1;});}
+function catDlTitle(){return (LANG==="ar"&&CAT_DL.titleAr)?CAT_DL.titleAr:(CAT_DL.title||t("catDlDefaultTitle"));}
+function catDlSubtitle(){return (LANG==="ar"&&CAT_DL.subtitleAr)?CAT_DL.subtitleAr:(CAT_DL.subtitle||t("catDlDefaultSub"));}
+function renderFullCatalog(){
+ if(typeof CAT_DL==="undefined"||typeof CAT_SERVICES==="undefined")return;
+ var box=document.getElementById("catalogFull");if(!box)return;
+ var prods=catDlProducts(),svcs=catDlServices(),boards=CATALOG.filter(function(b){return !b.hidden;});
+ var cats=[];prods.forEach(function(p){if(cats.indexOf(p.category)<0)cats.push(p.category);});
+ var ttl=document.getElementById("catFullTitle");if(ttl)ttl.textContent=catDlTitle();
+ var sub=document.getElementById("catFullSubtitle");if(sub)sub.textContent=catDlSubtitle();
+ var st=document.getElementById("catFullStats");if(st)st.textContent=prods.length+" "+t("catDlItems")+" · "+cats.length+" "+t("catDlCats")+" · "+svcs.length+" "+t("catDlSvc")+" · "+boards.length+" "+t("catDlBoards");
+ var cbox=document.getElementById("catalogCategories");
+ if(cbox)cbox.innerHTML=cats.map(function(c){var n=prods.filter(function(p){return p.category===c;}).length;return '<span class="cat-cat-chip">'+esc(catName(c))+' <b>'+n+'</b></span>';}).join("");
+ var pbox=document.getElementById("catalogProducts");
+ if(pbox)pbox.innerHTML=prods.map(function(p){
+  return '<article class="cat-prod"><img src="'+esc(importedSrc(p.image))+'" alt="'+esc(prodName(p))+'" loading="lazy" onerror="this.onerror=null;this.src=window.__AQIQ_ASSETS.i0"><div><h4>'+esc(prodName(p))+'</h4><p>'+esc(catName(p.category))+(LANG==="ar"&&p.detailAr?" · "+esc(p.detailAr):(p.detail?" · "+esc(p.detail):""))+'</p>'+(CAT_DL.showPrices?'<b class="cat-prod-price">'+money(salePrice(p))+'</b>':"")+'</div></article>';
+ }).join("");
+ var sbox=document.getElementById("catalogServices");
+ if(sbox)sbox.innerHTML=svcs.map(function(s){
+  return '<article class="cat-svc"><h4>'+esc(t(s.titleKey))+'</h4><p>'+esc(t(s.descKey))+'</p><ul>'+s.includes.map(function(k){return "<li>"+esc(t(k))+"</li>";}).join("")+'</ul></article>';
+ }).join("");
+}
+function catDlCoverSrc(){if(CAT_DL.coverImage)return catImgSrc(CAT_DL.coverImage);var b=CATALOG.filter(function(x){return !x.hidden;})[0];return b?catImgSrc(b.image):window.__AQIQ_ASSETS.i3;}
+function catalogHtmlDoc(forPrint){
+ var prods=catDlProducts(),svcs=catDlServices(),boards=CATALOG.filter(function(b){return !b.hidden;});
+ var logo=(window.__AQIQ_LOGO&&window.__AQIQ_LOGO.light)||"";
+ var c=(typeof CONTACT!=="undefined"&&CONTACT)?CONTACT:{};
+ var cats=[];prods.forEach(function(p){if(cats.indexOf(p.category)<0)cats.push(p.category);});
+ var h='<!doctype html><html lang="'+LANG+'" dir="'+(LANG==="ar"?"rtl":"ltr")+'"><head><meta charset="utf-8"><title>'+esc(catDlTitle())+' — AQIQ</title><style>'
+ +'@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font-family:Georgia,"Times New Roman",serif;color:#241b0f;margin:0;background:#f7f2e7}'
+ +'.cover{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:48px;background:#0d0c0a;color:#f2ead9;page-break-after:always}'
+ +'.cover img.logo{width:280px;max-width:70%;filter:invert(1) brightness(1.6);margin-bottom:28px}.cover img.hero{width:100%;height:46vh;object-fit:cover;border-radius:14px;margin:18px 0}'
+ +'.cover h1{font-size:44px;margin:0 0 10px}.cover p{font-size:17px;opacity:.85;max-width:620px}.gold{color:#c9a45c}'
+ +'section{padding:28px 36px}h2{font-size:28px;border-bottom:2px solid #c9a45c;padding-bottom:8px}h3.cat{font-size:20px;color:#8a6a2f;margin:22px 0 10px}'
+ +'.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fffdf7;border:1px solid #e4d9c3;border-radius:12px;overflow:hidden;page-break-inside:avoid}'
+ +'.card img{width:100%;height:150px;object-fit:cover;display:block}.card div{padding:10px 12px}.card h4{margin:0 0 4px;font-size:15px}.card p{margin:0;font-size:12.5px;opacity:.75}.price{color:#8a6a2f;font-weight:bold}'
+ +'.svc{background:#fffdf7;border:1px solid #e4d9c3;border-radius:12px;padding:16px;margin:0 0 12px;page-break-inside:avoid}.svc ul{margin:8px 0 0;padding-inline-start:18px}'
+ +'.foot{padding:28px 36px;background:#0d0c0a;color:#f2ead9}.foot a{color:#e6c987}@media print{body{background:#fff}.cover{min-height:auto;height:265mm}}'
+ +'</style></head><body>'
+ +'<div class="cover">'+(logo?'<img class="logo" src="'+esc(logo)+'" alt="AQIQ Furniture & Designs">':"")+'<h1>'+esc(catDlTitle())+'</h1><p>'+esc(catDlSubtitle())+'</p><img class="hero" src="'+esc(catDlCoverSrc())+'" alt=""><p class="gold">'+prods.length+" "+esc(t("catDlItems"))+" · "+svcs.length+" "+esc(t("catDlSvc"))+" · "+boards.length+" "+esc(t("catDlBoards"))+'</p></div>';
+ h+='<section><h2>'+esc(t("catProductsHead"))+'</h2>';
+ cats.forEach(function(cat){
+  h+='<h3 class="cat">'+esc(catName(cat))+'</h3><div class="grid">'+prods.filter(function(p){return p.category===cat;}).map(function(p){
+   return '<article class="card"><img src="'+esc(importedSrc(p.image))+'" alt=""><div><h4>'+esc(prodName(p))+'</h4><p>'+esc(LANG==="ar"&&p.detailAr?p.detailAr:(p.detail||""))+'</p>'+(CAT_DL.showPrices?'<p class="price">'+money(salePrice(p))+'</p>':"")+'</div></article>';
+  }).join("")+'</div>';
+ });
+ h+='</section><section><h2>'+esc(t("catServicesHead"))+'</h2>'+svcs.map(function(s){
+  return '<article class="svc"><h4>'+esc(t(s.titleKey))+'</h4><p>'+esc(t(s.descKey))+'</p><ul>'+s.includes.map(function(k){return "<li>"+esc(t(k))+"</li>";}).join("")+'</ul></article>';
+ }).join("")+'</section>';
+ if(boards.length)h+='<section><h2>'+esc(t("catBoardsHead"))+'</h2><div class="grid">'+boards.map(function(b){
+  return '<article class="card"><img src="'+esc(catImgSrc(b.image))+'" alt=""><div><h4>'+esc(catTitle(b))+'</h4><p>'+esc(catStyleName(b.style))+' · '+esc(catRoomName(b))+'</p><p>'+esc(catDesc(b))+'</p>'+(CAT_DL.showPrices?'<p class="price">'+money(catTotal(b))+'</p>':"")+'</div></article>';
+ }).join("")+'</div></section>';
+ h+='<div class="foot"><h2 style="border:0;color:#e6c987">'+esc(t("catDlContact"))+'</h2><p>'+esc(c.business||"AQIQ Furniture & Designs")+'</p><p>'+esc([c.address,c.city].filter(Boolean).join(", "))+'</p><p dir="ltr">'+esc(c.phone||"")+(c.email?" · "+esc(c.email):"")+'</p><p>'+esc(c.hours||"")+'</p><p style="opacity:.7">'+esc(t("catDlGenerated"))+'</p></div>';
+ if(forPrint)h+='<script>window.addEventListener("load",function(){setTimeout(function(){window.print();},600);});<\/script>';
+ h+='</body></html>';
+ return h;
+}
+window.__aqiqCatalogHtml=function(){return catalogHtmlDoc(false);};
+function downloadCatalogHtml(){
+ var blob=new Blob([catalogHtmlDoc(false)],{type:"text/html;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="aqiq-catalog.html";document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
+}
+function downloadCatalogPdf(){
+ var w=window.open("","_blank");
+ if(!w){downloadCatalogHtml();toast(esc(t("catDlHtml")));return;}
+ w.document.open();w.document.write(catalogHtmlDoc(true));w.document.close();
+}
+function shareCatalogWhats(){waOpen(t("catDlShareText")+"\n"+window.location.href.split("#")[0]+"#catalog");}
+(function(){
+ var pdf=document.getElementById("catDownloadPdf"),htm=document.getElementById("catDownloadHtml"),wa=document.getElementById("catShareWhats");
+ if(pdf)pdf.addEventListener("click",downloadCatalogPdf);
+ if(htm)htm.addEventListener("click",downloadCatalogHtml);
+ if(wa)wa.addEventListener("click",shareCatalogWhats);
+})();
+/* Dashboard downloadable-catalog manager */
+function renderCatDlAdmin(){
+ if(typeof CAT_DL==="undefined"||typeof CAT_SERVICES==="undefined")return;
+ var form=document.getElementById("catalogDownloadForm");if(!form)return;
+ if(catDlDraftOrder===null)catDlDraftOrder=catDlProducts().map(function(p){return p.id;});
+ var set=function(id,v){var e=document.getElementById(id);if(e&&document.activeElement!==e)e.value=v||"";};
+ set("catDlTitle",CAT_DL.title);set("catDlTitleAr",CAT_DL.titleAr);set("catDlSubtitle",CAT_DL.subtitle);set("catDlSubtitleAr",CAT_DL.subtitleAr);
+ var sp=document.getElementById("catDlShowPrices");if(sp)sp.value=CAT_DL.showPrices?"show":"hide";
+ var th=document.getElementById("catDlCoverThumb");
+ if(th){var cov=catDlPendingCover!==null?catDlPendingCover:CAT_DL.coverImage;th.innerHTML=cov?'<span class="up-thumb"><img src="'+esc(catImgSrc(cov))+'" alt=""><button type="button" data-catdl-cover-remove aria-label="Remove cover">✕</button></span>':"";}
+ var pbox=document.getElementById("catDlProducts");
+ if(pbox){
+  var ordered=catDlDraftOrder.map(function(id){return byId[id];}).filter(Boolean);
+  var rest=PRODUCTS.filter(function(p){return catDlDraftOrder.indexOf(p.id)<0;});
+  pbox.innerHTML=ordered.concat(rest).map(function(p){
+   var on=catDlDraftOrder.indexOf(p.id)>-1,idx=catDlDraftOrder.indexOf(p.id);
+   return '<div class="cat-dl-row"><label><input type="checkbox" value="'+esc(p.id)+'"'+(on?" checked":"")+'><img src="'+esc(importedSrc(p.image))+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=window.__AQIQ_ASSETS.i0"><span>'+esc(p.name)+'<small>'+esc(catName(p.category))+' · '+money(p.price)+'</small></span></label>'
+   +'<span class="row-actions"><button class="ctrl-btn" type="button" data-catdl-up="'+esc(p.id)+'" '+(idx<=0?"disabled":"")+'>↑</button><button class="ctrl-btn" type="button" data-catdl-down="'+esc(p.id)+'" '+(idx<0||idx>=catDlDraftOrder.length-1?"disabled":"")+'>↓</button></span></div>';
+  }).join("");
+ }
+ var sbox=document.getElementById("catDlServices");
+ if(sbox){var sel=CAT_DL.serviceIds;sbox.innerHTML=CAT_SERVICES.map(function(s){
+  return '<label class="cat-pick"><input type="checkbox" value="'+esc(s.id)+'"'+((!Array.isArray(sel)||sel.indexOf(s.id)>-1)?" checked":"")+'><span>'+esc(t(s.titleKey))+'</span></label>';
+ }).join("");}
+}
+(function(){
+ var form=document.getElementById("catalogDownloadForm");if(!form)return;
+ var file=document.getElementById("catDlCoverFile");
+ if(file)file.addEventListener("change",function(){var f=(this.files||[])[0];this.value="";if(!f)return;
+  processImageFile(f).then(function(src){catDlPendingCover=src;renderCatDlAdmin();}).catch(function(e){var err=document.getElementById("catDlErr");if(err)err.textContent=e.message;});});
+ form.addEventListener("click",function(e){
+  if(e.target.closest("[data-catdl-cover-remove]")){catDlPendingCover="";renderCatDlAdmin();return;}
+  var up=e.target.closest("[data-catdl-up]"),down=e.target.closest("[data-catdl-down]");
+  function move(id,dir){var i=catDlDraftOrder.indexOf(id),j=i+dir;if(i<0||j<0||j>=catDlDraftOrder.length)return;var x=catDlDraftOrder[i];catDlDraftOrder[i]=catDlDraftOrder[j];catDlDraftOrder[j]=x;renderCatDlAdmin();}
+  if(up)move(up.dataset.catdlUp,-1);else if(down)move(down.dataset.catdlDown,1);
+ });
+ form.addEventListener("change",function(e){
+  var cb=e.target.closest("#catDlProducts input[type=checkbox]");if(!cb)return;
+  if(cb.checked){if(catDlDraftOrder.indexOf(cb.value)<0)catDlDraftOrder.push(cb.value);}
+  else catDlDraftOrder=catDlDraftOrder.filter(function(id){return id!==cb.value;});
+  renderCatDlAdmin();
+ });
+ form.addEventListener("submit",async function(e){
+  e.preventDefault();
+  var title=document.getElementById("catDlTitle").value.trim(),sub=document.getElementById("catDlSubtitle").value.trim();
+  await autoFillArabic([[title,document.getElementById("catDlTitleAr")],[sub,document.getElementById("catDlSubtitleAr")]],this,false);
+  CAT_DL={title:title,titleAr:document.getElementById("catDlTitleAr").value.trim(),subtitle:sub,subtitleAr:document.getElementById("catDlSubtitleAr").value.trim(),
+   coverImage:catDlPendingCover!==null?catDlPendingCover:CAT_DL.coverImage,
+   showPrices:document.getElementById("catDlShowPrices").value!=="hide",
+   productIds:catDlDraftOrder.slice(),
+   serviceIds:Array.prototype.slice.call(document.querySelectorAll("#catDlServices input:checked")).map(function(x){return x.value;})};
+  catDlPendingCover=null;
+  if(!saveCatDl()){var err=document.getElementById("catDlErr");if(err)err.textContent=t("errStorage");return;}
+  renderFullCatalog();renderCatDlAdmin();toast(t("catDlSaved"));
+ });
+ var pp=document.getElementById("catDlPreviewPdf"),ph=document.getElementById("catDlPreviewHtml"),rs=document.getElementById("catDlReset");
+ if(pp)pp.addEventListener("click",downloadCatalogPdf);
+ if(ph)ph.addEventListener("click",downloadCatalogHtml);
+ if(rs)rs.addEventListener("click",function(){CAT_DL=JSON.parse(JSON.stringify(CAT_DL_DEFAULT));catDlDraftOrder=null;catDlPendingCover=null;saveCatDl();renderFullCatalog();renderCatDlAdmin();toast(t("resetDoneToast"));});
+})();
+renderFullCatalog();renderCatDlAdmin();
 
 
 
@@ -3151,16 +3637,16 @@ Object.assign(I18N.ar,{"navVision": "رؤية 2030", "visionEyebrow": "رؤية 
 var TEXT_FIELDS=[
  ["topbar","tfTopbar",1],["heroEyebrow","tfHeroEyebrow",0],["heroLine1","tfHeroLine1",0],["heroLine2","tfHeroLine2",0],
  ["heroLede","tfHeroLede",1],["explore","tfExplore",0],["viewDesigns","tfViewDesigns",0],
- ["catTitle","tfCatTitle",1],["colEyebrow","tfColEyebrow",0],["colTitle","tfColTitle",1],["colText","tfColText",1],
+ ["colEyebrow","tfColEyebrow",0],["colTitle","tfColTitle",1],["colText","tfColText",1],
  ["designsEyebrow","tfDesignsEyebrow",0],["designsTitle","tfDesignsTitle",1],["designsText","tfDesignsText",1],["portfolioEyebrow","tfPortfolioEyebrow",0],["portfolioTitle","tfPortfolioTitle",1],["portfolioText","tfPortfolioText",1],
  ["aboutEyebrow","tfAboutEyebrow",0],["aboutTitle","tfAboutTitle",1],["aboutIntro","tfAboutIntro",1],["aboutHeritageTitle","tfAboutHeritageTitle",1],["aboutHeritageP1","tfAboutHeritageP1",1],["aboutHeritageP2","tfAboutHeritageP2",1],["aboutHeritageP3","tfAboutHeritageP3",1],["aboutVisionP","tfAboutVisionP",1],["aboutMissionP","tfAboutMissionP",1],["aboutCtaTitle","tfAboutCtaTitle",1],["aboutCtaText","tfAboutCtaText",1],
  ["svcEyebrow","tfSvcEyebrow",0],["svcTitle","tfSvcTitle",1],["svcText","tfSvcText",1],
- ["storyEyebrow","tfStoryEyebrow",0],["storyTitle","tfStoryTitle",1],["storyP1","tfStoryP1",1],["storyP2","tfStoryP2",1],
+ 
  ["visionEyebrow","tfVisionEyebrow",0],["visionTitle","tfVisionTitle",1],["visionIntro","tfVisionIntro",1],
  ["visionP1T","tfVisionP1T",0],["visionP1P","tfVisionP1P",1],["visionP2T","tfVisionP2T",0],["visionP2P","tfVisionP2P",1],
  ["visionP3T","tfVisionP3T",0],["visionP3P","tfVisionP3P",1],["visionAlignTitle","tfVisionAlignTitle",1],
  ["visionCtaTitle","tfVisionCtaTitle",1],["visionCtaText","tfVisionCtaText",1],
- ["newsEyebrow","tfNewsEyebrow",0],["newsTitle","tfNewsTitle",1],["newsText","tfNewsText",1],["footText","tfFootText",1]];
+ ["lgHeroCardT","tfLgHeroCardT",1],["lgApproachP","tfLgApproachP",1],["lgTailoredT","tfLgTailoredT",1],["lgSpacesT","tfLgSpacesT",1],["footText","tfFootText",1]];
 function textValue(lang,key){return (SITE_TEXT[lang]&&SITE_TEXT[lang][key])||I18N[lang][key]||"";}
 function renderSiteTextFields(){
   ["en","ar"].forEach(function(lang){
@@ -3590,7 +4076,7 @@ document.addEventListener("error",function(e){
   var dc={phone:"+966 51 143 5450",whatsapp:"+966 51 143 5450",email:"info@aqiqdesigns.com",address:"Building No: 7348, Al Najah Street, Al Munisiyah Dist, 4380",city:"Riyadh, Saudi Arabia",hours:"Saturday – Thursday: 9:00 AM – 9:00 PM · Friday: 4:00 PM – 9:00 PM"};
   Object.keys(dc).forEach(function(k){if(!CONTACT[k]||CONTACT[k]==="hello@aqiq.example")CONTACT[k]=dc[k];});
   try{localStorage.setItem("aqiq-contact-v1",JSON.stringify(CONTACT));}catch(e){}
-  ["en","ar"].forEach(function(l){if(SITE_TEXT[l])["storyEyebrow","storyTitle","storyP1","storyP2","trustLabel","trustDeliveryT","trustDeliveryP","trustInstallT","trustInstallP","trustWarrantyT","trustWarrantyP","trustConsultT","trustConsultP","catEyebrow","catTitle"].forEach(function(k){delete SITE_TEXT[l][k];});});
+  ["en","ar"].forEach(function(l){if(SITE_TEXT[l])["storyEyebrow","storyTitle","storyP1","storyP2","trustLabel","catEyebrow","catTitle"].forEach(function(k){delete SITE_TEXT[l][k];});});
   try{localStorage.setItem("aqiq-site-text-v1",JSON.stringify(SITE_TEXT));}catch(e){}
   localStorage.setItem("aqiq-import-version","20261223-9");
  }catch(e){}
@@ -4545,4 +5031,177 @@ if(document.getElementById("dashList")){
   if(typeof renderDashboard==="function")renderDashboard();
 }
 window.__aqiqOpenProductDetail=openDetail;
+})();
+
+/* LAGO template images + carousel */
+(function(){function hydrate(){if(!window.AQIQ_LAGO)return;document.querySelectorAll("[data-lago]").forEach(function(img){var src=window.AQIQ_LAGO[img.dataset.lago];if(src&&img.getAttribute("src")!==src)img.src=src;});}
+hydrate();document.addEventListener("DOMContentLoaded",hydrate);
+var car=document.getElementById("lagoCarousel");
+if(car){var step=function(){return Math.min(car.clientWidth*.7,780);};
+var pv=document.getElementById("lagoPrev"),nx=document.getElementById("lagoNext");
+if(pv)pv.addEventListener("click",function(){car.scrollBy({left:-step(),behavior:"smooth"});});
+if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:"smooth"});});}})();
+
+/* v9: LAGO-only home, every tab its own view (hash routing) */
+(function aqiqViewRouter(){
+  if(!document.body||!document.body.classList.contains("shop-page"))return;
+  if(typeof I18N!=="undefined"){I18N.en.backHome="Back to home";I18N.ar.backHome="العودة إلى الرئيسية";I18N.en.offersEmpty="No offers right now — check back soon.";I18N.ar.offersEmpty="لا توجد عروض حالياً — تابعنا قريباً.";}
+  var VIEWS={collection:["collection"],catalog:["catalog"],portfolio:["portfolio"],about:["hero","about"],services:["services"],offers:["offers"],reviews:["reviews"],vision:["vision"],faq:["faq"],contact:["contact"]};
+  var HOME_SEL=".lago-hero,.lago-approach,.lago-services,.lago-tailored,.lago-journal,.lago-why,.lago-cta,.lago-strip";
+  var main=document.querySelector("main");if(!main)return;
+  var sections=Array.prototype.slice.call(main.querySelectorAll(":scope > section"));
+  function viewOf(sec){
+    if(sec.matches(HOME_SEL))return "home";
+    for(var v in VIEWS){if(VIEWS[v].indexOf(sec.id)>=0)return v;}
+    return "home";
+  }
+  sections.forEach(function(sec){sec.dataset.aqiqView=viewOf(sec);});
+  /* back bars before each tab view's first section */
+  Object.keys(VIEWS).forEach(function(v){
+    var first=document.getElementById(VIEWS[v][0]);if(!first)return;
+    var bar=document.createElement("div");bar.className="view-backbar";bar.dataset.aqiqView=v;
+    bar.innerHTML='<a class="view-back" href="#home"><span aria-hidden="true">←</span><span data-i18n="backHome">Back to home</span></a><span class="view-name"></span>';
+    var label=document.querySelector('.mobile-menu a[href="#'+v+'"]');
+    if(label)bar.querySelector(".view-name").textContent=label.textContent;
+    first.parentNode.insertBefore(bar,first);
+  });
+  var offersNote=document.createElement("p");offersNote.className="offers-empty";offersNote.dataset.aqiqView="offers";offersNote.setAttribute("data-i18n","offersEmpty");offersNote.textContent="No offers right now — check back soon.";
+  var offersSec=document.getElementById("offers");if(offersSec)offersSec.parentNode.insertBefore(offersNote,offersSec.nextSibling);
+  var current=null;
+  function show(view,scrollTarget){
+    current=view;document.body.dataset.aqiqView=view;
+    sections.forEach(function(sec){sec.classList.toggle("aqiq-view-active",sec.dataset.aqiqView===view);});
+    document.querySelectorAll(".view-backbar").forEach(function(b){b.classList.toggle("aqiq-view-active",b.dataset.aqiqView===view);});
+    if(view==="offers"&&offersSec){
+      var empty=!offersSec.querySelector(".offer-card");
+      offersNote.classList.toggle("aqiq-view-active",empty);
+      if(empty)offersSec.hidden=false;
+    }else offersNote.classList.remove("aqiq-view-active");
+    document.querySelectorAll('.topnav-links a,.lago-cols a,.mobile-menu a,.hero-glass a').forEach(function(a){
+      if(a.getAttribute("href")==="#"+view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    });
+    var mm=document.getElementById("mobileMenu");if(mm)mm.hidden=true;
+    var mb=document.getElementById("menuBtn");if(mb)mb.setAttribute("aria-expanded","false");
+    if(scrollTarget){var el=document.getElementById(scrollTarget);if(el){el.scrollIntoView();return;}}
+    window.scrollTo(0,0);
+  }
+  function route(){
+    var hash=(window.location.hash||"").replace(/^#/,"");
+    if(hash==="bag"){if(!current)show("home");var ob=document.getElementById("openBag");if(ob)ob.click();return;}
+    var drawer=document.getElementById("drawer");
+    if(drawer&&drawer.classList.contains("open")){var cb=document.getElementById("closeBag");if(cb)cb.click();}
+    if(!hash||hash==="home"||hash==="top"){show("home");return;}
+    if(/^catalog-.+/.test(hash)){show("catalog");return;}
+    if(VIEWS[hash]){show(hash);return;}
+    if(hash==="inquiry"){show("services","inquiry");return;}
+    var el=document.getElementById(hash);
+    if(el){var sec=el.closest?el.closest("main > section"):null;show(sec?sec.dataset.aqiqView||"home":"home",hash);return;}
+    show("home");
+  }
+  document.addEventListener("click",function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;
+    var hash=a.getAttribute("href").slice(1);
+    if(hash==="bag"){e.preventDefault();history.pushState(null,"","#bag");route();return;}
+    var view=null;
+    if(!hash||hash==="home"||hash==="top")view="home";
+    else if(VIEWS[hash])view=hash;
+    else if(hash==="inquiry")view="services";
+    else if(/^catalog-.+/.test(hash))view="catalog";
+    else{var el=document.getElementById(hash);if(el&&el.closest){var sec=el.closest("main > section");if(sec)view=sec.dataset.aqiqView;}}
+    if(!view)return;
+    e.preventDefault();
+    if(window.location.hash!=="#"+hash)history.pushState(null,"","#"+hash);
+    if(hash==="inquiry")show("services","inquiry");
+    else if(view==="home"&&hash!=="home"&&hash!=="top"&&hash)show("home",hash);
+    else show(view);
+  },true);
+  window.addEventListener("hashchange",route);
+  window.addEventListener("popstate",route);
+  route();
+})();
+
+/* v10: sticky glass nav shrink + drawer outside-click */
+(function(){
+  var bar=document.getElementById("topNav");if(!bar)return;
+  function onScroll(){bar.classList.toggle("scrolled",window.scrollY>36);}
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  document.addEventListener("click",function(e){
+    var menu=document.getElementById("mobileMenu"),btn=document.getElementById("menuBtn");
+    if(!menu||menu.hidden)return;
+    if(!menu.contains(e.target)&&btn&&!btn.contains(e.target)){menu.hidden=true;btn.setAttribute("aria-expanded","false");document.body.classList.remove("menu-open");}
+  });
+})();
+
+/* v15: cinematic 3D hero — mouse parallax, scroll zoom, play/pause */
+(function(){
+  var hero=document.getElementById("lagoHero3d");if(!hero)return;
+  var stage=hero.querySelector(".hero3d-stage"),btn=document.getElementById("hero3dPlay");
+  if(typeof I18N!=="undefined"){
+    Object.assign(I18N.en,{hero3dBadge:"3D Interior View",hero3dSofa:"Modular Sofa Set",hero3dTable:"Coffee Table",hero3dLounge:"Chaise Lounge Sofa",hero3dShop:"Shop",hero3dPause:"Pause",hero3dPlay:"Play"});
+    Object.assign(I18N.ar,{hero3dBadge:"عرض داخلي ثلاثي الأبعاد",hero3dSofa:"طقم كنب قابل للتركيب",hero3dTable:"طاولة قهوة",hero3dLounge:"كرسي استرخاء شيزلونج",hero3dShop:"تسوّق",hero3dPause:"إيقاف",hero3dPlay:"تشغيل"});
+  }
+  /* Hero keys register after the initial applyLang(), which left raw keys
+     (e.g. "hero3dBadge") on the badge/hotspots — re-apply hero labels now
+     that the translations exist. Later language toggles re-run applyLang()
+     with the keys registered, and label() below owns Play/Pause. */
+  if(typeof t==="function")hero.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.dataset.i18n);});
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playing=!reduced,tx=0,ty=0,cx=0,cy=0,raf=null;
+  function label(){
+    if(!btn)return;
+    var ar=document.documentElement.lang==="ar"||document.documentElement.dir==="rtl";
+    var txt=btn.querySelector("[data-i18n]");
+    if(txt){txt.dataset.i18n=playing?"hero3dPause":"hero3dPlay";txt.textContent=ar?(playing?"إيقاف":"تشغيل"):(playing?"Pause":"Play");}
+    var icon=btn.querySelector(".hero3d-play-icon");if(icon)icon.textContent=playing?"❚❚":"▶";
+    btn.setAttribute("aria-pressed",playing?"true":"false");
+    btn.setAttribute("aria-label",(playing?"Pause":"Play")+" 3D hero animation");
+  }
+  function apply(){
+    hero.classList.toggle("is-paused",!playing);label();
+  }
+  if(btn)btn.addEventListener("click",function(){playing=!playing;apply();});
+  function loop(){
+    cx+=(tx-cx)*.055;cy+=(ty-cy)*.055;
+    if(stage){stage.style.setProperty("--mx",cx.toFixed(3));stage.style.setProperty("--my",cy.toFixed(3));}
+    if(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)raf=requestAnimationFrame(loop);else raf=null;
+  }
+  function kick(){if(!raf&&!reduced)raf=requestAnimationFrame(loop);}
+  hero.addEventListener("pointermove",function(e){
+    if(reduced||e.pointerType==="touch")return;
+    var r=hero.getBoundingClientRect();
+    tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;kick();
+  },{passive:true});
+  hero.addEventListener("pointerleave",function(){tx=0;ty=0;kick();},{passive:true});
+  function onScroll(){
+    if(!stage)return;
+    var r=hero.getBoundingClientRect();
+    var p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height)));
+    stage.style.setProperty("--scrollZoom",p.toFixed(3));
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  if("IntersectionObserver" in window){
+    var wasPlaying=playing;
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting){wasPlaying=playing;hero.classList.add("is-paused");}
+        else if(wasPlaying&&playing)hero.classList.remove("is-paused");
+      });
+    },{threshold:.08}).observe(hero);
+  }
+  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
+  apply();
+})();
+
+/* v20261225-2: hero glass group menus (Studio/Services/Projects/Connect) */
+(function(){
+  var bar=document.querySelector(".hero-glass");if(!bar)return;
+  var groups=Array.prototype.slice.call(bar.querySelectorAll(".hg-group"));
+  function closeAll(except){groups.forEach(function(g){if(g!==except){g.classList.remove("open");var b=g.querySelector(".hg-btn");if(b)b.setAttribute("aria-expanded","false");}});}
+  groups.forEach(function(g){
+    var btn=g.querySelector(".hg-btn");if(!btn)return;
+    btn.addEventListener("click",function(e){e.stopPropagation();var open=g.classList.contains("open");closeAll(g);g.classList.toggle("open",!open);btn.setAttribute("aria-expanded",!open?"true":"false");});
+    g.querySelectorAll(".hg-menu a").forEach(function(a){a.addEventListener("click",function(){closeAll(null);});});
+  });
+  document.addEventListener("click",function(e){if(!bar.contains(e.target))closeAll(null);});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll(null);});
 })();
