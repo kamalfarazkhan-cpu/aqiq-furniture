@@ -2881,3 +2881,44 @@ img{image-rendering:auto;image-rendering:high-quality}
 .rev-admin-row{align-items:center}
 .rev-photo-preview{display:inline-flex;margin-top:8px}
 .review-card h3{margin:2px 0 0}
+
+/* ===== v20261225-13: 5 truly different catalog layouts ===== */
+/* 1 Luxury dark spread: large 2-col */
+#catalog[data-cat-design="luxury"] .cat-pro-grid{grid-template-columns:repeat(2,1fr);gap:26px}
+#catalog[data-cat-design="luxury"] .cat-prod-photo{height:330px}
+#catalog[data-cat-design="luxury"] .cat-download-bar{text-align:center;justify-content:center}
+#catalog[data-cat-design="luxury"] .cat-download-btns{justify-content:center}
+/* 2 Classic price list: table rows */
+#catalog[data-cat-design="classic"] .cat-pro-grid{grid-template-columns:1fr;gap:0}
+#catalog[data-cat-design="classic"] .cat-prod{flex-direction:row!important;border:0;border-bottom:1px solid #d8c9a3;border-radius:0!important;box-shadow:none;background:transparent!important}
+#catalog[data-cat-design="classic"] .cat-prod-photo{width:280px;flex:none;height:210px}
+#catalog[data-cat-design="classic"] .cat-prod-body{flex:1}
+#catalog[data-cat-design="classic"] .cat-prod-prices{margin-inline-start:auto;text-align:end}
+#catalog[data-cat-design="classic"] .cat-svc{border:0;border-bottom:1px solid #d8c9a3;border-radius:0!important;background:transparent!important}
+#catalog[data-cat-design="classic"] .cat-download-bar{border-inline-start:12px solid #8a6a2f;border-radius:4px}
+/* 3 Modern minimal grid: 4-col small, name+price */
+#catalog[data-cat-design="minimal"] .cat-pro-grid{grid-template-columns:repeat(4,1fr);gap:14px}
+#catalog[data-cat-design="minimal"] .cat-prod-photo{height:170px}
+#catalog[data-cat-design="minimal"] .cat-prod-desc,#catalog[data-cat-design="minimal"] .cat-prod ul,#catalog[data-cat-design="minimal"] .cat-prod h5,#catalog[data-cat-design="minimal"] .cat-prod-options{display:none}
+#catalog[data-cat-design="minimal"] .cat-prod h4{font-size:17px!important;font-weight:700}
+#catalog[data-cat-design="minimal"] .cat-services{grid-template-columns:repeat(4,1fr)}
+/* 4 Editorial magazine: huge alternating */
+#catalog[data-cat-design="editorial"] .cat-pro-grid{grid-template-columns:1fr;gap:44px}
+#catalog[data-cat-design="editorial"] .cat-prod{flex-direction:row!important}
+#catalog[data-cat-design="editorial"] .cat-prod:nth-child(even){flex-direction:row-reverse!important}
+#catalog[data-cat-design="editorial"] .cat-prod-photo{width:58%;flex:none;height:430px}
+#catalog[data-cat-design="editorial"] .cat-prod-body{justify-content:center;padding:34px}
+#catalog[data-cat-design="editorial"] .cat-svc{border:0;border-inline-start:6px solid #6d1f2c;background:transparent!important;border-radius:0!important}
+/* 5 Heritage story: patterned framed */
+#catalog[data-cat-design="heritage"] .cat-prod,#catalog[data-cat-design="heritage"] .cat-svc{outline:1px solid #c9a45c;outline-offset:-8px;border-radius:4px!important}
+#catalog[data-cat-design="heritage"] .cat-cat-head{justify-content:center;text-align:center;border-bottom:3px double #14532d;padding-bottom:10px}
+#catalog[data-cat-design="heritage"] .cat-download-bar{text-align:center;justify-content:center}
+#catalog[data-cat-design="heritage"] .cat-download-btns{justify-content:center}
+#catalog[data-cat-design="heritage"] .cat-prod-photo{height:290px}
+@media(max-width:900px){
+ #catalog[data-cat-design="luxury"] .cat-pro-grid,#catalog[data-cat-design="minimal"] .cat-pro-grid{grid-template-columns:repeat(2,1fr)}
+ #catalog[data-cat-design="minimal"] .cat-services{grid-template-columns:repeat(2,1fr)}
+ #catalog[data-cat-design="editorial"] .cat-prod,#catalog[data-cat-design="editorial"] .cat-prod:nth-child(even),#catalog[data-cat-design="classic"] .cat-prod{flex-direction:column!important}
+ #catalog[data-cat-design="editorial"] .cat-prod-photo,#catalog[data-cat-design="classic"] .cat-prod-photo{width:100%;height:260px}
+}
+@media(max-width:560px){#catalog[data-cat-design="luxury"] .cat-pro-grid{grid-template-columns:1fr}}
