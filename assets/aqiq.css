@@ -2872,3 +2872,12 @@ img{image-rendering:auto;image-rendering:high-quality}
 .contact-map-frame iframe{display:block;width:100%;height:360px;border:0}
 .contact-map-open{margin-top:12px}
 @media(max-width:640px){.contact-map-frame iframe{height:300px}}
+
+/* v20261225-12 reviewer photos */
+.rev-head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.rev-avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(201,164,92,.65);box-shadow:0 10px 24px -12px rgba(0,0,0,.55)}
+.rev-initials{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#2a2113,#17130c);color:#e8cf9a;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;letter-spacing:.04em}
+.rev-avatar-sm{width:44px;height:44px;font-size:17px}
+.rev-admin-row{align-items:center}
+.rev-photo-preview{display:inline-flex;margin-top:8px}
+.review-card h3{margin:2px 0 0}
