@@ -2882,7 +2882,7 @@ img{image-rendering:auto;image-rendering:high-quality}
 .rev-photo-preview{display:inline-flex;margin-top:8px}
 .review-card h3{margin:2px 0 0}
 
-/* ===== v20261225-14: 5 truly different catalog layouts ===== */
+/* ===== v20261225-15: 5 truly different catalog layouts ===== */
 /* 1 Luxury dark spread: large 2-col */
 #catalog[data-cat-design="luxury"] .cat-pro-grid{grid-template-columns:repeat(2,1fr);gap:26px}
 #catalog[data-cat-design="luxury"] .cat-prod-photo{height:330px}
@@ -2923,7 +2923,7 @@ img{image-rendering:auto;image-rendering:high-quality}
 }
 @media(max-width:560px){#catalog[data-cat-design="luxury"] .cat-pro-grid{grid-template-columns:1fr}}
 
-/* ===== v20261225-14: home images clearly visible + high quality ===== */
+/* ===== v20261225-15: home images clearly visible + high quality ===== */
 /* Gentler hero camera: 1.36x zoom on a 1000px render was the main blur source */
 @keyframes hero3dCamera{
  0%{transform:scale(1.0) translate3d(1.2%,.8%,0) rotate(.001deg)}
@@ -2956,3 +2956,13 @@ img{image-rendering:auto;image-rendering:high-quality}
 .hero3d-main img,.hero3d-back img{object-position:center 40%}
 .lago-tailored-copy{background:rgba(18,14,9,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:20px 24px;border-radius:18px;border:1px solid rgba(255,255,255,.22)}
 .lago-tailored-copy h2{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+
+/* v20261225-15 Home Media manager */
+.home-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:18px 0}
+.home-media-card{display:flex;flex-direction:column;gap:9px;border:1px solid rgba(201,164,92,.35);border-radius:16px;padding:12px;background:rgba(255,255,255,.03)}
+.home-media-card img{width:100%;height:150px;object-fit:cover;border-radius:11px;filter:brightness(1.03) contrast(1.04) saturate(1.06)}
+.home-media-card strong{font-size:14px;line-height:1.35}
+.home-media-state{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c9a45c;font-weight:700}
+.home-media-upload{text-align:center;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.home-media-url{display:flex;gap:6px}.home-media-url input{flex:1;min-width:0;min-height:42px}
+.home-media-btns{display:flex;gap:6px;flex-wrap:wrap}.home-media-btns .ctrl-btn{min-height:42px}

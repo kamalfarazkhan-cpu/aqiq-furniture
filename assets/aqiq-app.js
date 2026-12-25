@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261225-14";var AQIQ_VERSION="20261225-14";
+window.__aqiqVersion="20261225-15";var AQIQ_VERSION="20261225-15";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -589,8 +589,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261225-14")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261225-14");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261225-15")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261225-15");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -2335,9 +2335,9 @@ function applyPermissions(){
   updateMailBadge();
   if(me&&DASH_ADMIN_ONLY[dashRoute]&&!admin)switchDashTab("home",{replace:true});
 }
-var DASH_ADMIN_ONLY={tour:1,main:1,catalog:1,portfolio:1,about:1,employees:1,content:1,categories:1,offers:1,reviews:1,faq:1,docs:1,services:1};
-var DASH_SECTIONS={tour:"tabTour",main:"tabMain",catalog:"tabCatalog",portfolio:"tabPortfolio",about:"tabAbout",categories:"tabCategories",offers:"tabOffers",reviews:"tabReviews",faq:"tabFaq",docs:"tabDocs",inquiries:"tabInquiries",mail:"tabMail",employees:"tabEmployees",content:"tabContent",services:"tabServices"};
-var DASH_PANELS={tour:"dashTourPanel",main:"dashMainPanel",catalog:"dashCatalogPanel",portfolio:"dashPortfolioPanel",about:"dashAboutPanel",categories:"dashCategoriesPanel",offers:"dashOffersPanel",reviews:"dashReviewsPanel",faq:"dashFaqPanel",docs:"dashDocsPanel",inquiries:"dashInqPanel",mail:"dashMailPanel",employees:"dashEmployeesPanel",content:"dashContentPanel",services:"dashServicesPanel"};
+var DASH_ADMIN_ONLY={tour:1,main:1,catalog:1,portfolio:1,about:1,employees:1,content:1,categories:1,offers:1,reviews:1,faq:1,docs:1,services:1,media:1};
+var DASH_SECTIONS={tour:"tabTour",main:"tabMain",catalog:"tabCatalog",portfolio:"tabPortfolio",about:"tabAbout",categories:"tabCategories",offers:"tabOffers",reviews:"tabReviews",faq:"tabFaq",docs:"tabDocs",inquiries:"tabInquiries",mail:"tabMail",employees:"tabEmployees",content:"tabContent",services:"tabServices",media:"tabMedia"};
+var DASH_PANELS={tour:"dashTourPanel",main:"dashMainPanel",catalog:"dashCatalogPanel",portfolio:"dashPortfolioPanel",about:"dashAboutPanel",categories:"dashCategoriesPanel",offers:"dashOffersPanel",reviews:"dashReviewsPanel",faq:"dashFaqPanel",docs:"dashDocsPanel",inquiries:"dashInqPanel",mail:"dashMailPanel",employees:"dashEmployeesPanel",content:"dashContentPanel",services:"dashServicesPanel",media:"dashMediaPanel"};
 var dashRoute="home";
 function syncDashCardBadges(){
   [["revBadge","cardRevBadge"],["inqBadge","cardInqBadge"],["mailBadge","cardMailBadge"],["revBadge","sideRevBadge"],["inqBadge","sideInqBadge"],["mailBadge","sideMailBadge"]].forEach(function(pair){
@@ -2410,8 +2410,8 @@ if(DASH_PAGE)window.addEventListener("hashchange",function(){
   if(currentUser())switchDashTab(dashHashRoute(),{fromHash:true});
 });
 setInterval(syncDashCardBadges,1500);
-/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20261225-14) ===== */
-var DASH_GROUPS={home:"dashGroupOverview",main:"dashGroupShop",categories:"dashGroupShop",catalog:"dashGroupShop",offers:"dashGroupShop",tour:"dashGroupContent",portfolio:"dashGroupContent",about:"dashGroupContent",reviews:"dashGroupContent",faq:"dashGroupContent",content:"dashGroupContent",services:"dashGroupContent",docs:"dashGroupBusiness",inquiries:"dashGroupBusiness",mail:"dashGroupBusiness",employees:"dashGroupBusiness"};
+/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20261225-15) ===== */
+var DASH_GROUPS={home:"dashGroupOverview",main:"dashGroupShop",categories:"dashGroupShop",catalog:"dashGroupShop",offers:"dashGroupShop",tour:"dashGroupContent",portfolio:"dashGroupContent",about:"dashGroupContent",reviews:"dashGroupContent",faq:"dashGroupContent",content:"dashGroupContent",services:"dashGroupContent",media:"dashGroupContent",docs:"dashGroupBusiness",inquiries:"dashGroupBusiness",mail:"dashGroupBusiness",employees:"dashGroupBusiness"};
 function updateDashChrome(which){
   var g=document.getElementById("dashCrumbGroup"),here=document.getElementById("dashCrumbHere"),sep=document.getElementById("dashCrumbSep2");
   if(g)g.textContent=t(DASH_GROUPS[which]||"dashGroupOverview");
@@ -3297,11 +3297,11 @@ var CAT_SERVICES=[
  {id:"consultation",icon:"✎",titleKey:"lgConsult",descKey:"lgHeroCardP",includes:["lgIncConcept","lgIncMaterial","lgIncStyling"]}
 ];
 
-/* ===== Services highlight (20261225-14): dashboard-managed, home + Services tab + catalog ===== */
+/* ===== Services highlight (20261225-15): dashboard-managed, home + Services tab + catalog ===== */
 var SVC_CUSTOM={overrides:{},custom:[],order:null};
 try{var _sv=JSON.parse(localStorage.getItem("aqiq-services-v1")||"null");if(_sv&&typeof _sv==="object")SVC_CUSTOM=Object.assign(SVC_CUSTOM,_sv);}catch(e){}
 function saveServices(){try{localStorage.setItem("aqiq-services-v1",JSON.stringify(SVC_CUSTOM));return true;}catch(e){return false;}}
-/* v20261225-14 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
+/* v20261225-15 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
 (function(){var old={"Indoor Interior Design":1,"Electrical Design — Indoor & Commercial":1,"Mechanical Design — Indoor & Commercial":1,"التصميم الداخلي":1,"التصميم الكهربائي — داخلي وتجاري":1,"التصميم الميكانيكي — داخلي وتجاري":1};var changed=false;
 ["indoor","electrical","mechanical"].forEach(function(id){var o=SVC_CUSTOM.overrides&&SVC_CUSTOM.overrides[id];if(o&&(old[o.title]||old[o.titleAr])){delete o.title;delete o.titleAr;delete o.desc;delete o.descAr;changed=true;}});
 if(changed)saveServices();})();
@@ -5300,7 +5300,7 @@ window.__aqiqOpenProductDetail=openDetail;
 })();
 
 /* LAGO template images + carousel */
-/* v20261225-14 home HQ: LAGO screenshot crops were 165-627px wide and stretched
+/* v20261225-15 home HQ: LAGO screenshot crops were 165-627px wide and stretched
    over 430-1440px slots (blur + baked-in UI fragments). Home slots now use the
    highest-resolution existing AQIQ photos (1200-1600px tour renders, portfolio
    and imported project photos). Dashboard/home override: localStorage
@@ -5315,6 +5315,81 @@ return HQ[key]||(window.AQIQ_LAGO||{})[key];}
 function hydrate(){document.querySelectorAll("[data-lago]").forEach(function(img){var src=hqSrc(img.dataset.lago);if(src&&img.getAttribute("src")!==src)img.src=src;
 img.decoding=img.dataset.lago==="hero"?"sync":"async";});}
 hydrate();document.addEventListener("DOMContentLoaded",hydrate);
+
+Object.assign(I18N.en,{"tabMedia":"Home Media","secDescMedia":"Every home, About and Vision photo — change, delete, reorder","mediaManage":"Home & website media","mediaManageText":"Every photo on the home page, About heritage and Vision 2030. Upload to change, delete to restore the original, use ↑ ↓ to reorder groups. Changes show on the website immediately in this browser.","mediaResetAll":"Restore all original photos","mediaChange":"Change photo","mediaDelete":"Delete / restore original","mediaUrlPh":"…or paste image URL","mediaApplyUrl":"Apply URL","mediaSaved":"Photo updated — the website is refreshed ✦","mediaReset":"Original photo restored ✦","mediaCustom":"Custom","mediaOriginal":"Original"});
+Object.assign(I18N.ar,{"tabMedia":"صور الصفحة الرئيسية","secDescMedia":"كل صور الرئيسية ومن نحن والرؤية — تغيير وحذف وترتيب","mediaManage":"صور الصفحة الرئيسية والموقع","mediaManageText":"كل صورة في الصفحة الرئيسية وتراث من نحن ورؤية 2030. ارفع للتغيير، احذف لاستعادة الأصلية، واستخدم ↑ ↓ لإعادة الترتيب. تظهر التغييرات في الموقع فوراً في هذا المتصفح.","mediaResetAll":"استعادة كل الصور الأصلية","mediaChange":"تغيير الصورة","mediaDelete":"حذف / استعادة الأصلية","mediaUrlPh":"…أو الصق رابط صورة","mediaApplyUrl":"تطبيق الرابط","mediaSaved":"تم تحديث الصورة — الموقع محدّث ✦","mediaReset":"تمت استعادة الصورة الأصلية ✦","mediaCustom":"مخصصة","mediaOriginal":"أصلية"});
+var HOME_MEDIA_SLOTS=[
+ {key:"hero",en:"Home hero — 3D interior render",ar:"رئيسية — عرض داخلي ثلاثي الأبعاد"},
+ {key:"svc1",en:"Service photo 1 — Interior Design",ar:"صورة خدمة 1 — التصميم الداخلي",group:"svc"},
+ {key:"svc2",en:"Service photo 2 — Bespoke Furniture",ar:"صورة خدمة 2 — الأثاث المصمم",group:"svc"},
+ {key:"svc3",en:"Service photo 3 — Space Styling",ar:"صورة خدمة 3 — تنسيق المساحات",group:"svc"},
+ {key:"tailored",en:"Tailored Environments — full-width photo",ar:"بيئات مصممة — صورة عريضة"},
+ {key:"spaces",en:"Spaces Designed With Intention + hero card",ar:"مساحات مصممة بقصد + بطاقة البطل"},
+ {key:"journal",en:"Studio Journal photo",ar:"صورة مجلة الاستوديو"},
+ {key:"why1",en:"Why AQIQ carousel 1",ar:"لماذا عقيق 1",group:"why"},
+ {key:"why2",en:"Why AQIQ carousel 2",ar:"لماذا عقيق 2",group:"why"},
+ {key:"strip1",en:"Image strip 1",ar:"شريط الصور 1",group:"strip"},
+ {key:"strip2",en:"Image strip 2",ar:"شريط الصور 2",group:"strip"},
+ {key:"strip3",en:"Image strip 3",ar:"شريط الصور 3",group:"strip"},
+ {key:"aboutHeritage",en:"About Us — heritage photo",ar:"من نحن — صورة التراث"},
+ {key:"vision1",en:"Vision 2030 — pillar 1",ar:"رؤية 2030 — ركيزة 1",group:"vision"},
+ {key:"vision2",en:"Vision 2030 — pillar 2",ar:"رؤية 2030 — ركيزة 2",group:"vision"},
+ {key:"vision3",en:"Vision 2030 — pillar 3",ar:"رؤية 2030 — ركيزة 3",group:"vision"}];
+function homeMediaOverrides(){try{return JSON.parse(localStorage.getItem("aqiq-home-images-v1")||"{}")||{};}catch(e){return {};}}
+function homeMediaDefault(key){var A=window.__AQIQ_ASSETS||{},P=window.__AQIQ_PORTFOLIO_IMAGES||{};
+ var D={hero:(window.AQIQ_LAGO||{}).hero,svc1:A.i7,svc2:A.i8,svc3:A.i6,tailored:A.i1,spaces:A.i9,
+ journal:P["modern-apartment.jpg"],why1:A.i3,why2:A.i2,strip1:A.i0,strip2:P["duplex-apartment.jpg"],
+ strip3:importedSrc("assets/imported/project-contemporary-villa.jpg"),
+ aboutHeritage:importedSrc("assets/imported/project-luxury-duplex-apartment.jpg"),
+ vision1:importedSrc("assets/imported/project-luxury-duplex-apartment.jpg"),
+ vision2:importedSrc("assets/imported/project-modern-office-space.jpg"),
+ vision3:importedSrc("assets/imported/project-contemporary-villa.jpg")};
+ return D[key];}
+function homeMediaSrc(key){var ov=homeMediaOverrides();return ov[key]||homeMediaDefault(key);}
+function saveHomeMedia(ov){try{localStorage.setItem("aqiq-home-images-v1",JSON.stringify(ov));return true;}
+ catch(e){var err=document.getElementById("homeMediaErr");if(err)err.textContent=t("tourQuota");return false;}}
+function applyHomeMedia(){document.querySelectorAll("[data-lago]").forEach(function(img){var src=homeMediaSrc(img.dataset.lago);if(src)img.src=src;});
+ document.querySelectorAll("[data-media]").forEach(function(img){var src=homeMediaSrc(img.dataset.media);if(src)img.src=src;});}
+function renderHomeMediaAdmin(){var box=document.getElementById("homeMediaList");if(!box)return;
+ var ov=homeMediaOverrides();
+ box.innerHTML=HOME_MEDIA_SLOTS.map(function(slot,i){
+  var custom=!!ov[slot.key];
+  return '<div class="home-media-card" data-media-card="'+slot.key+'">'+
+  '<img src="'+esc(homeMediaSrc(slot.key)||"")+'" alt="">'+
+  '<strong>'+esc(LANG==="ar"?slot.ar:slot.en)+'</strong>'+
+  '<span class="home-media-state">'+esc(custom?t("mediaCustom"):t("mediaOriginal"))+'</span>'+
+  '<label class="ctrl-btn home-media-upload">'+esc(t("mediaChange"))+'<input type="file" accept="image/*" hidden data-media-file="'+slot.key+'"></label>'+
+  '<span class="home-media-url"><input type="url" placeholder="'+esc(t("mediaUrlPh"))+'" data-media-url="'+slot.key+'"><button class="ctrl-btn" type="button" data-media-apply="'+slot.key+'">'+esc(t("mediaApplyUrl"))+'</button></span>'+
+  '<span class="home-media-btns">'+(slot.group?'<button class="ctrl-btn" type="button" data-media-move="'+slot.key+':-1" aria-label="Move up">↑</button><button class="ctrl-btn" type="button" data-media-move="'+slot.key+':1" aria-label="Move down">↓</button>':"")+
+  '<button class="ctrl-btn" type="button" data-media-delete="'+slot.key+'"'+(custom?"":" disabled")+'>'+esc(t("mediaDelete"))+'</button></span></div>';
+ }).join("");
+ box.querySelectorAll("[data-media-file]").forEach(function(inp){inp.addEventListener("change",function(){
+  var f=inp.files&&inp.files[0];if(!f)return;
+  processImageFile(f).then(function(src){var o=homeMediaOverrides();o[inp.dataset.mediaFile]=src;
+   if(saveHomeMedia(o)){renderHomeMediaAdmin();applyHomeMedia();toast(t("mediaSaved"));}})
+  .catch(function(e){var err=document.getElementById("homeMediaErr");if(err)err.textContent=e.message;});});});
+ box.querySelectorAll("[data-media-apply]").forEach(function(btn){btn.addEventListener("click",function(){
+  var inp=box.querySelector('[data-media-url="'+btn.dataset.mediaApply+'"]');var url=inp?inp.value.trim():"";
+  if(!/^https?:\/\//.test(url))return;var o=homeMediaOverrides();o[btn.dataset.mediaApply]=url;
+  if(saveHomeMedia(o)){renderHomeMediaAdmin();applyHomeMedia();toast(t("mediaSaved"));}});});
+ box.querySelectorAll("[data-media-delete]").forEach(function(btn){btn.addEventListener("click",function(){
+  var o=homeMediaOverrides();delete o[btn.dataset.mediaDelete];
+  if(saveHomeMedia(o)){renderHomeMediaAdmin();applyHomeMedia();toast(t("mediaReset"));}});});
+ box.querySelectorAll("[data-media-move]").forEach(function(btn){btn.addEventListener("click",function(){
+  var parts=btn.dataset.mediaMove.split(":"),key=parts[0],dir=+parts[1];
+  var slot=HOME_MEDIA_SLOTS.filter(function(x){return x.key===key;})[0];if(!slot||!slot.group)return;
+  var grp=HOME_MEDIA_SLOTS.filter(function(x){return x.group===slot.group;});
+  var idx=grp.map(function(x){return x.key;}).indexOf(key),j=idx+dir;
+  if(j<0||j>=grp.length)return;var other=grp[j].key;
+  var a=homeMediaSrc(key),b=homeMediaSrc(other),o=homeMediaOverrides();
+  o[key]=b;o[other]=a;
+  if(saveHomeMedia(o)){renderHomeMediaAdmin();applyHomeMedia();toast(t("mediaSaved"));}});});
+}
+renderHomeMediaAdmin();applyHomeMedia();
+if(typeof applyLang==="function")applyLang(LANG,false);
+var _hmReset=document.getElementById("homeMediaResetAll");
+if(_hmReset)_hmReset.addEventListener("click",function(){try{localStorage.removeItem("aqiq-home-images-v1");}catch(e){}
+ renderHomeMediaAdmin();applyHomeMedia();toast(t("mediaReset"));});
 var car=document.getElementById("lagoCarousel");
 if(car){var step=function(){return Math.min(car.clientWidth*.7,780);};
 var pv=document.getElementById("lagoPrev"),nx=document.getElementById("lagoNext");
@@ -5486,7 +5561,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
 })();
 
 
-/* v20261225-14 preview: home scroll animation + automation (preview only) */
+/* v20261225-15 preview: home scroll animation + automation (preview only) */
 (function(){
   if(!document.body||!document.body.classList.contains("shop-page"))return;
   if(!document.querySelector(".lago-hero"))return;
@@ -5678,7 +5753,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
   }
 })();
 
-/* ===== v20261225-14: full-view photos + professional catalog ===== */
+/* ===== v20261225-15: full-view photos + professional catalog ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catProContents:"Contents",catProPrice:"Price",catProStarting:"Starting from",catProFeatures:"Features",catProSpecs:"Specifications",catProOptions:"Options",catProView:"View details",catProFull:"Full view",catProClose:"Close",catProZoomIn:"Zoom in",catProZoomOut:"Zoom out",catProReset:"Reset",catProShowDesc:"Show descriptions",catProShowFeat:"Show features",catProShowSpecs:"Show specifications",catProPieces:"pieces",catProBack:"Visit our showroom",catProNote:"Every piece can be customized in size, material and colour. Contact AQIQ for a quotation."});
@@ -5905,7 +5980,7 @@ window.__aqiqCatalogHtml=function(){return catalogHtmlDoc(false);};
 renderFullCatalog();
 })();
 
-/* ===== v20261225-14: 5 selectable catalog designs (dashboard-managed, preview) ===== */
+/* ===== v20261225-15: 5 selectable catalog designs (dashboard-managed, preview) ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catDesignHead:"Catalog design (choose 1 of 5)",catDesignText:"Select a design — it applies to the website Catalog tab, the downloadable PDF/HTML catalog and the WhatsApp catalog. Preview it on the website before publishing.",catDesignPreview:"Preview catalog on website",catDesignActive:"Active design",catDesignSelect:"Select design",catDesignSaved:"Catalog design saved ✦",
@@ -5993,7 +6068,7 @@ buildPicker();applyDesign();renderFullCatalog();
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-lang],#langToggle,.lang-btn"))setTimeout(function(){var p=document.getElementById("catDesignPicker");if(p)p.remove();buildPicker();applyDesign();renderFullCatalog();},350);});
 })();
 
-/* ===== v20261225-14: high-quality picture rendering ===== */
+/* ===== v20261225-15: high-quality picture rendering ===== */
 (function(){
 "use strict";
 function enhance(img){
