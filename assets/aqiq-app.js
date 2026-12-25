@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261225-4";var AQIQ_VERSION="20261225-4";
+window.__aqiqVersion="20261225-5";var AQIQ_VERSION="20261225-5";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -582,8 +582,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261225-4")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261225-4");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261225-5")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261225-5");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -5207,7 +5207,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
 })();
 
 
-/* v20261225-4 preview: home scroll animation + automation (preview only) */
+/* v20261225-5 preview: home scroll animation + automation (preview only) */
 (function(){
   if(!document.body||!document.body.classList.contains("shop-page"))return;
   if(!document.querySelector(".lago-hero"))return;
@@ -5399,7 +5399,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
   }
 })();
 
-/* ===== v20261225-4: full-view photos + professional catalog ===== */
+/* ===== v20261225-5: full-view photos + professional catalog ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catProContents:"Contents",catProPrice:"Price",catProStarting:"Starting from",catProFeatures:"Features",catProSpecs:"Specifications",catProOptions:"Options",catProView:"View details",catProFull:"Full view",catProClose:"Close",catProZoomIn:"Zoom in",catProZoomOut:"Zoom out",catProReset:"Reset",catProShowDesc:"Show descriptions",catProShowFeat:"Show features",catProShowSpecs:"Show specifications",catProPieces:"pieces",catProBack:"Visit our showroom",catProNote:"Every piece can be customized in size, material and colour. Contact AQIQ for a quotation."});
@@ -5429,7 +5429,7 @@ function priceHtml(p,cls){
  if(!CAT_DL.showPrices)return "";
  var d=proDetails(p),start=Number(d.startingPrice||0),price=salePrice(p);
  var h='<div class="'+(cls||"cat-prod-prices")+'"><span><span class="cat-price-label">'+esc(t("catProPrice"))+'</span><b class="cat-prod-price">'+money(price)+'</b></span>';
- if(start&&start!==price)h+='<span><span class="cat-price-label">'+esc(t("catProStarting"))+'</span><b class="cat-prod-start">'+money(start)+'</b></span>';
+ if(start&&start<price)h+='<span><span class="cat-price-label">'+esc(t("catProStarting"))+'</span><b class="cat-prod-start">'+money(start)+'</b></span>';
  return h+"</div>";
 }
 /* ----- full-view lightbox ----- */
