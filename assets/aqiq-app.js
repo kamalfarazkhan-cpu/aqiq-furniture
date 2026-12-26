@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261226-5";var AQIQ_VERSION="20261226-5";
+window.__aqiqVersion="20261226-6";var AQIQ_VERSION="20261226-6";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -592,8 +592,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261226-5")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261226-5");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261226-6")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261226-6");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -2461,7 +2461,7 @@ if(DASH_PAGE)window.addEventListener("hashchange",function(){
   if(currentUser())switchDashTab(dashHashRoute(),{fromHash:true});
 });
 setInterval(syncDashCardBadges,1500);
-/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20261226-5) ===== */
+/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20261226-6) ===== */
 var DASH_GROUPS={home:"dashGroupOverview",main:"dashGroupShop",categories:"dashGroupShop",catalog:"dashGroupShop",offers:"dashGroupShop",tour:"dashGroupContent",portfolio:"dashGroupContent",about:"dashGroupContent",reviews:"dashGroupContent",faq:"dashGroupContent",content:"dashGroupContent",services:"dashGroupContent",media:"dashGroupContent",docs:"dashGroupBusiness",inquiries:"dashGroupBusiness",mail:"dashGroupBusiness",employees:"dashGroupBusiness"};
 function updateDashChrome(which){
   var g=document.getElementById("dashCrumbGroup"),here=document.getElementById("dashCrumbHere"),sep=document.getElementById("dashCrumbSep2");
@@ -3348,11 +3348,11 @@ var CAT_SERVICES=[
  {id:"consultation",icon:"✎",titleKey:"lgConsult",descKey:"lgHeroCardP",includes:["lgIncConcept","lgIncMaterial","lgIncStyling"]}
 ];
 
-/* ===== Services highlight (20261226-5): dashboard-managed, home + Services tab + catalog ===== */
+/* ===== Services highlight (20261226-6): dashboard-managed, home + Services tab + catalog ===== */
 var SVC_CUSTOM={overrides:{},custom:[],order:null};
 try{var _sv=JSON.parse(localStorage.getItem("aqiq-services-v1")||"null");if(_sv&&typeof _sv==="object")SVC_CUSTOM=Object.assign(SVC_CUSTOM,_sv);}catch(e){}
 function saveServices(){try{localStorage.setItem("aqiq-services-v1",JSON.stringify(SVC_CUSTOM));return true;}catch(e){return false;}}
-/* v20261226-5 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
+/* v20261226-6 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
 (function(){var old={"Indoor Interior Design":1,"Electrical Design — Indoor & Commercial":1,"Mechanical Design — Indoor & Commercial":1,"التصميم الداخلي":1,"التصميم الكهربائي — داخلي وتجاري":1,"التصميم الميكانيكي — داخلي وتجاري":1};var changed=false;
 ["indoor","electrical","mechanical"].forEach(function(id){var o=SVC_CUSTOM.overrides&&SVC_CUSTOM.overrides[id];if(o&&(old[o.title]||old[o.titleAr])){delete o.title;delete o.titleAr;delete o.desc;delete o.descAr;changed=true;}});
 if(changed)saveServices();})();
@@ -5480,7 +5480,7 @@ window.__aqiqOpenProductDetail=openDetail;
 })();
 
 /* LAGO template images + carousel */
-/* v20261226-5 home HQ: LAGO screenshot crops were 165-627px wide and stretched
+/* v20261226-6 home HQ: LAGO screenshot crops were 165-627px wide and stretched
    over 430-1440px slots (blur + baked-in UI fragments). Home slots now use the
    highest-resolution existing AQIQ photos (1200-1600px tour renders, portfolio
    and imported project photos). Dashboard/home override: localStorage
@@ -5574,7 +5574,7 @@ function clearHomeMediaOverlays(){
 }
 function mountHomeMedia(img,key,isFirst){
  var v=homeMediaValue(key),kind=homeMediaKind(v);
- if(kind==="image"){if(typeof v==="string"){img.src=v;}else if(v&&v.key){getModelBlob(v).then(function(b){if(b&&img.isConnected)img.src=URL.createObjectURL(b);});}else{var src=homeMediaDefault(key);if(src)img.src=src;}return;}
+ if(kind==="image"){img.removeAttribute("srcset");if(typeof v==="string"){img.src=v;}else if(v&&v.key){getModelBlob(v).then(function(b){if(b&&img.isConnected){img.removeAttribute("srcset");img.src=URL.createObjectURL(b);}});}else{var src=homeMediaDefault(key);if(src)img.src=src;}return;}
  if(!isFirst){var src2=homeMediaDefault(key);if(src2)img.src=src2;return;}
  var parent=img.parentElement;if(!parent)return;
  if(key==="hero"){var stage=document.querySelector(".hero3d-stage");if(stage)parent=stage;
@@ -5640,7 +5640,7 @@ function renderHomeMediaAdmin(){var box=document.getElementById("homeMediaList")
   function fail(m){if(err)err.textContent=m;}
   function saveVal(val){var o=homeMediaOverrides(),old=o[key];
    if(old&&typeof old==="object"&&old.key&&old.key!==val.key)deleteModelFile(old);
-   o[key]=val;if(saveHomeMedia(o)){renderHomeMediaAdmin();applyHomeMedia();toast(t("mediaSaved"));}}
+   o[key]=val;if(saveHomeMedia(o)){if(window.__aqiqHomeMediaMulti&&window.__aqiqHomeMediaMulti.clearSlot)window.__aqiqHomeMediaMulti.clearSlot(key);renderHomeMediaAdmin();applyHomeMedia();if(window.__aqiqHomeMediaMulti)window.__aqiqHomeMediaMulti.apply();toast(t("mediaSaved"));}}
   function handle(file){
    var ext=modelExtOf(file.name);
    if(HOME_CAD_EXTS.indexOf(ext)>-1){fail(t("mediaCad"));return;}
@@ -5667,12 +5667,12 @@ function renderHomeMediaAdmin(){var box=document.getElementById("homeMediaList")
   var uext=modelExtOf(url.split(/[?#]/)[0]);
   if(HOME_CAD_EXTS.indexOf(uext)>-1){var e2=document.getElementById("homeMediaErr");if(e2)e2.textContent=t("mediaCad");return;}
   o[btn.dataset.mediaApply]=MODEL_FORMATS.indexOf(uext)>-1?{type:"model",key:"",name:url.split("/").pop(),format:uext,url:url}:url;
-  if(saveHomeMedia(o)){renderHomeMediaAdmin();applyHomeMedia();toast(t("mediaSaved"));}});});
+  if(saveHomeMedia(o)){if(window.__aqiqHomeMediaMulti&&window.__aqiqHomeMediaMulti.clearSlot)window.__aqiqHomeMediaMulti.clearSlot(btn.dataset.mediaApply);renderHomeMediaAdmin();applyHomeMedia();if(window.__aqiqHomeMediaMulti)window.__aqiqHomeMediaMulti.apply();toast(t("mediaSaved"));}});});
  box.querySelectorAll("[data-media-delete]").forEach(function(btn){btn.addEventListener("click",function(){
   var o=homeMediaOverrides();var old=o[btn.dataset.mediaDelete];
   if(old&&typeof old==="object"&&old.key)deleteModelFile(old);
   delete o[btn.dataset.mediaDelete];
-  if(saveHomeMedia(o)){renderHomeMediaAdmin();applyHomeMedia();toast(t("mediaReset"));}});});
+  if(saveHomeMedia(o)){if(window.__aqiqHomeMediaMulti&&window.__aqiqHomeMediaMulti.clearSlot)window.__aqiqHomeMediaMulti.clearSlot(btn.dataset.mediaDelete);renderHomeMediaAdmin();applyHomeMedia();if(window.__aqiqHomeMediaMulti)window.__aqiqHomeMediaMulti.apply();toast(t("mediaReset"));}});});
  box.querySelectorAll("[data-media-move]").forEach(function(btn){btn.addEventListener("click",function(){
   var parts=btn.dataset.mediaMove.split(":"),key=parts[0],dir=+parts[1];
   var slot=HOME_MEDIA_SLOTS.filter(function(x){return x.key===key;})[0];if(!slot||!slot.group)return;
@@ -5703,6 +5703,7 @@ function renderHomeMediaAdmin(){var box=document.getElementById("homeMediaList")
 }
 renderHomeMediaAdmin();applyHomeMedia();
 window.__aqiqApplyHomeMedia=applyHomeMedia;window.__aqiqRenderHomeMediaAdmin=renderHomeMediaAdmin;
+window.__aqiqClearSingleMedia=function(key){var o=homeMediaOverrides();if(!(key in o))return;var old=o[key];if(old&&typeof old==="object"&&old.key)deleteModelFile(old);delete o[key];saveHomeMedia(o);renderHomeMediaAdmin();applyHomeMedia();};
 if(typeof applyLang==="function")applyLang(LANG,false);
 var _hmReset=document.getElementById("homeMediaResetAll");
 if(_hmReset)_hmReset.addEventListener("click",function(){var o=homeMediaOverrides();
@@ -5880,7 +5881,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
 })();
 
 
-/* v20261226-5 preview: home scroll animation + automation (preview only) */
+/* v20261226-6 preview: home scroll animation + automation (preview only) */
 (function(){
   if(!document.body||!document.body.classList.contains("shop-page"))return;
   if(!document.querySelector(".lago-hero"))return;
@@ -6071,7 +6072,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
   }
 })();
 
-/* ===== v20261226-5: full-view photos + professional catalog ===== */
+/* ===== v20261226-6: full-view photos + professional catalog ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catProContents:"Contents",catProPrice:"Price",catProStarting:"Starting from",catProFeatures:"Features",catProSpecs:"Specifications",catProOptions:"Options",catProView:"View details",catProFull:"Full view",catProClose:"Close",catProZoomIn:"Zoom in",catProZoomOut:"Zoom out",catProReset:"Reset",catProShowDesc:"Show descriptions",catProShowFeat:"Show features",catProShowSpecs:"Show specifications",catProPieces:"pieces",catProBack:"Visit our showroom",catProNote:"Every piece can be customized in size, material and colour. Contact AQIQ for a quotation."});
@@ -6298,7 +6299,7 @@ window.__aqiqCatalogHtml=function(){return catalogHtmlDoc(false);};
 renderFullCatalog();
 })();
 
-/* ===== v20261226-5: 5 selectable catalog designs (dashboard-managed, preview) ===== */
+/* ===== v20261226-6: 5 selectable catalog designs (dashboard-managed, preview) ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catDesignHead:"Catalog design (choose 1 of 20)",catDesignText:"Select a design — it applies to the website Catalog tab, the downloadable PDF/HTML catalog and the WhatsApp catalog. Preview it on the website before publishing.",catDesignPreview:"Preview catalog on website",catDesignActive:"Active design",catDesignSelect:"Select design",catDesignSaved:"Catalog design saved ✦",
@@ -6446,7 +6447,7 @@ buildPicker();applyDesign();renderFullCatalog();
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-lang],#langToggle,.lang-btn"))setTimeout(function(){var p=document.getElementById("catDesignPicker");if(p)p.remove();buildPicker();applyDesign();renderFullCatalog();},350);});
 })();
 
-/* ===== v20261226-5: high-quality picture rendering ===== */
+/* ===== v20261226-6: high-quality picture rendering ===== */
 (function(){
 "use strict";
 function enhance(img){
@@ -6459,14 +6460,14 @@ function enhance(img){
  if(!img.getAttribute("sizes"))img.setAttribute("sizes","(max-width:640px) 100vw,(max-width:1100px) 50vw,720px");
  /* srcset with the highest-res source we have (embedded original), no upscale candidates */
  var src=img.getAttribute("src");
- if(src&&src.indexOf("data:")!==0&&!img.getAttribute("srcset"))img.setAttribute("srcset",src+" 1600w");
+ if(src&&src.indexOf("data:")!==0&&src.indexOf("blob:")!==0&&!img.hasAttribute("data-media")&&!img.hasAttribute("data-lago")&&!img.getAttribute("srcset"))img.setAttribute("srcset",src+" 1600w");
 }
 function scan(root){(root||document).querySelectorAll("img").forEach(enhance);}
 scan(document);
 new MutationObserver(function(muts){muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==="IMG")enhance(n);else if(n.querySelectorAll)scan(n);}});});}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 
-/* ===== v20261226-5 home media: multiple attachments per slot + 7 preview styles ===== */
+/* ===== v20261226-6 home media: multiple attachments per slot + 7 preview styles ===== */
 (function(){
 "use strict";
 var STYLES=[["slideshow","Slideshow"],["fade","Fade"],["zoom","Zoom / Ken Burns"],["carousel","Carousel"],["grid","Grid collage"],["filmstrip","Filmstrip"],["parallax","Parallax stack"]];
@@ -6512,7 +6513,8 @@ function applyHome(){
   renderStage(stage,key);stage.classList.add("hm-stage-home");
  });
 }
-window.__aqiqHomeMediaMulti={apply:applyHome,renderDash:function(){renderDash();},styles:STYLES.map(function(s){return s[0];})};
+window.__aqiqHomeMediaMulti={apply:applyHome,renderDash:function(){renderDash();},styles:STYLES.map(function(s){return s[0];}),
+ clearSlot:function(key){var o=load();if(!o[key]||!o[key].items||!o[key].items.length)return;o[key].items.forEach(function(v){if(v&&typeof v==="object"&&v.key)deleteModelFile(v);});delete o[key];save(o);renderDash();applyHome();}};
 /* dashboard manager */
 function renderDash(){
  renderDashInto("homeMediaList","homeMediaMulti",null);
@@ -6561,6 +6563,7 @@ function renderDashInto(listId,wrapId,onlyKeys){
   urlRow.querySelector("button").onclick=function(){var u=urlRow.querySelector("input").value.trim();if(!/^https?:\/\//.test(u))return;
    var o=load();o[key]=o[key]||{style:"slideshow",items:[]};
    var ext=(u.split(/[?#]/)[0].split(".").pop()||"").toLowerCase();
+   if(window.__aqiqClearSingleMedia)window.__aqiqClearSingleMedia(key);o=load();o[key]=o[key]||{style:"slideshow",items:[]};
    o[key].items.push(["glb","gltf","obj","stl","ply","fbx","dae","3ds","usdz"].indexOf(ext)>-1?{type:"model",key:"",name:u.split("/").pop(),format:ext,url:u}:u);
    if(save(o)){renderDash();applyHome();}};
   card.appendChild(urlRow);
@@ -6573,7 +6576,7 @@ function handleFiles(key,files){
  var status=document.querySelector('[data-hm-status="'+key+'"]');
  var total=files.length,okCount=0,failMsgs=[];
  function setStatus(txt){document.querySelectorAll('[data-hm-status="'+key+'"]').forEach(function(el){el.textContent=txt;});}
- function add(val){var o=load();o[key]=o[key]||{style:"slideshow",items:[]};o[key].items.push(val);
+ function add(val){if(window.__aqiqClearSingleMedia)window.__aqiqClearSingleMedia(key);var o=load();o[key]=o[key]||{style:"slideshow",items:[]};o[key].items.push(val);
   if(!save(o)){o[key].items.pop();throw new Error("Browser storage full — delete some media or use the server version.");}}
  function storeBlob(file,type){
   var storeKey="home-multi-"+key+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
@@ -6637,7 +6640,7 @@ document.addEventListener("DOMContentLoaded",function(){renderDash();applyHome()
 })();
 
 
-/* v20261226-5: glossy search + Explore below hero (render stays fully visible) */
+/* v20261226-6: glossy search + Explore below hero (render stays fully visible) */
 (function(){
   var form=document.getElementById("heroSearchForm");if(!form)return;
   var input=document.getElementById("heroSearch"),box=document.getElementById("heroSearchResults");
