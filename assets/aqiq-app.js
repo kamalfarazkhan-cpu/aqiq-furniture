@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261226-4";var AQIQ_VERSION="20261226-4";
+window.__aqiqVersion="20261226-5";var AQIQ_VERSION="20261226-5";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -382,7 +382,10 @@ function translateEnAr(text){
  if(!text)return Promise.resolve("");
  if(TRANSLATE_CACHE[text])return Promise.resolve(TRANSLATE_CACHE[text]);
  var url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(text.slice(0,500))+"&langpair=en|ar";
- return fetch(url).then(function(r){if(!r.ok)throw new Error("translate");return r.json();}).then(function(data){
+ var req=fetch(url).then(function(r){if(!r.ok)throw new Error("translate");return r.json();});
+ /* never let a slow translation service hang a dashboard save */
+ req=Promise.race([req,new Promise(function(_,rej){setTimeout(function(){rej(new Error("translate timeout"));},7000);})]);
+ return req.then(function(data){
   var out=data&&data.responseData&&data.responseData.translatedText;
   if(!out||/QUERY LENGTH LIMIT|INVALID|NO QUERY/i.test(out))throw new Error("translate");
   TRANSLATE_CACHE[text]=out;
@@ -589,8 +592,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261226-4")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261226-4");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261226-5")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261226-5");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -1693,13 +1696,13 @@ var TOUR=JSON.parse(JSON.stringify(DEFAULT_TOUR));
 try{var _tr=JSON.parse(localStorage.getItem("aqiq-tour-v1")||"null");if(Array.isArray(_tr))TOUR=_tr.filter(function(s){return s&&s.id&&s.room&&s.headline;});}catch(e){}
 /* Design migration: an old 4-slide slideshow saved in this browser must not replace the 9-room tour */
 try{if(localStorage.getItem("aqiq-design-version")!==AQIQ_VERSION){
- if(TOUR.length&&TOUR.length<=4&&!TOUR.some(function(s){return /^data:/.test(s.image||"");})){
+ if(TOUR.length&&TOUR.length<=4&&!TOUR.some(function(s){return typeof s.image==="string"&&/^data:/.test(s.image);})){
   TOUR=JSON.parse(JSON.stringify(DEFAULT_TOUR));try{localStorage.removeItem("aqiq-tour-v1");}catch(e){}}
  localStorage.setItem("aqiq-design-version",AQIQ_VERSION);
 }}catch(e){}
 function saveTour(){try{localStorage.setItem("aqiq-tour-v1",JSON.stringify(TOUR));return true;}catch(e){return false;}}
 function tourSlides(){var p=TOUR.filter(function(s){return s.status!=="hidden";});return p.length?p:DEFAULT_TOUR;}
-function tourImgSrc(s){if(!s||!s.image)return window.__AQIQ_ASSETS.i3;if(/^i\d+$/.test(s.image))return window.__AQIQ_ASSETS[s.image]||window.__AQIQ_ASSETS.i3;return importedSrc(s.image);}
+function tourImgSrc(s){if(!s||!s.image||typeof s.image!=="string")return window.__AQIQ_ASSETS.i3;if(/^i\d+$/.test(s.image))return window.__AQIQ_ASSETS[s.image]||window.__AQIQ_ASSETS.i3;return importedSrc(s.image);}
 function tourRoom(s){return LANG==="ar"&&s.roomAr?s.roomAr:s.room;}
 function tourHeadline(s){return LANG==="ar"&&s.headlineAr?s.headlineAr:s.headline;}
 function tourText(s){return LANG==="ar"&&s.textAr?s.textAr:(s.text||"");}
@@ -1715,6 +1718,7 @@ function buildHeroTour(){
   wrap.innerHTML=slides.map(function(s,i){
     return '<div class="hero-slide'+(i===0?" active":"")+'"'+(i===0?"":' aria-hidden="true"')+'><img src="'+esc(tourImgSrc(s))+'" alt="'+esc(tourHeadline(s))+'" '+(i===0?'fetchpriority="high"':'loading="lazy"')+' decoding="async"></div>';
   }).join("");
+  wrap.querySelectorAll(".hero-slide img").forEach(function(img,i){if(slides[i]&&slides[i].image&&typeof slides[i].image==="object")setImgFromMeta(img,slides[i].image);});
   var prog=document.getElementById("slideProgress");
   if(prog)prog.innerHTML=slides.map(function(s,i){
     return '<button class="slide-dot'+(i===0?" active":"")+'" type="button" data-slide="'+i+'" aria-label="'+esc(t("showRoom")+" "+(i+1)+" — "+tourRoom(s))+'"><span class="track"><span class="fill"></span></span></button>';
@@ -1916,6 +1920,7 @@ function renderTourAdmin(){
      '<button class="ctrl-btn" type="button" data-tour-edit="'+esc(s.id)+'">Edit</button>'+
      '<button class="del-btn" type="button" data-tour-delete="'+esc(s.id)+'">'+esc(t("delete"))+'</button></span></div>';
   }).join(""):'<div class="empty"><span class="serif">'+esc(t("tourEmpty"))+'</span></div>';
+  box.querySelectorAll(".tour-row-thumb").forEach(function(img,i){if(TOUR[i]&&TOUR[i].image&&typeof TOUR[i].image==="object")setImgFromMeta(img,TOUR[i].image);});
 }
 function refreshTour(){
   if(!saveTour()){var e=document.getElementById("tourErr");if(e)e.textContent=t("tourQuota");return false;}
@@ -1942,13 +1947,28 @@ function shrinkTourImage(src){
   });
 }
 function readTourFile(file){
-  return processImageFile(file).then(shrinkTourImage);
+  /* IndexedDB blob like home media — data URLs in localStorage filled the quota */
+  return storeAboutImage(file);
+}
+function migrateTourImages(){
+  var jobs=TOUR.filter(function(x){return typeof x.image==="string"&&x.image.indexOf("data:")===0;});
+  if(!jobs.length)return;
+  var chain=Promise.resolve();
+  jobs.forEach(function(x){chain=chain.then(function(){
+    return fetch(x.image).then(function(r){return r.blob();}).then(function(blob){
+      var key="tour-mig-"+Date.now()+"-"+x.id;
+      return idbTx("readwrite",function(store){return store.put(blob,key);}).then(function(){
+        x.image={type:"image",key:key,name:(x.room||"tour")+".jpg",format:"jpg",size:blob.size};});
+    }).catch(function(){});
+  });});
+  chain.then(function(){if(saveTour()){renderTourAdmin();if(!DASH_PAGE)buildHeroTour();}});
 }
 (function initTourAdmin(){
   var form=document.getElementById("tourForm");if(!form)return;
   function setThumb(src){
     var w=document.getElementById("tourThumbPreview"),img=document.getElementById("tourThumbImg");
-    if(src){img.src=src;w.hidden=false;}else{w.hidden=true;img.removeAttribute("src");}
+    if(src){w.hidden=false;if(typeof src==="object")setImgFromMeta(img,src);else img.src=src;}
+    else{w.hidden=true;img.removeAttribute("src");}
   }
   function resetTourForm(){
     editingTourId=null;pendingTourImage="";form.reset();setThumb("");
@@ -1967,6 +1987,7 @@ function readTourFile(file){
       var s=TOUR.filter(function(x){return x.id===id;})[0];if(!s)return;
       var old=s.image;s.image=src;
       if(!refreshTour()){s.image=old;saveTour();renderTourAdmin();return;}
+      if(old&&typeof old==="object"&&old.key!==(src.key||""))deleteModelFile(old);
       toast(t("tourSavedToast"));
     }).catch(function(e){document.getElementById("tourErr").textContent=e.message;});
   });
@@ -1999,6 +2020,7 @@ function readTourFile(file){
   });
   document.getElementById("tourCancel").addEventListener("click",resetTourForm);
   document.getElementById("tourRestore").addEventListener("click",function(){
+    TOUR.forEach(function(x){if(x.image&&typeof x.image==="object")deleteModelFile(x.image);});
     TOUR=JSON.parse(JSON.stringify(DEFAULT_TOUR));
     if(refreshTour()){resetTourForm();toast(t("tourRestoredToast"));}
   });
@@ -2022,10 +2044,12 @@ function readTourFile(file){
       setThumb(tourImgSrc(s2));
       document.getElementById("tourCancel").hidden=false;
       form.scrollIntoView({behavior:REDUCED?"auto":"smooth"});return;}
-    if(del){TOUR=TOUR.filter(function(x){return x.id!==del.dataset.tourDelete;});
+    if(del){var goneT=TOUR.filter(function(x){return x.id===del.dataset.tourDelete;})[0];
+      TOUR=TOUR.filter(function(x){return x.id!==del.dataset.tourDelete;});
+      if(goneT&&goneT.image&&typeof goneT.image==="object")deleteModelFile(goneT.image);
       refreshTour();toast(t("tourDeletedToast"));}
   });
-  renderTourAdmin();
+  renderTourAdmin();migrateTourImages();
 })();
 
 
@@ -2437,7 +2461,7 @@ if(DASH_PAGE)window.addEventListener("hashchange",function(){
   if(currentUser())switchDashTab(dashHashRoute(),{fromHash:true});
 });
 setInterval(syncDashCardBadges,1500);
-/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20261226-4) ===== */
+/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20261226-5) ===== */
 var DASH_GROUPS={home:"dashGroupOverview",main:"dashGroupShop",categories:"dashGroupShop",catalog:"dashGroupShop",offers:"dashGroupShop",tour:"dashGroupContent",portfolio:"dashGroupContent",about:"dashGroupContent",reviews:"dashGroupContent",faq:"dashGroupContent",content:"dashGroupContent",services:"dashGroupContent",media:"dashGroupContent",docs:"dashGroupBusiness",inquiries:"dashGroupBusiness",mail:"dashGroupBusiness",employees:"dashGroupBusiness"};
 function updateDashChrome(which){
   var g=document.getElementById("dashCrumbGroup"),here=document.getElementById("dashCrumbHere"),sep=document.getElementById("dashCrumbSep2");
@@ -3324,11 +3348,11 @@ var CAT_SERVICES=[
  {id:"consultation",icon:"✎",titleKey:"lgConsult",descKey:"lgHeroCardP",includes:["lgIncConcept","lgIncMaterial","lgIncStyling"]}
 ];
 
-/* ===== Services highlight (20261226-4): dashboard-managed, home + Services tab + catalog ===== */
+/* ===== Services highlight (20261226-5): dashboard-managed, home + Services tab + catalog ===== */
 var SVC_CUSTOM={overrides:{},custom:[],order:null};
 try{var _sv=JSON.parse(localStorage.getItem("aqiq-services-v1")||"null");if(_sv&&typeof _sv==="object")SVC_CUSTOM=Object.assign(SVC_CUSTOM,_sv);}catch(e){}
 function saveServices(){try{localStorage.setItem("aqiq-services-v1",JSON.stringify(SVC_CUSTOM));return true;}catch(e){return false;}}
-/* v20261226-4 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
+/* v20261226-5 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
 (function(){var old={"Indoor Interior Design":1,"Electrical Design — Indoor & Commercial":1,"Mechanical Design — Indoor & Commercial":1,"التصميم الداخلي":1,"التصميم الكهربائي — داخلي وتجاري":1,"التصميم الميكانيكي — داخلي وتجاري":1};var changed=false;
 ["indoor","electrical","mechanical"].forEach(function(id){var o=SVC_CUSTOM.overrides&&SVC_CUSTOM.overrides[id];if(o&&(old[o.title]||old[o.titleAr])){delete o.title;delete o.titleAr;delete o.desc;delete o.descAr;changed=true;}});
 if(changed)saveServices();})();
@@ -3634,11 +3658,17 @@ renderFullCatalog();renderCatDlAdmin();
 /* ---------- About Us (reference data, modern design, animated home preview) ---------- */
 Object.assign(I18N.en,{"navAbout":"About Us","tabAbout":"About Us","secDescAbout":"Story, stats, values, timeline and home preview rooms","aboutEyebrow":"About Us · 18 Years of Excellence","aboutTitle":"Crafting spaces,<br><em>creating legacies</em>","aboutIntro":"18 years of transforming interiors across Saudi Arabia with passion, precision, and unparalleled craftsmanship.","aboutHomeEyebrow":"Interactive Home Preview","aboutHomeTitle":"Walk through an <em>AQIQ home</em>","aboutHomeText":"An animated rendering-style tour of our furniture designs. Switch rooms, tap the gold hotspots, and see each piece with its price.","aboutPause":"Pause tour","aboutPlay":"Play tour","aboutPiece":"Featured piece","aboutViewPiece":"View in collection","aboutHomeHint":"Move your mouse over the room for a 3D feel · Tap a gold dot for details","aboutYearsExp":"Years Experience","aboutHeritageEyebrow":"Our Heritage","aboutHeritageTitle":"Our heritage of <em>excellence</em>","aboutHeritageP1":"Deep Sea Contracting Est., based in Riyadh, is a leading Saudi-owned company specializing in fit-out, furniture, and general contracting. With our showroom, Aqiq Furniture and Designs, we showcase our commitment to quality and craftsmanship.","aboutHeritageP2":"Our expertise spans delivering comprehensive solutions for various projects, leveraging local manufacturing to align with Saudi Arabia's Vision 2030 — 70% of our products are proudly made in Saudi Arabia.","aboutHeritageP3":"With 18 years of industry experience behind us and a team of seasoned professionals, we provide innovative and tailored solutions to meet our clients' needs.","aboutCtaBtn":"Start a Project","aboutPortfolioBtn":"See Our Portfolio","aboutValuesEyebrow":"Why Choose AQIQ","aboutValuesTitle":"Areas of <em>excellence</em>","aboutValuesText":"Our comprehensive approach to interior solutions sets us apart in the industry.","aboutVisionT":"Our Vision","aboutVisionP":"To be the leading provider of innovative interior design and fit-out solutions in Saudi Arabia, recognized for our quality craftsmanship, sustainable practices, and commitment to client satisfaction.","aboutMissionT":"Our Mission","aboutMissionP":"To transform spaces through creative design, quality craftsmanship, and innovative solutions that exceed client expectations while contributing to Saudi Vision 2030 through local manufacturing and sustainable practices.","aboutProcessEyebrow":"How We Work","aboutProcessTitle":"From sketch to <em>handover</em>","aboutJourneyEyebrow":"Our Journey","aboutJourneyTitle":"The road to <em>today</em>","aboutJourneyText":"From our beginnings to becoming a leading interior design and fit-out company in Saudi Arabia.","aboutQuotesEyebrow":"What Our Clients Say","aboutQuote1":"“Deep Sea Interiors delivered our gym fit-out with exceptional quality and attention to detail. Their team managed the project efficiently, and the final result exceeded our expectations.”","aboutQuote1Role":"Commercial Client","aboutQuote2":"“The office transformation by Aqiq Furniture created a productive and inspiring workspace for our team. Their design perfectly captured our brand identity while maximizing functionality.”","aboutQuote2Role":"Office Client","aboutQuote3":"“Our duplex apartment transformation was handled with professionalism and creativity. The team at Aqiq Furniture understood our vision and brought it to life with exceptional craftsmanship.”","aboutQuote3Role":"Residential Client","aboutCtaEyebrow":"Ready When You Are","aboutCtaTitle":"Ready to transform <em>your space?</em>","aboutCtaText":"Let's discuss how we can bring your vision to life with our expertise in design, craftsmanship, and local manufacturing.","aboutManage":"About Us page","aboutManageText":"Edit stats, values, process, timeline, home-preview rooms and hotspots. Write English — Arabic auto-translates on save if left empty. Room images can be uploaded, changed or reset.","aboutStatsField":"Stats (value | suffix | label — one per line)","aboutValuesField":"Values / areas of excellence (title | text — one per line)","aboutProcessField":"Process steps (title | text — one per line)","aboutTimelineField":"Timeline (title | text — one per line)","aboutRoomSelect":"Home preview room","aboutRoomName":"Room name (English)","aboutRoomDesc":"Room description (English)","aboutRoomImage":"Room image","aboutRoomUpload":"Tap to upload a room image","aboutRoomResetImg":"Reset room image","aboutHotspotsField":"Hotspots (x%, y% | title | description | price SAR | product id — one per line)","aboutSave":"Save About Us","aboutRestore":"Restore reference About Us","aboutSaved":"About Us saved ✦","aboutErr":"Please keep at least one stat, value and room."});
 Object.assign(I18N.ar,{"navAbout":"من نحن","tabAbout":"من نحن","secDescAbout":"القصة والأرقام والقيم والخط الزمني وغرف المعاينة","aboutEyebrow":"من نحن · ١٨ عاماً من التميز","aboutTitle":"نصنع المساحات،<br><em>ونبني الإرث</em>","aboutIntro":"١٨ عاماً من تحويل المساحات الداخلية في أنحاء المملكة العربية السعودية بشغف ودقة وحرفية لا تُضاهى.","aboutHomeEyebrow":"معاينة تفاعلية للمنزل","aboutHomeTitle":"تجوّل داخل <em>منزل عقيق</em>","aboutHomeText":"جولة متحركة بأسلوب التصاميم ثلاثية الأبعاد لأثاثنا. بدّل الغرف واضغط النقاط الذهبية لترى كل قطعة مع سعرها.","aboutPause":"إيقاف الجولة","aboutPlay":"تشغيل الجولة","aboutPiece":"قطعة مميزة","aboutViewPiece":"شاهدها في المجموعة","aboutHomeHint":"حرّك المؤشر فوق الغرفة لإحساس ثلاثي الأبعاد · اضغط النقطة الذهبية للتفاصيل","aboutYearsExp":"عاماً من الخبرة","aboutHeritageEyebrow":"إرثنا","aboutHeritageTitle":"إرثنا من <em>التميز</em>","aboutHeritageP1":"مؤسسة البحر العميق للمقاولات، ومقرها الرياض، شركة سعودية رائدة متخصصة في التشطيبات والأثاث والمقاولات العامة. ومن خلال معرضنا «عقيق للأثاث والتصميم» نُظهر التزامنا بالجودة والحرفية.","aboutHeritageP2":"تشمل خبرتنا تقديم حلول شاملة لمشاريع متنوعة، مع الاستفادة من التصنيع المحلي بما يتوافق مع رؤية السعودية 2030 — فـ70٪ من منتجاتنا صُنعت بفخر في المملكة العربية السعودية.","aboutHeritageP3":"بخبرة ١٨ عاماً في القطاع وفريق من المحترفين المتمرسين، نقدّم حلولاً مبتكرة ومصممة خصيصاً لتلبية احتياجات عملائنا.","aboutCtaBtn":"ابدأ مشروعك","aboutPortfolioBtn":"شاهد أعمالنا","aboutValuesEyebrow":"لماذا تختار عقيق؟","aboutValuesTitle":"مجالات <em>التميز</em>","aboutValuesText":"نهجنا الشامل في حلول التصميم الداخلي — سكني وتجاري وفنادق يميّزنا في القطاع.","aboutVisionT":"رؤيتنا","aboutVisionP":"أن نكون المزوّد الرائد لحلول التصميم الداخلي — سكني وتجاري وفنادق والتشطيبات المبتكرة في المملكة العربية السعودية، معروفين بحرفيتنا العالية وممارساتنا المستدامة والتزامنا برضا العملاء.","aboutMissionT":"رسالتنا","aboutMissionP":"تحويل المساحات من خلال التصميم الإبداعي والحرفية العالية والحلول المبتكرة التي تتجاوز توقعات العملاء، مع المساهمة في رؤية السعودية 2030 عبر التصنيع المحلي والممارسات المستدامة.","aboutProcessEyebrow":"كيف نعمل","aboutProcessTitle":"من الرسم إلى <em>التسليم</em>","aboutJourneyEyebrow":"رحلتنا","aboutJourneyTitle":"الطريق إلى <em>اليوم</em>","aboutJourneyText":"من بداياتنا حتى أصبحنا شركة رائدة في التصميم الداخلي — سكني وتجاري وفنادق والتشطيبات في المملكة العربية السعودية.","aboutQuotesEyebrow":"ماذا يقول عملاؤنا","aboutQuote1":"«نفّذت ديب سي إنتريورز تشطيب صالتنا الرياضية بجودة استثنائية واهتمام بالتفاصيل. أدار فريقهم المشروع بكفاءة، وتجاوزت النتيجة النهائية توقعاتنا.»","aboutQuote1Role":"عميل تجاري","aboutQuote2":"«خلق تحويل المكتب بواسطة عقيق للأثاث مساحة عمل منتجة وملهمة لفريقنا. جسّد تصميمهم هوية علامتنا بشكل مثالي مع تعزيز الوظائف العملية.»","aboutQuote2Role":"عميل مكاتب","aboutQuote3":"«تم التعامل مع تحويل شقتنا الدوبلكس باحترافية وإبداع. فهم فريق عقيق للأثاث رؤيتنا وحققها بحرفية استثنائية.»","aboutQuote3Role":"عميل سكني","aboutCtaEyebrow":"جاهزون عندما تكون جاهزاً","aboutCtaTitle":"جاهز لتحويل <em>مساحتك؟</em>","aboutCtaText":"دعنا نناقش كيف يمكننا تحقيق رؤيتك بخبرتنا في التصميم والحرفية والتصنيع المحلي.","aboutManage":"صفحة من نحن","aboutManageText":"عدّل الأرقام والقيم وخطوات العمل والخط الزمني وغرف المعاينة والنقاط التفاعلية. اكتب بالإنجليزية — تُترجم العربية تلقائياً عند الحفظ إذا تُركت فارغة. يمكن رفع صور الغرف أو تغييرها أو إعادة تعيينها.","aboutStatsField":"الأرقام (القيمة | اللاحقة | العنوان — سطر لكل رقم)","aboutValuesField":"القيم / مجالات التميز (العنوان | النص — سطر لكل قيمة)","aboutProcessField":"خطوات العمل (العنوان | النص — سطر لكل خطوة)","aboutTimelineField":"الخط الزمني (العنوان | النص — سطر لكل مرحلة)","aboutRoomSelect":"غرفة المعاينة","aboutRoomName":"اسم الغرفة (بالإنجليزية)","aboutRoomDesc":"وصف الغرفة (بالإنجليزية)","aboutRoomImage":"صورة الغرفة","aboutRoomUpload":"اضغط لرفع صورة الغرفة","aboutRoomResetImg":"إعادة تعيين صورة الغرفة","aboutHotspotsField":"النقاط التفاعلية (س٪، ص٪ | العنوان | الوصف | السعر بالريال | معرّف المنتج — سطر لكل نقطة)","aboutSave":"حفظ صفحة من نحن","aboutRestore":"استعادة صفحة من نحن المرجعية","aboutSaved":"تم حفظ صفحة من نحن ✦","aboutErr":"يرجى إبقاء رقم واحد وقيمة واحدة وغرفة واحدة على الأقل."});
+
+/* About dashboard completeness: text fields, testimonials, media (IndexedDB) */
+Object.assign(I18N.en,{"aboutManageText":"Edit everything on the About page here: headings and text, stats, values, vision & mission, process, timeline, heritage photo and tour rooms/hotspots. Write English — Arabic auto-translates on save. Photos are stored in this browser (IndexedDB), so many large files fit; upload more than 5 at once below. A server is needed to share uploads with all visitors.","aboutTextField":"About page text (English — Arabic auto-translates on save)","aboutTestimonialsField":"Testimonials (quote | client role — one per line)","aboutRoomAddMany":"＋ Add more than 5 tour photos — each photo becomes a new tour slide","aboutRoomDelete":"Delete this tour slide","aboutRoomDeleteConfirm":"Tap again to delete this slide","aboutRoomUp":"Move slide up","aboutRoomDown":"Move slide down","aboutRoomsAdded":"tour slide(s) added ✓","aboutRoomDeleted":"Tour slide deleted ✦","aboutMediaNote":"About heritage photo — add more than 5 files (slideshow styles, reorder, delete). Stored in IndexedDB in this browser.","tfAboutHeritageEyebrow":"About — heritage small line","tfAboutYearsExp":"About — years label","tfAboutCtaBtn":"About — project button","tfAboutPortfolioBtn":"About — portfolio button","tfAboutHomeEyebrow":"About tour — small line","tfAboutHomeTitle":"About tour — heading","tfAboutHomeText":"About tour — description","tfAboutHomeHint":"About tour — hint","tfAboutValuesEyebrow":"About values — small line","tfAboutValuesTitle":"About values — heading","tfAboutValuesText":"About values — description","tfAboutVisionT":"About — vision title","tfAboutMissionT":"About — mission title","tfAboutProcessEyebrow":"About process — small line","tfAboutProcessTitle":"About process — heading","tfAboutJourneyEyebrow":"About journey — small line","tfAboutJourneyTitle":"About journey — heading","tfAboutJourneyText":"About journey — description","tfAboutQuotesEyebrow":"About testimonials — heading","tfAboutCtaEyebrow":"About CTA — small line"});
+Object.assign(I18N.ar,{"aboutManageText":"عدّل كل ما في صفحة من نحن هنا: العناوين والنصوص والأرقام والقيم والرؤية والرسالة وخطوات العمل والخط الزمني وصورة التراث وغرف الجولة والنقاط التفاعلية والصور. اكتب بالإنجليزية — تُترجم العربية تلقائياً عند الحفظ. تُحفظ الصور في هذا المتصفح (IndexedDB) فيتسع لملفات كبيرة كثيرة؛ ارفع أكثر من ٥ ملفات دفعة واحدة بالأسفل. يلزم خادم لمشاركة الرفع مع كل الزوار.","aboutTextField":"نصوص صفحة من نحن (بالإنجليزية — تُترجم العربية تلقائياً عند الحفظ)","aboutTestimonialsField":"آراء العملاء (الاقتباس | صفة العميل — سطر لكل رأي)","aboutRoomAddMany":"＋ أضف أكثر من ٥ صور للجولة — كل صورة تصبح شريحة جديدة","aboutRoomDelete":"حذف شريحة الجولة هذه","aboutRoomDeleteConfirm":"اضغط مرة أخرى لحذف الشريحة","aboutRoomUp":"نقل الشريحة لأعلى","aboutRoomDown":"نقل الشريحة لأسفل","aboutRoomsAdded":"شريحة جولة أُضيفت ✓","aboutRoomDeleted":"حُذفت شريحة الجولة ✦","aboutMediaNote":"صورة تراث من نحن — أضف أكثر من ٥ ملفات (أنماط عرض وترتيب وحذف). تُحفظ في IndexedDB في هذا المتصفح.","tfAboutHeritageEyebrow":"من نحن — سطر الإرث الصغير","tfAboutYearsExp":"من نحن — عنوان السنوات","tfAboutCtaBtn":"من نحن — زر المشروع","tfAboutPortfolioBtn":"من نحن — زر الأعمال","tfAboutHomeEyebrow":"جولة من نحن — السطر الصغير","tfAboutHomeTitle":"جولة من نحن — العنوان","tfAboutHomeText":"جولة من نحن — الوصف","tfAboutHomeHint":"جولة من نحن — التلميح","tfAboutValuesEyebrow":"قيم من نحن — السطر الصغير","tfAboutValuesTitle":"قيم من نحن — العنوان","tfAboutValuesText":"قيم من نحن — الوصف","tfAboutVisionT":"من نحن — عنوان الرؤية","tfAboutMissionT":"من نحن — عنوان الرسالة","tfAboutProcessEyebrow":"عمل من نحن — السطر الصغير","tfAboutProcessTitle":"عمل من نحن — العنوان","tfAboutJourneyEyebrow":"رحلة من نحن — السطر الصغير","tfAboutJourneyTitle":"رحلة من نحن — العنوان","tfAboutJourneyText":"رحلة من نحن — الوصف","tfAboutQuotesEyebrow":"آراء عملاء من نحن — العنوان","tfAboutCtaEyebrow":"دعوة من نحن — السطر الصغير"});
+var ABOUT_TEXT_KEYS=[["aboutEyebrow","tfAboutEyebrow",0],["aboutTitle","tfAboutTitle",1],["aboutIntro","tfAboutIntro",1],["aboutHeritageEyebrow","tfAboutHeritageEyebrow",0],["aboutHeritageTitle","tfAboutHeritageTitle",1],["aboutHeritageP1","tfAboutHeritageP1",1],["aboutHeritageP2","tfAboutHeritageP2",1],["aboutHeritageP3","tfAboutHeritageP3",1],["aboutYearsExp","tfAboutYearsExp",0],["aboutCtaBtn","tfAboutCtaBtn",0],["aboutPortfolioBtn","tfAboutPortfolioBtn",0],["aboutValuesEyebrow","tfAboutValuesEyebrow",0],["aboutValuesTitle","tfAboutValuesTitle",1],["aboutValuesText","tfAboutValuesText",1],["aboutVisionT","tfAboutVisionT",0],["aboutVisionP","tfAboutVisionP",1],["aboutMissionT","tfAboutMissionT",0],["aboutMissionP","tfAboutMissionP",1],["aboutProcessEyebrow","tfAboutProcessEyebrow",0],["aboutProcessTitle","tfAboutProcessTitle",1],["aboutJourneyEyebrow","tfAboutJourneyEyebrow",0],["aboutJourneyTitle","tfAboutJourneyTitle",1],["aboutJourneyText","tfAboutJourneyText",1],["aboutCtaText","tfAboutCtaText",1]];
 var DEFAULT_ABOUT={
  stats:[{value:18,suffix:"+",label:"Years of Excellence",labelAr:"عاماً من التميز"},{value:200,suffix:"+",label:"Projects Completed",labelAr:"مشروع مكتمل"},{value:70,suffix:"%",label:"Made in Saudi Arabia",labelAr:"صُنع في السعودية"},{value:15,suffix:"+",label:"Expert Team Members",labelAr:"عضواً في فريق الخبراء"}],
  values:[{title:"Creative Design",titleAr:"التصميم الإبداعي",text:"Our design team creates innovative, functional spaces that reflect our clients' vision while maximizing aesthetics and practicality.",textAr:"يصمم فريقنا مساحات مبتكرة وعملية تعكس رؤية عملائنا مع تعزيز الجماليات والعملية."},{title:"Quality Craftsmanship",titleAr:"الحرفية العالية",text:"We take pride in our attention to detail and commitment to using premium materials, ensuring lasting quality in every project.",textAr:"نفخر باهتمامنا بالتفاصيل والتزامنا باستخدام مواد فاخرة تضمن جودة دائمة في كل مشروع."},{title:"Local Manufacturing",titleAr:"التصنيع المحلي",text:"With 70% of our products made in Saudi Arabia, we support local economy while delivering authentic, high-quality furniture.",textAr:"مع تصنيع 70٪ من منتجاتنا في المملكة العربية السعودية، ندعم الاقتصاد المحلي ونقدّم أثاثاً أصيلاً عالي الجودة."}],
  process:[{title:"Consult",titleAr:"الاستشارة",text:"We listen to your vision, measure the space and agree the brief and budget.",textAr:"نستمع إلى رؤيتك ونقيس المساحة ونتفق على المتطلبات والميزانية."},{title:"Design",titleAr:"التصميم",text:"Layouts, materials and furniture designs are drawn and refined with you.",textAr:"نرسم المخططات والمواد وتصاميم الأثاث ونطوّرها معك."},{title:"Manufacture",titleAr:"التصنيع",text:"Pieces are built with premium materials — 70% made in Saudi Arabia.",textAr:"تُصنع القطع بمواد فاخرة — 70٪ منها في المملكة العربية السعودية."},{title:"Fit-Out",titleAr:"التشطيب والتركيب",text:"Our team delivers, installs and styles everything in place.",textAr:"يوصّل فريقنا كل شيء ويركّبه وينسّقه في مكانه."},{title:"Handover",titleAr:"التسليم",text:"Final checks, care guidance and support long after move-in day.",textAr:"فحوصات نهائية وإرشادات عناية ودعم طويل بعد يوم الانتقال."}],
  timeline:[{title:"Company Foundation",titleAr:"تأسيس الشركة",text:"Deep Sea Contracting Est. was established in Riyadh, focusing on fit-out and general contracting services.",textAr:"تأسست مؤسسة البحر العميق للمقاولات في الرياض، مع التركيز على التشطيبات وخدمات المقاولات العامة."},{title:"Expansion of Services",titleAr:"توسيع الخدمات",text:"Added interior design, joinery works, and MEP services to our portfolio, becoming a comprehensive solution provider.",textAr:"أضفنا التصميم الداخلي — سكني وتجاري وفنادق وأعمال النجارة وخدمات الكهروميكانيكا إلى أعمالنا، لنصبح مزوّد حلول شاملاً."},{title:"Aqiq Furniture Launch",titleAr:"إطلاق عقيق للأثاث",text:"Launched Aqiq Furniture and Designs showroom in Al Munisiya district, offering bespoke furniture solutions.",textAr:"أطلقنا معرض عقيق للأثاث والتصميم في حي المونسية، مقدّمين حلول أثاث مصممة خصيصاً."},{title:"Vision 2030 Alignment",titleAr:"التوافق مع رؤية 2030",text:"Strengthened local manufacturing capabilities with 70% of products now made in Saudi Arabia, aligning with national vision.",textAr:"عزّزنا قدرات التصنيع المحلي ليصبح 70٪ من منتجاتنا مصنوعاً في المملكة العربية السعودية، بما يتوافق مع الرؤية الوطنية."},{title:"Industry Recognition",titleAr:"الاعتراف في القطاع",text:"Completed over 200 projects across residential, commercial, and hospitality sectors, establishing ourselves as industry leaders.",textAr:"أنجزنا أكثر من 200 مشروع في القطاعات السكنية والتجارية والضيافة، لنرسّخ مكانتنا كرواد في القطاع."}],
+ testimonials:[{quote:"\u201cDeep Sea Interiors delivered our gym fit-out with exceptional quality and attention to detail. Their team managed the project efficiently, and the final result exceeded our expectations.\u201d",quoteAr:"\u00abنفّذت ديب سي إنتريورز تشطيب صالتنا الرياضية بجودة استثنائية واهتمام بالتفاصيل. أدار فريقهم المشروع بكفاءة، وتجاوزت النتيجة النهائية توقعاتنا.\u00bb",role:"Commercial Client",roleAr:"عميل تجاري"},{quote:"\u201cThe office transformation by Aqiq Furniture created a productive and inspiring workspace for our team. Their design perfectly captured our brand identity while maximizing functionality.\u201d",quoteAr:"\u00abخلق تحويل المكتب بواسطة عقيق للأثاث مساحة عمل منتجة وملهمة لفريقنا. جسّد تصميمهم هوية علامتنا بشكل مثالي مع تعزيز الوظائف العملية.\u00bb",role:"Office Client",roleAr:"عميل مكاتب"},{quote:"\u201cOur duplex apartment transformation was handled with professionalism and creativity. The team at Aqiq Furniture understood our vision and brought it to life with exceptional craftsmanship.\u201d",quoteAr:"\u00abتم التعامل مع تحويل شقتنا الدوبلكس باحترافية وإبداع. فهم فريق عقيق للأثاث رؤيتنا وحققها بحرفية استثنائية.\u00bb",role:"Residential Client",roleAr:"عميل سكني"}],
  rooms:[
   {id:"arrival",name:"Arrival",nameAr:"الوصول",desc:"Light first, furniture second — an open plan that breathes.",descAr:"الضوء أولاً ثم الأثاث — مساحة مفتوحة تتنفس.",image:"i1",hotspots:[{x:36,y:62,title:"Modular Sofa Set",titleAr:"طقم كنب معياري",desc:"Modular seating for the open-plan arrival.",descAr:"مقاعد معيارية لمساحة الوصول.",price:4299,productId:"modular-sofa-set"},{x:68,y:54,title:"Chaise Lounge Sofa",titleAr:"كنبة استرخاء",desc:"A sculpted chaise by the glass.",descAr:"كرسي استرخاء بجانب الزجاج.",price:3499,productId:"chaise-lounge-sofa"}]},
   {id:"entrance",name:"Entrance",nameAr:"المدخل",desc:"A threshold with intent — console, mirror, one perfect place to land.",descAr:"عتبة مقصودة — كونسول ومرآة ومكان مثالي للوصول.",image:"i7",hotspots:[{x:42,y:60,title:"Sideboard Buffet Cabinet",titleAr:"خزانة جانبية",desc:"Console storage for a composed entrance.",descAr:"تخزين لمدخل متناسق.",price:1499,productId:"sideboard-buffet-cabinet"},{x:70,y:50,title:"Modular Bookshelf",titleAr:"مكتبة معيارية",desc:"Shelving that frames the threshold.",descAr:"رفوف تؤطر المدخل.",price:899,productId:"modular-bookshelf"}]},
@@ -3651,15 +3681,40 @@ var DEFAULT_ABOUT={
   {id:"balcony",name:"Balcony",nameAr:"الشرفة",desc:"Evening air, deep outdoor seats and the city below.",descAr:"هواء المساء ومقاعد خارجية عميقة والمدينة في الأسفل.",image:"assets/imported/outdoor-sectional-sofa.jpg",hotspots:[{x:44,y:62,title:"Outdoor Sectional Sofa",titleAr:"كنبة خارجية مقسمة",desc:"Weather-ready sectional for balcony evenings.",descAr:"كنبة خارجية لأمسيات الشرفة.",price:2299,productId:"outdoor-sectional-sofa"},{x:72,y:52,title:"Hanging Swing Chair",titleAr:"كرسي أرجوحة معلق",desc:"A gentle swing above the city.",descAr:"أرجوحة لطيفة فوق المدينة.",price:399,productId:"hanging-swing-chair"}]}
  ]};
 var ABOUT=JSON.parse(JSON.stringify(DEFAULT_ABOUT));
-(function(){try{var a=JSON.parse(localStorage.getItem("aqiq-about-v1")||"null");if(a&&Array.isArray(a.stats)&&Array.isArray(a.rooms)&&a.rooms.length){ABOUT=a;var ids={};ABOUT.rooms.forEach(function(r){ids[r.id]=1;});DEFAULT_ABOUT.rooms.forEach(function(r){if(!ids[r.id])ABOUT.rooms.push(JSON.parse(JSON.stringify(r)));});}}catch(e){}})();
+(function(){try{var a=JSON.parse(localStorage.getItem("aqiq-about-v1")||"null");if(a&&Array.isArray(a.stats)&&Array.isArray(a.rooms)&&a.rooms.length){ABOUT=a;["values","process","timeline","testimonials"].forEach(function(k){if(!Array.isArray(ABOUT[k]))ABOUT[k]=JSON.parse(JSON.stringify(DEFAULT_ABOUT[k]));});}}catch(e){}})();
 function saveAbout(){try{localStorage.setItem("aqiq-about-v1",JSON.stringify(ABOUT));return true;}catch(e){return false;}}
 function aboutLoc(o,k){return LANG==="ar"&&o[k+"Ar"]?o[k+"Ar"]:(o[k]||"");}
-function aboutImgSrc(src){if(!src)return window.__AQIQ_ASSETS.i3;if(/^i\d+$/.test(src))return window.__AQIQ_ASSETS[src]||window.__AQIQ_ASSETS.i3;return importedSrc(src);}
+function aboutImgSrc(src){if(!src||typeof src!=="string")return window.__AQIQ_ASSETS.i3;if(/^i\d+$/.test(src))return window.__AQIQ_ASSETS[src]||window.__AQIQ_ASSETS.i3;return importedSrc(src);}
+function setImgFromMeta(img,meta){if(!img)return;if(meta&&typeof meta==="object"&&meta.key){var k=meta.key;img.dataset.metaKey=k;getModelBlob(meta).then(function(b){if(b&&img.isConnected&&img.dataset.metaKey===k)img.src=URL.createObjectURL(b);});}else{delete img.dataset.metaKey;img.src=aboutImgSrc(meta);}}
+function storeAboutImage(file){
+ var ext=(file.name.split(".").pop()||"").toLowerCase();
+ if(!/^image\//.test(file.type)&&!/^(jpg|jpeg|png|webp|gif|avif|heic|heif)$/.test(ext))return Promise.reject(new Error(file.name+": please upload a photo (JPG, PNG or WebP)."));
+ return compressImageBlob(file).then(function(blob){
+  var named=blob===file?file:new File([blob],file.name.replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"});
+  var key="about-room-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+  var meta={type:"image",key:key,name:named.name,format:"jpg",size:named.size};
+  return idbTx("readwrite",function(store){return store.put(named,key);}).then(function(){return meta;})
+   .catch(function(){modelSessionBlobs[key]=named;meta.sessionOnly=true;return meta;});
+ });
+}
+function migrateAboutRoomImages(){
+ var jobs=(ABOUT.rooms||[]).filter(function(r){return typeof r.image==="string"&&r.image.indexOf("data:")===0;});
+ if(!jobs.length)return;
+ var chain=Promise.resolve();
+ jobs.forEach(function(r){chain=chain.then(function(){
+  return fetch(r.image).then(function(x){return x.blob();}).then(function(blob){
+   var key="about-room-mig-"+Date.now()+"-"+r.id;
+   return idbTx("readwrite",function(store){return store.put(blob,key);}).then(function(){
+    r.image={type:"image",key:key,name:(r.name||"room")+".jpg",format:"jpg",size:blob.size};});
+  }).catch(function(){});
+ });});
+ chain.then(function(){if(saveAbout()){renderAbout();renderAboutAdmin();}});
+}
 var aboutRoomIdx=0,aboutPlaying=!REDUCED,aboutTimer=null,aboutProgressTimer=null,aboutVisible=false,aboutHotspotIdx=-1;
 function aboutRoom(){return ABOUT.rooms[Math.min(aboutRoomIdx,ABOUT.rooms.length-1)]||ABOUT.rooms[0];}
 function renderAbout(){
  var stats=document.getElementById("aboutStats");if(!stats)return;
- stats.innerHTML=ABOUT.stats.map(function(s){return '<div class="about-stat"><b><span class="about-count" data-target="'+(+s.value||0)+'">'+(typeof aboutCounted!=="undefined"&&aboutCounted?(+s.value||0):0)+'</span>'+esc(s.suffix||"")+'</b><span>'+esc(aboutLoc(s,"label"))+'</span></div>';}).join("");
+ stats.innerHTML=ABOUT.stats.map(function(s){return '<div class="about-stat"><b><span class="about-count" data-target="'+(+s.value||0)+'">'+(+s.value||0)+'</span>'+esc(s.suffix||"")+'</b><span>'+esc(aboutLoc(s,"label"))+'</span></div>';}).join("");
  var icons=['<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/>','<path d="M12 3l9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>','<path d="M4 21V8l6-4v17M10 21V12h6v9M16 21V6l4 3v12M2 21h20"/>'];
  var vals=document.getElementById("aboutValues");
  if(vals)vals.innerHTML=(ABOUT.values||[]).map(function(v,i){return '<article class="about-value" data-reveal style="--d:'+(i*120)+'ms"><span class="vision-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[i%icons.length]+'</svg></span><h4>'+esc(aboutLoc(v,"title"))+'</h4><p>'+esc(aboutLoc(v,"text"))+'</p></article>';}).join("");
@@ -3674,7 +3729,8 @@ function renderAboutRoom(animate){
  var room=aboutRoom();if(!room)return;
  tabs.innerHTML=ABOUT.rooms.map(function(r,i){var on=i===aboutRoomIdx;return '<button class="tour-tab'+(on?" active":"")+'" type="button" role="tab" aria-selected="'+on+'" data-about-room="'+i+'">'+esc(aboutLoc(r,"name"))+'</button>';}).join("");
  var img=document.getElementById("aboutStageImg");
- img.src=aboutImgSrc(room.image);img.alt=aboutLoc(room,"name");img.classList.remove("fading");
+ img.alt=aboutLoc(room,"name");img.classList.remove("fading");
+ if(room.image&&typeof room.image==="object")setImgFromMeta(img,room.image);else{delete img.dataset.metaKey;img.src=aboutImgSrc(room.image);}
  if(animate&&!REDUCED){img.classList.remove("about-img-in","about-camera");void img.offsetWidth;img.classList.add("about-camera");}
  document.getElementById("aboutRoomNo").textContent=String(aboutRoomIdx+1).padStart(2,"0")+" / "+String(ABOUT.rooms.length).padStart(2,"0");
  document.getElementById("aboutRoomName").textContent=aboutLoc(room,"name");
@@ -3750,40 +3806,122 @@ function startAboutCounters(){
   if(aboutCounted){fresh.forEach(function(el){el.textContent=+el.dataset.target||0;});return;}
   aboutCounted=true;
   fresh.forEach(function(el){var target=+el.dataset.target||0;
-   if(REDUCED){el.textContent=target;return;}
-   var start=Date.now();var iv=setInterval(function(){var p=Math.min(1,(Date.now()-start)/1600),e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e);if(p>=1)clearInterval(iv);},30);});};
+   el.textContent=target;});};
  var box=document.getElementById("aboutStats");
  var check=function(){if(!box)return;var r=box.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)run();};
  if(box&&"IntersectionObserver" in window)new IntersectionObserver(function(en,o){if(en[0].isIntersecting){run();o.disconnect();}},{threshold:.15}).observe(box);
- window.addEventListener("scroll",check,{passive:true});check();var _abIv=setInterval(function(){check();if(aboutCounted)clearInterval(_abIv);},600);setTimeout(function(){clearInterval(_abIv);},60000);
+ window.addEventListener("scroll",check,{passive:true});check();var _abIv=setInterval(function(){check();if(aboutCounted)clearInterval(_abIv);},600);/* keep checking until the stats have counted */
 }
 /* Dashboard About manager */
-var aboutAdminRoom=0,aboutAdminImage=null;
+var aboutAdminRoom=0,aboutAdminImage=null,aboutAdminDraft=null;
+/* switching tour room / moving / deleting must not wipe unsaved About edits */
+function captureAboutDraft(){
+ var ids=["abStats","abValues","abProcess","abTimeline","abTestimonials"];
+ if(!document.getElementById("abStats"))return;
+ var d={text:{}};
+ ids.forEach(function(id){var el=document.getElementById(id);if(el)d[id]=el.value;});
+ document.querySelectorAll("[data-about-text]").forEach(function(el){d.text[el.dataset.aboutText]=el.value;});
+ aboutAdminDraft=d;
+}
+function draftVal(id,fallback){return aboutAdminDraft&&aboutAdminDraft[id]!==undefined?aboutAdminDraft[id]:fallback;}
 function aboutLines(arr,fmt){return (arr||[]).map(fmt).join("\n");}
 function renderAboutAdmin(){
  var box=document.getElementById("aboutAdminForm");if(!box)return;
  var room=ABOUT.rooms[Math.min(aboutAdminRoom,ABOUT.rooms.length-1)]||ABOUT.rooms[0];
- box.innerHTML='<div class="add-grid">'+
-  '<label class="field wide"><span>'+esc(t("aboutStatsField"))+'</span><textarea id="abStats" rows="4">'+esc(aboutLines(ABOUT.stats,function(s){return s.value+" | "+(s.suffix||"")+" | "+s.label;}))+'</textarea></label>'+
-  '<label class="field wide"><span>'+esc(t("aboutValuesField"))+'</span><textarea id="abValues" rows="5">'+esc(aboutLines(ABOUT.values,function(v){return v.title+" | "+v.text;}))+'</textarea></label>'+
-  '<label class="field wide"><span>'+esc(t("aboutProcessField"))+'</span><textarea id="abProcess" rows="5">'+esc(aboutLines(ABOUT.process,function(v){return v.title+" | "+v.text;}))+'</textarea></label>'+
-  '<label class="field wide"><span>'+esc(t("aboutTimelineField"))+'</span><textarea id="abTimeline" rows="6">'+esc(aboutLines(ABOUT.timeline,function(v){return v.title+" | "+v.text;}))+'</textarea></label>'+
+ box.innerHTML='<h4 class="dash-sec">'+esc(t("aboutTextField"))+'</h4><div class="add-grid">'+
+  ABOUT_TEXT_KEYS.map(function(f){var val=(aboutAdminDraft&&aboutAdminDraft.text[f[0]]!==undefined)?aboutAdminDraft.text[f[0]]:((SITE_TEXT.en&&SITE_TEXT.en[f[0]])||I18N.en[f[0]]||"");var lab=t(f[1]);return '<label class="field'+(f[2]?" wide":"")+'"><span>'+esc(lab)+'</span>'+(f[2]?'<textarea rows="2" data-about-text="'+f[0]+'" aria-label="'+esc(lab)+'">'+esc(val)+'</textarea>':'<input data-about-text="'+f[0]+'" aria-label="'+esc(lab)+'" value="'+esc(val)+'">')+'</label>';}).join("")+
+  '</div><div class="add-grid">'+
+  '<label class="field wide"><span>'+esc(t("aboutStatsField"))+'</span><textarea id="abStats" rows="4">'+esc(draftVal("abStats",aboutLines(ABOUT.stats,function(s){return s.value+" | "+(s.suffix||"")+" | "+s.label;})))+'</textarea></label>'+
+  '<label class="field wide"><span>'+esc(t("aboutValuesField"))+'</span><textarea id="abValues" rows="5">'+esc(draftVal("abValues",aboutLines(ABOUT.values,function(v){return v.title+" | "+v.text;})))+'</textarea></label>'+
+  '<label class="field wide"><span>'+esc(t("aboutProcessField"))+'</span><textarea id="abProcess" rows="5">'+esc(draftVal("abProcess",aboutLines(ABOUT.process,function(v){return v.title+" | "+v.text;})))+'</textarea></label>'+
+  '<label class="field wide"><span>'+esc(t("aboutTimelineField"))+'</span><textarea id="abTimeline" rows="6">'+esc(draftVal("abTimeline",aboutLines(ABOUT.timeline,function(v){return v.title+" | "+v.text;})))+'</textarea></label>'+
   '<label class="field"><span>'+esc(t("aboutRoomSelect"))+'</span><select id="abRoomSelect">'+ABOUT.rooms.map(function(r,i){return '<option value="'+i+'"'+(i===aboutAdminRoom?" selected":"")+'>'+esc(r.name)+'</option>';}).join("")+'</select></label>'+
   '<label class="field"><span>'+esc(t("aboutRoomName"))+'</span><input id="abRoomName" value="'+esc(room.name)+'"></label>'+
   '<label class="field wide"><span>'+esc(t("aboutRoomDesc"))+'</span><textarea id="abRoomDesc" rows="2">'+esc(room.desc)+'</textarea></label>'+
-  '<div class="field wide"><span>'+esc(t("aboutRoomImage"))+'</span><img class="about-admin-room-img" id="abRoomImg" src="'+esc(aboutImgSrc(aboutAdminImage||room.image))+'" alt="">'+
+  '<div class="field wide"><span>'+esc(t("aboutRoomImage"))+'</span><img class="about-admin-room-img" id="abRoomImg" src="'+esc(aboutImgSrc(typeof (aboutAdminImage||room.image)==="string"?(aboutAdminImage||room.image):""))+'" alt="">'+
   '<label class="upload-box" for="abRoomFile"><strong>'+esc(t("aboutRoomUpload"))+'</strong></label><input class="sr-file" id="abRoomFile" type="file" accept="image/*" aria-label="Upload room image">'+
-  '<button class="ctrl-btn" type="button" id="abRoomResetImg">'+esc(t("aboutRoomResetImg"))+'</button></div>'+
+  '<button class="ctrl-btn" type="button" id="abRoomResetImg">'+esc(t("aboutRoomResetImg"))+'</button>'+
+  '<span class="row-actions"><button class="ctrl-btn" type="button" id="abRoomUp" aria-label="'+esc(t("aboutRoomUp"))+'"'+(aboutAdminRoom===0?" disabled":"")+'>↑ '+esc(t("aboutRoomUp"))+'</button>'+
+  '<button class="ctrl-btn" type="button" id="abRoomDown" aria-label="'+esc(t("aboutRoomDown"))+'"'+(aboutAdminRoom>=ABOUT.rooms.length-1?" disabled":"")+'>↓ '+esc(t("aboutRoomDown"))+'</button>'+
+  '<button class="del-btn" type="button" id="abRoomDelete">'+esc(t("aboutRoomDelete"))+'</button></span>'+
+  '<label class="upload-box" for="abRoomFiles"><strong>'+esc(t("aboutRoomAddMany"))+'</strong></label><input class="sr-file" id="abRoomFiles" type="file" accept="image/*,.heic,.heif" multiple aria-label="Add tour photos">'+
+  '<p class="hm-status" id="abRoomStatus" role="status"></p></div>'+
   '<label class="field wide"><span>'+esc(t("aboutHotspotsField"))+'</span><textarea id="abHotspots" rows="4">'+esc(aboutLines(room.hotspots,function(h){return h.x+", "+h.y+" | "+h.title+" | "+h.desc+" | "+(h.price||"")+" | "+(h.productId||"");}))+'</textarea></label>'+
   '</div><div class="form-btns"><button class="btn btn-gold" type="submit" id="abSave">'+esc(t("aboutSave"))+'</button>'+
   '<button class="ctrl-btn" type="button" id="abRestore">'+esc(t("aboutRestore"))+'</button></div>'+
   '<p class="form-err" id="abErr" role="alert"></p>';
  var sel=document.getElementById("abRoomSelect");
- sel.addEventListener("change",function(){aboutAdminRoom=+sel.value;aboutAdminImage=null;renderAboutAdmin();});
+ sel.addEventListener("change",function(){captureAboutDraft();aboutAdminRoom=+sel.value;aboutAdminImage=null;renderAboutAdmin();});
+ var thumb=document.getElementById("abRoomImg");
+ if(thumb&&(aboutAdminImage||room.image)&&typeof (aboutAdminImage||room.image)==="object")setImgFromMeta(thumb,aboutAdminImage||room.image);
  var file=document.getElementById("abRoomFile");
- file.addEventListener("change",function(){var f=file.files&&file.files[0];if(!f)return;processImageFile(f).then(function(src){aboutAdminImage=src;document.getElementById("abRoomImg").src=src;}).catch(function(e){document.getElementById("abErr").textContent=e.message;});});
- document.getElementById("abRoomResetImg").addEventListener("click",function(){var def=(DEFAULT_ABOUT.rooms[aboutAdminRoom]||{}).image||"i3";aboutAdminImage=def;document.getElementById("abRoomImg").src=aboutImgSrc(def);});
- document.getElementById("abRestore").addEventListener("click",function(){ABOUT=JSON.parse(JSON.stringify(DEFAULT_ABOUT));aboutAdminImage=null;saveAbout();renderAbout();renderAboutAdmin();toast(t("aboutSaved"));});
+ file.addEventListener("change",function(){var f=file.files&&file.files[0];file.value="";if(!f)return;
+  var st=document.getElementById("abRoomStatus");if(st)st.textContent="Uploading "+f.name+" …";
+  storeAboutImage(f).then(function(meta){aboutAdminImage=meta;setImgFromMeta(document.getElementById("abRoomImg"),meta);
+   var st2=document.getElementById("abRoomStatus");if(st2)st2.textContent=f.name+" ready ✓ — tap Save About Us to apply.";})
+  .catch(function(e){document.getElementById("abErr").textContent=e.message;});});
+ document.getElementById("abRoomResetImg").addEventListener("click",function(){
+  var defRoom=DEFAULT_ABOUT.rooms.filter(function(r){return r.id===room.id;})[0];
+  var def=(defRoom||{}).image||"i3";aboutAdminImage=def;setImgFromMeta(document.getElementById("abRoomImg"),def);});
+ var many=document.getElementById("abRoomFiles");
+ many.addEventListener("change",function(){
+  var files=Array.prototype.slice.call(many.files||[]);many.value="";if(!files.length)return;
+  var st=document.getElementById("abRoomStatus"),total=files.length,ok=0,fails=[],firstNew=ABOUT.rooms.length;
+  var chain=Promise.resolve();
+  files.forEach(function(f,i){chain=chain.then(function(){
+   if(st)st.textContent="Uploading "+(i+1)+" of "+total+": "+f.name+" …";
+   return storeAboutImage(f).then(function(meta){
+    var nm=f.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").trim();
+    nm=nm?nm.charAt(0).toUpperCase()+nm.slice(1):"New Room";
+    var nr={id:"room-"+Date.now()+"-"+i,name:nm,nameAr:"",desc:"",descAr:"",image:meta,hotspots:[]};
+    ABOUT.rooms.push(nr);ok++;
+    return translateEnAr(nm).then(function(ar){if(ar)nr.nameAr=ar;}).catch(function(){});
+   }).catch(function(e){fails.push(e&&e.message?e.message:String(e));});
+  });});
+  chain.then(function(){
+   captureAboutDraft();
+   if(ok&&!saveAbout()){document.getElementById("abErr").textContent=t("errStorage");return;}
+   if(ok)aboutAdminRoom=firstNew;
+   renderAbout();renderAboutAdmin();
+   var msg=ok+" of "+total+" "+t("aboutRoomsAdded")+(fails.length?" — "+fails.join(" "):"");
+   var st2=document.getElementById("abRoomStatus");if(st2)st2.textContent=msg;
+   toast(ok?("✓ "+msg):msg);
+  });
+ });
+ function moveRoom(dir){var j=aboutAdminRoom+dir;if(j<0||j>=ABOUT.rooms.length)return;captureAboutDraft();
+  var tmp=ABOUT.rooms[aboutAdminRoom];ABOUT.rooms[aboutAdminRoom]=ABOUT.rooms[j];ABOUT.rooms[j]=tmp;
+  aboutAdminRoom=j;aboutAdminImage=null;
+  if(!saveAbout()){document.getElementById("abErr").textContent=t("errStorage");return;}
+  renderAbout();renderAboutAdmin();toast(t("aboutSaved"));}
+ document.getElementById("abRoomUp").addEventListener("click",function(){moveRoom(-1);});
+ document.getElementById("abRoomDown").addEventListener("click",function(){moveRoom(1);});
+ document.getElementById("abRoomDelete").addEventListener("click",function(){
+  if(ABOUT.rooms.length<=1){document.getElementById("abErr").textContent=t("aboutErr");return;}
+  if(!this.dataset.armed){this.dataset.armed="1";this.textContent=t("aboutRoomDeleteConfirm");return;}
+  captureAboutDraft();
+  var gone=ABOUT.rooms.splice(aboutAdminRoom,1)[0];
+  if(gone&&gone.image&&typeof gone.image==="object")deleteModelFile(gone.image);
+  aboutAdminRoom=Math.max(0,Math.min(aboutAdminRoom,ABOUT.rooms.length-1));aboutAdminImage=null;
+  if(!saveAbout()){document.getElementById("abErr").textContent=t("errStorage");return;}
+  renderAbout();renderAboutAdmin();toast(t("aboutRoomDeleted"));});
+ document.getElementById("abRestore").addEventListener("click",function(){
+  (ABOUT.rooms||[]).forEach(function(r){if(r.image&&typeof r.image==="object")deleteModelFile(r.image);});
+  ABOUT=JSON.parse(JSON.stringify(DEFAULT_ABOUT));aboutAdminImage=null;aboutAdminRoom=0;aboutAdminDraft=null;
+  ABOUT_TEXT_KEYS.forEach(function(f){if(SITE_TEXT.en)delete SITE_TEXT.en[f[0]];if(SITE_TEXT.ar)delete SITE_TEXT.ar[f[0]];});
+  try{localStorage.setItem("aqiq-site-text-v1",JSON.stringify(SITE_TEXT));}catch(e){}
+  ["aboutOpener","aboutHeritage","aboutVision"].forEach(function(k){
+   try{var ov=JSON.parse(localStorage.getItem("aqiq-home-images-v1")||"{}");
+    if(ov[k]&&typeof ov[k]==="object"&&ov[k].key)deleteModelFile(ov[k]);
+    delete ov[k];localStorage.setItem("aqiq-home-images-v1",JSON.stringify(ov));}catch(e){}
+   try{var mm=JSON.parse(localStorage.getItem("aqiq-home-media-multi-v1")||"{}");
+    ((mm[k]||{}).items||[]).forEach(function(v){if(v&&typeof v==="object"&&v.key)deleteModelFile(v);});
+    delete mm[k];localStorage.setItem("aqiq-home-media-multi-v1",JSON.stringify(mm));}catch(e){}
+  });
+  saveAbout();applyLang(LANG,false);
+  if(window.__aqiqApplyHomeMedia)window.__aqiqApplyHomeMedia();
+  if(window.__aqiqRenderHomeMediaAdmin)window.__aqiqRenderHomeMediaAdmin();
+  if(window.__aqiqHomeMediaMulti){window.__aqiqHomeMediaMulti.apply();if(window.__aqiqHomeMediaMulti.renderDash)window.__aqiqHomeMediaMulti.renderDash();}
+  toast(t("aboutSaved"));});
 }
 function parseAboutPairs(txt,old){
  return txt.split("\n").map(function(line){return line.trim();}).filter(Boolean).map(function(line,i){
@@ -3804,6 +3942,18 @@ function parseAboutPairs(txt,old){
   var values=parseAboutPairs(document.getElementById("abValues").value,ABOUT.values);
   var process=parseAboutPairs(document.getElementById("abProcess").value,ABOUT.process);
   var timeline=parseAboutPairs(document.getElementById("abTimeline").value,ABOUT.timeline);
+  var testimonials=(document.getElementById("abTestimonials")?document.getElementById("abTestimonials").value:"").split("\n").map(function(l){return l.trim();}).filter(Boolean).map(function(l,i){
+   var p=l.split("|").map(function(x){return x.trim();});var prev=(ABOUT.testimonials||[])[i]||{};
+   var same=prev.quote===p[0]&&prev.role===(p[1]||"");
+   return {quote:p[0]||"",quoteAr:same?(prev.quoteAr||""):"",role:p[1]||"",roleAr:same?(prev.roleAr||""):""};});
+  var textJobs=[];
+  document.querySelectorAll("[data-about-text]").forEach(function(el){
+   var key=el.dataset.aboutText,val=el.value.trim();
+   var prevEn=(SITE_TEXT.en&&SITE_TEXT.en[key])||I18N.en[key]||"";
+   if(val&&val!==I18N.en[key])SITE_TEXT.en[key]=val;else delete SITE_TEXT.en[key];
+   if(val&&val!==prevEn){delete SITE_TEXT.ar[key];
+    textJobs.push(translateEnAr(val.replace(/<[^>]+>/g," ")).then(function(ar){if(ar&&ar!==val)SITE_TEXT.ar[key]=ar;}).catch(function(){}));}
+  });
   if(!stats.length||!values.length||!ABOUT.rooms.length){err.textContent=t("aboutErr");return;}
   var room=ABOUT.rooms[aboutAdminRoom];
   var name=document.getElementById("abRoomName").value.trim(),desc=document.getElementById("abRoomDesc").value.trim();
@@ -3811,25 +3961,28 @@ function parseAboutPairs(txt,old){
    var p=l.split("|").map(function(s){return s.trim();});var xy=(p[0]||"").split(",");var prev=(room.hotspots||[])[i]||{};
    var same=prev.title===p[1]&&prev.desc===(p[2]||"");
    return {x:parseFloat(xy[0])||50,y:parseFloat(xy[1])||50,title:p[1]||"",titleAr:same?(prev.titleAr||""):"",desc:p[2]||"",descAr:same?(prev.descAr||""):"",price:parseFloat(p[3])||0,productId:p[4]||""};});
-  ABOUT.stats=stats;ABOUT.values=values;ABOUT.process=process;ABOUT.timeline=timeline;
+  ABOUT.stats=stats;ABOUT.values=values;ABOUT.process=process;ABOUT.timeline=timeline;if(testimonials.length)ABOUT.testimonials=testimonials;
   if(name&&name!==room.name){room.name=name;room.nameAr="";}
   if(desc!==room.desc){room.desc=desc;room.descAr="";}
   room.hotspots=hotspots;
-  if(aboutAdminImage)room.image=aboutAdminImage;
+  if(aboutAdminImage){if(room.image&&typeof room.image==="object"&&room.image.key!==(aboutAdminImage.key||""))deleteModelFile(room.image);room.image=aboutAdminImage;}
   /* auto-Arabic for anything new/changed */
   var jobs=[];
   function need(en,get,set){if(en&&!get())jobs.push(translateEnAr(en).then(function(ar){if(ar)set(ar);}));}
   ABOUT.stats.forEach(function(s){need(s.label,function(){return s.labelAr;},function(v){s.labelAr=v;});});
   [ABOUT.values,ABOUT.process,ABOUT.timeline].forEach(function(arr){arr.forEach(function(v){need(v.title,function(){return v.titleAr;},function(x){v.titleAr=x;});need(v.text,function(){return v.textAr;},function(x){v.textAr=x;});});});
+  (ABOUT.testimonials||[]).forEach(function(v){need(v.quote,function(){return v.quoteAr;},function(x){v.quoteAr=x;});need(v.role,function(){return v.roleAr;},function(x){v.roleAr=x;});});
+  textJobs.forEach(function(j){jobs.push(j);});
   need(room.name,function(){return room.nameAr;},function(v){room.nameAr=v;});
   need(room.desc,function(){return room.descAr;},function(v){room.descAr=v;});
   room.hotspots.forEach(function(h){need(h.title,function(){return h.titleAr;},function(v){h.titleAr=v;});need(h.desc,function(){return h.descAr;},function(v){h.descAr=v;});});
   try{await Promise.all(jobs);}catch(_){}
   if(!saveAbout()){err.textContent=t("errStorage");return;}
-  aboutAdminImage=null;aboutCounted=false;renderAbout();renderAboutAdmin();toast(t("aboutSaved"));
+  try{localStorage.setItem("aqiq-site-text-v1",JSON.stringify(SITE_TEXT));}catch(e){err.textContent=t("errStorage");return;}
+  aboutAdminImage=null;aboutAdminDraft=null;aboutCounted=false;applyLang(LANG,false);toast(t("aboutSaved"));
  });
 })();
-renderAbout();renderAboutAdmin();
+renderAbout();renderAboutAdmin();migrateAboutRoomImages();
 
 Object.assign(I18N.en,{"tfAboutEyebrow":"About — small line","tfAboutTitle":"About — heading","tfAboutIntro":"About — intro","tfAboutHeritageTitle":"About — heritage heading","tfAboutHeritageP1":"About — heritage paragraph 1","tfAboutHeritageP2":"About — heritage paragraph 2","tfAboutHeritageP3":"About — heritage paragraph 3","tfAboutVisionP":"About — vision text","tfAboutMissionP":"About — mission text","tfAboutCtaTitle":"About — CTA heading","tfAboutCtaText":"About — CTA text"});
 Object.assign(I18N.ar,{"tfAboutEyebrow":"من نحن — سطر صغير","tfAboutTitle":"من نحن — العنوان","tfAboutIntro":"من نحن — المقدمة","tfAboutHeritageTitle":"من نحن — عنوان الإرث","tfAboutHeritageP1":"من نحن — فقرة الإرث ١","tfAboutHeritageP2":"من نحن — فقرة الإرث ٢","tfAboutHeritageP3":"من نحن — فقرة الإرث ٣","tfAboutVisionP":"من نحن — نص الرؤية","tfAboutMissionP":"من نحن — نص الرسالة","tfAboutCtaTitle":"من نحن — عنوان الدعوة","tfAboutCtaText":"من نحن — نص الدعوة"});
@@ -3920,7 +4073,7 @@ var TEXT_FIELDS=[
  ["heroLede","tfHeroLede",1],["explore","tfExplore",0],["viewDesigns","tfViewDesigns",0],
  ["colEyebrow","tfColEyebrow",0],["colTitle","tfColTitle",1],["colText","tfColText",1],
  ["designsEyebrow","tfDesignsEyebrow",0],["designsTitle","tfDesignsTitle",1],["designsText","tfDesignsText",1],["portfolioEyebrow","tfPortfolioEyebrow",0],["portfolioTitle","tfPortfolioTitle",1],["portfolioText","tfPortfolioText",1],
- ["aboutEyebrow","tfAboutEyebrow",0],["aboutTitle","tfAboutTitle",1],["aboutIntro","tfAboutIntro",1],["aboutHeritageTitle","tfAboutHeritageTitle",1],["aboutHeritageP1","tfAboutHeritageP1",1],["aboutHeritageP2","tfAboutHeritageP2",1],["aboutHeritageP3","tfAboutHeritageP3",1],["aboutVisionP","tfAboutVisionP",1],["aboutMissionP","tfAboutMissionP",1],["aboutCtaTitle","tfAboutCtaTitle",1],["aboutCtaText","tfAboutCtaText",1],
+ ["aboutEyebrow","tfAboutEyebrow",0],["aboutTitle","tfAboutTitle",1],["aboutIntro","tfAboutIntro",1],["aboutHeritageEyebrow","tfAboutHeritageEyebrow",0],["aboutHeritageTitle","tfAboutHeritageTitle",1],["aboutHeritageP1","tfAboutHeritageP1",1],["aboutHeritageP2","tfAboutHeritageP2",1],["aboutHeritageP3","tfAboutHeritageP3",1],["aboutYearsExp","tfAboutYearsExp",0],["aboutCtaBtn","tfAboutCtaBtn",0],["aboutPortfolioBtn","tfAboutPortfolioBtn",0],["aboutHomeEyebrow","tfAboutHomeEyebrow",0],["aboutHomeTitle","tfAboutHomeTitle",1],["aboutHomeText","tfAboutHomeText",1],["aboutHomeHint","tfAboutHomeHint",1],["aboutValuesEyebrow","tfAboutValuesEyebrow",0],["aboutValuesTitle","tfAboutValuesTitle",1],["aboutValuesText","tfAboutValuesText",1],["aboutVisionT","tfAboutVisionT",0],["aboutVisionP","tfAboutVisionP",1],["aboutMissionT","tfAboutMissionT",0],["aboutMissionP","tfAboutMissionP",1],["aboutProcessEyebrow","tfAboutProcessEyebrow",0],["aboutProcessTitle","tfAboutProcessTitle",1],["aboutJourneyEyebrow","tfAboutJourneyEyebrow",0],["aboutJourneyTitle","tfAboutJourneyTitle",1],["aboutJourneyText","tfAboutJourneyText",1],["aboutQuotesEyebrow","tfAboutQuotesEyebrow",0],["aboutCtaEyebrow","tfAboutCtaEyebrow",0],["aboutCtaTitle","tfAboutCtaTitle",1],
  ["svcEyebrow","tfSvcEyebrow",0],["svcTitle","tfSvcTitle",1],["svcText","tfSvcText",1],
  
  ["visionEyebrow","tfVisionEyebrow",0],["visionTitle","tfVisionTitle",1],["visionIntro","tfVisionIntro",1],
@@ -5327,7 +5480,7 @@ window.__aqiqOpenProductDetail=openDetail;
 })();
 
 /* LAGO template images + carousel */
-/* v20261226-4 home HQ: LAGO screenshot crops were 165-627px wide and stretched
+/* v20261226-5 home HQ: LAGO screenshot crops were 165-627px wide and stretched
    over 430-1440px slots (blur + baked-in UI fragments). Home slots now use the
    highest-resolution existing AQIQ photos (1200-1600px tour renders, portfolio
    and imported project photos). Dashboard/home override: localStorage
@@ -5549,6 +5702,7 @@ function renderHomeMediaAdmin(){var box=document.getElementById("homeMediaList")
  });
 }
 renderHomeMediaAdmin();applyHomeMedia();
+window.__aqiqApplyHomeMedia=applyHomeMedia;window.__aqiqRenderHomeMediaAdmin=renderHomeMediaAdmin;
 if(typeof applyLang==="function")applyLang(LANG,false);
 var _hmReset=document.getElementById("homeMediaResetAll");
 if(_hmReset)_hmReset.addEventListener("click",function(){var o=homeMediaOverrides();
@@ -5726,7 +5880,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
 })();
 
 
-/* v20261226-4 preview: home scroll animation + automation (preview only) */
+/* v20261226-5 preview: home scroll animation + automation (preview only) */
 (function(){
   if(!document.body||!document.body.classList.contains("shop-page"))return;
   if(!document.querySelector(".lago-hero"))return;
@@ -5917,7 +6071,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
   }
 })();
 
-/* ===== v20261226-4: full-view photos + professional catalog ===== */
+/* ===== v20261226-5: full-view photos + professional catalog ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catProContents:"Contents",catProPrice:"Price",catProStarting:"Starting from",catProFeatures:"Features",catProSpecs:"Specifications",catProOptions:"Options",catProView:"View details",catProFull:"Full view",catProClose:"Close",catProZoomIn:"Zoom in",catProZoomOut:"Zoom out",catProReset:"Reset",catProShowDesc:"Show descriptions",catProShowFeat:"Show features",catProShowSpecs:"Show specifications",catProPieces:"pieces",catProBack:"Visit our showroom",catProNote:"Every piece can be customized in size, material and colour. Contact AQIQ for a quotation."});
@@ -6144,7 +6298,7 @@ window.__aqiqCatalogHtml=function(){return catalogHtmlDoc(false);};
 renderFullCatalog();
 })();
 
-/* ===== v20261226-4: 5 selectable catalog designs (dashboard-managed, preview) ===== */
+/* ===== v20261226-5: 5 selectable catalog designs (dashboard-managed, preview) ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catDesignHead:"Catalog design (choose 1 of 20)",catDesignText:"Select a design — it applies to the website Catalog tab, the downloadable PDF/HTML catalog and the WhatsApp catalog. Preview it on the website before publishing.",catDesignPreview:"Preview catalog on website",catDesignActive:"Active design",catDesignSelect:"Select design",catDesignSaved:"Catalog design saved ✦",
@@ -6292,7 +6446,7 @@ buildPicker();applyDesign();renderFullCatalog();
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-lang],#langToggle,.lang-btn"))setTimeout(function(){var p=document.getElementById("catDesignPicker");if(p)p.remove();buildPicker();applyDesign();renderFullCatalog();},350);});
 })();
 
-/* ===== v20261226-4: high-quality picture rendering ===== */
+/* ===== v20261226-5: high-quality picture rendering ===== */
 (function(){
 "use strict";
 function enhance(img){
@@ -6312,7 +6466,7 @@ scan(document);
 new MutationObserver(function(muts){muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==="IMG")enhance(n);else if(n.querySelectorAll)scan(n);}});});}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 
-/* ===== v20261226-4 home media: multiple attachments per slot + 7 preview styles ===== */
+/* ===== v20261226-5 home media: multiple attachments per slot + 7 preview styles ===== */
 (function(){
 "use strict";
 var STYLES=[["slideshow","Slideshow"],["fade","Fade"],["zoom","Zoom / Ken Burns"],["carousel","Carousel"],["grid","Grid collage"],["filmstrip","Filmstrip"],["parallax","Parallax stack"]];
@@ -6358,14 +6512,19 @@ function applyHome(){
   renderStage(stage,key);stage.classList.add("hm-stage-home");
  });
 }
-window.__aqiqHomeMediaMulti={apply:applyHome,styles:STYLES.map(function(s){return s[0];})};
+window.__aqiqHomeMediaMulti={apply:applyHome,renderDash:function(){renderDash();},styles:STYLES.map(function(s){return s[0];})};
 /* dashboard manager */
 function renderDash(){
- var list=document.getElementById("homeMediaList");if(!list)return;
- var old=document.getElementById("homeMediaMulti");if(old)old.remove();
- var data=load(),wrap=document.createElement("div");wrap.id="homeMediaMulti";wrap.className="hm-dash";
- wrap.innerHTML="<h4>Multiple attachments + preview style (per slot)</h4><p class='dash-sec-sub'>Add more than 5 files to one slot — select many at once or drag &amp; drop. Photos, videos and 3D are stored in this browser (IndexedDB), so many large files fit; a server is needed to share them with all visitors. Choose 1 of 7 styles, preview here — applies to home page. Reorder ↑↓, delete ✕.</p>";
- SLOTS.forEach(function(sl){
+ renderDashInto("homeMediaList","homeMediaMulti",null);
+ renderDashInto("aboutMediaList","aboutMediaMulti",["aboutHeritage"]);
+}
+function renderDashInto(listId,wrapId,onlyKeys){
+ var list=document.getElementById(listId);if(!list)return;
+ var old=document.getElementById(wrapId);if(old)old.remove();
+ var data=load(),wrap=document.createElement("div");wrap.id=wrapId;wrap.className="hm-dash";
+ wrap.innerHTML=onlyKeys?"<h4>About photos — multiple attachments + preview style</h4><p class='dash-sec-sub'>"+esc(t("aboutMediaNote"))+" Choose 1 of 7 styles, preview here — applies to the About page. Reorder ↑↓, delete ✕.</p>"
+  :"<h4>Multiple attachments + preview style (per slot)</h4><p class='dash-sec-sub'>Add more than 5 files to one slot — select many at once or drag &amp; drop. Photos, videos and 3D are stored in this browser (IndexedDB), so many large files fit; a server is needed to share them with all visitors. Choose 1 of 7 styles, preview here — applies to home page. Reorder ↑↓, delete ✕.</p>";
+ SLOTS.filter(function(sl){return !onlyKeys||onlyKeys.indexOf(sl[0])>-1;}).forEach(function(sl){
   var key=sl[0],d=data[key]||{style:"slideshow",items:[]};
   var card=document.createElement("div");card.className="hm-card";
   var head=document.createElement("div");head.className="hm-head";
@@ -6413,7 +6572,7 @@ function handleFiles(key,files){
  if(!files.length)return;
  var status=document.querySelector('[data-hm-status="'+key+'"]');
  var total=files.length,okCount=0,failMsgs=[];
- function setStatus(txt){var el=document.querySelector('[data-hm-status="'+key+'"]')||status;if(el)el.textContent=txt;}
+ function setStatus(txt){document.querySelectorAll('[data-hm-status="'+key+'"]').forEach(function(el){el.textContent=txt;});}
  function add(val){var o=load();o[key]=o[key]||{style:"slideshow",items:[]};o[key].items.push(val);
   if(!save(o)){o[key].items.pop();throw new Error("Browser storage full — delete some media or use the server version.");}}
  function storeBlob(file,type){
@@ -6452,8 +6611,8 @@ function handleFiles(key,files){
  chain.then(function(){
   renderDash();applyHome();
   var msg=okCount+" of "+total+" file(s) added ✓"+(failMsgs.length?" — "+failMsgs.length+" failed: "+failMsgs.join(" "):"");
-  var el=document.querySelector('[data-hm-status="'+key+'"]');if(el)el.textContent=msg;
-  toast(okCount?("✓ "+okCount+" file(s) added to home media"):"No files added — see the message in Home Media");
+  document.querySelectorAll('[data-hm-status="'+key+'"]').forEach(function(el){el.textContent=msg;});
+  toast(okCount?("✓ "+okCount+" file(s) added ✓"):"No files added — see the message under the slot");
  });
 }
 /* Migrate old data-URL photo attachments into IndexedDB to free localStorage */
@@ -6478,7 +6637,7 @@ document.addEventListener("DOMContentLoaded",function(){renderDash();applyHome()
 })();
 
 
-/* v20261226-4: glossy search + Explore below hero (render stays fully visible) */
+/* v20261226-5: glossy search + Explore below hero (render stays fully visible) */
 (function(){
   var form=document.getElementById("heroSearchForm");if(!form)return;
   var input=document.getElementById("heroSearch"),box=document.getElementById("heroSearchResults");
