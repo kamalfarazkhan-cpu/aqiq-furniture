@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261226-2";var AQIQ_VERSION="20261226-2";
+window.__aqiqVersion="20261226-3";var AQIQ_VERSION="20261226-3";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -589,8 +589,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261226-2")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261226-2");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20261226-3")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261226-3");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -2437,7 +2437,7 @@ if(DASH_PAGE)window.addEventListener("hashchange",function(){
   if(currentUser())switchDashTab(dashHashRoute(),{fromHash:true});
 });
 setInterval(syncDashCardBadges,1500);
-/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20261226-2) ===== */
+/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20261226-3) ===== */
 var DASH_GROUPS={home:"dashGroupOverview",main:"dashGroupShop",categories:"dashGroupShop",catalog:"dashGroupShop",offers:"dashGroupShop",tour:"dashGroupContent",portfolio:"dashGroupContent",about:"dashGroupContent",reviews:"dashGroupContent",faq:"dashGroupContent",content:"dashGroupContent",services:"dashGroupContent",media:"dashGroupContent",docs:"dashGroupBusiness",inquiries:"dashGroupBusiness",mail:"dashGroupBusiness",employees:"dashGroupBusiness"};
 function updateDashChrome(which){
   var g=document.getElementById("dashCrumbGroup"),here=document.getElementById("dashCrumbHere"),sep=document.getElementById("dashCrumbSep2");
@@ -3324,11 +3324,11 @@ var CAT_SERVICES=[
  {id:"consultation",icon:"✎",titleKey:"lgConsult",descKey:"lgHeroCardP",includes:["lgIncConcept","lgIncMaterial","lgIncStyling"]}
 ];
 
-/* ===== Services highlight (20261226-2): dashboard-managed, home + Services tab + catalog ===== */
+/* ===== Services highlight (20261226-3): dashboard-managed, home + Services tab + catalog ===== */
 var SVC_CUSTOM={overrides:{},custom:[],order:null};
 try{var _sv=JSON.parse(localStorage.getItem("aqiq-services-v1")||"null");if(_sv&&typeof _sv==="object")SVC_CUSTOM=Object.assign(SVC_CUSTOM,_sv);}catch(e){}
 function saveServices(){try{localStorage.setItem("aqiq-services-v1",JSON.stringify(SVC_CUSTOM));return true;}catch(e){return false;}}
-/* v20261226-2 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
+/* v20261226-3 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
 (function(){var old={"Indoor Interior Design":1,"Electrical Design — Indoor & Commercial":1,"Mechanical Design — Indoor & Commercial":1,"التصميم الداخلي":1,"التصميم الكهربائي — داخلي وتجاري":1,"التصميم الميكانيكي — داخلي وتجاري":1};var changed=false;
 ["indoor","electrical","mechanical"].forEach(function(id){var o=SVC_CUSTOM.overrides&&SVC_CUSTOM.overrides[id];if(o&&(old[o.title]||old[o.titleAr])){delete o.title;delete o.titleAr;delete o.desc;delete o.descAr;changed=true;}});
 if(changed)saveServices();})();
@@ -5327,7 +5327,7 @@ window.__aqiqOpenProductDetail=openDetail;
 })();
 
 /* LAGO template images + carousel */
-/* v20261226-2 home HQ: LAGO screenshot crops were 165-627px wide and stretched
+/* v20261226-3 home HQ: LAGO screenshot crops were 165-627px wide and stretched
    over 430-1440px slots (blur + baked-in UI fragments). Home slots now use the
    highest-resolution existing AQIQ photos (1200-1600px tour renders, portfolio
    and imported project photos). Dashboard/home override: localStorage
@@ -5566,7 +5566,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
   if(!document.body||!document.body.classList.contains("shop-page"))return;
   if(typeof I18N!=="undefined"){I18N.en.backHome="Back to home";I18N.ar.backHome="العودة إلى الرئيسية";I18N.en.offersEmpty="No offers right now — check back soon.";I18N.ar.offersEmpty="لا توجد عروض حالياً — تابعنا قريباً.";}
   var VIEWS={collection:["collection"],catalog:["catalog"],portfolio:["portfolio"],about:["hero","about"],services:["services"],offers:["offers"],reviews:["reviews"],vision:["vision"],faq:["faq"],contact:["contact"]};
-  var HOME_SEL=".lago-hero,.lago-approach,.lago-services,.lago-tailored,.lago-journal,.lago-why,.lago-cta,.lago-strip";
+  var HOME_SEL=".lago-hero,.hero-search-sec,.lago-approach,.lago-services,.lago-tailored,.lago-journal,.lago-why,.lago-cta,.lago-strip";
   var main=document.querySelector("main");if(!main)return;
   var sections=Array.prototype.slice.call(main.querySelectorAll(":scope > section"));
   function viewOf(sec){
@@ -5726,7 +5726,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
 })();
 
 
-/* v20261226-2 preview: home scroll animation + automation (preview only) */
+/* v20261226-3 preview: home scroll animation + automation (preview only) */
 (function(){
   if(!document.body||!document.body.classList.contains("shop-page"))return;
   if(!document.querySelector(".lago-hero"))return;
@@ -5766,7 +5766,6 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
       revealEls.push(el);
     });
   }
-  add(".lago-hero-card","zoom");
   add(".lago-approach .lago-kicker");add(".lago-approach .lago-big");add(".lago-approach .lago-side","right");
   add(".lago-services > .lago-wrap > .lago-kicker");
   q(".lago-svc-row").forEach(function(row){
@@ -5918,7 +5917,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
   }
 })();
 
-/* ===== v20261226-2: full-view photos + professional catalog ===== */
+/* ===== v20261226-3: full-view photos + professional catalog ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catProContents:"Contents",catProPrice:"Price",catProStarting:"Starting from",catProFeatures:"Features",catProSpecs:"Specifications",catProOptions:"Options",catProView:"View details",catProFull:"Full view",catProClose:"Close",catProZoomIn:"Zoom in",catProZoomOut:"Zoom out",catProReset:"Reset",catProShowDesc:"Show descriptions",catProShowFeat:"Show features",catProShowSpecs:"Show specifications",catProPieces:"pieces",catProBack:"Visit our showroom",catProNote:"Every piece can be customized in size, material and colour. Contact AQIQ for a quotation."});
@@ -6145,7 +6144,7 @@ window.__aqiqCatalogHtml=function(){return catalogHtmlDoc(false);};
 renderFullCatalog();
 })();
 
-/* ===== v20261226-2: 5 selectable catalog designs (dashboard-managed, preview) ===== */
+/* ===== v20261226-3: 5 selectable catalog designs (dashboard-managed, preview) ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catDesignHead:"Catalog design (choose 1 of 20)",catDesignText:"Select a design — it applies to the website Catalog tab, the downloadable PDF/HTML catalog and the WhatsApp catalog. Preview it on the website before publishing.",catDesignPreview:"Preview catalog on website",catDesignActive:"Active design",catDesignSelect:"Select design",catDesignSaved:"Catalog design saved ✦",
@@ -6293,7 +6292,7 @@ buildPicker();applyDesign();renderFullCatalog();
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-lang],#langToggle,.lang-btn"))setTimeout(function(){var p=document.getElementById("catDesignPicker");if(p)p.remove();buildPicker();applyDesign();renderFullCatalog();},350);});
 })();
 
-/* ===== v20261226-2: high-quality picture rendering ===== */
+/* ===== v20261226-3: high-quality picture rendering ===== */
 (function(){
 "use strict";
 function enhance(img){
@@ -6313,7 +6312,7 @@ scan(document);
 new MutationObserver(function(muts){muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==="IMG")enhance(n);else if(n.querySelectorAll)scan(n);}});});}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 
-/* ===== v20261226-2 home media: multiple attachments per slot + 7 preview styles ===== */
+/* ===== v20261226-3 home media: multiple attachments per slot + 7 preview styles ===== */
 (function(){
 "use strict";
 var STYLES=[["slideshow","Slideshow"],["fade","Fade"],["zoom","Zoom / Ken Burns"],["carousel","Carousel"],["grid","Grid collage"],["filmstrip","Filmstrip"],["parallax","Parallax stack"]];
@@ -6476,4 +6475,67 @@ function migrateDataUrls(){
 }
 renderDash();applyHome();migrateDataUrls();
 document.addEventListener("DOMContentLoaded",function(){renderDash();applyHome();});
+})();
+
+
+/* v20261226-3: glossy search + Explore below hero (render stays fully visible) */
+(function(){
+  var form=document.getElementById("heroSearchForm");if(!form)return;
+  var input=document.getElementById("heroSearch"),box=document.getElementById("heroSearchResults");
+  if(typeof I18N!=="undefined"){
+    Object.assign(I18N.en,{heroSearchLbl:"Search products and services",heroSearchPh:"Search sofas, beds, interior design…",heroExplore:"Explore",heroChipSofas:"Sofas",heroChipBeds:"Beds",heroChipInterior:"Interior Design",heroSearchProduct:"Product",heroSearchService:"Service",heroSearchNone:"No matches — press Explore to browse the collection"});
+    Object.assign(I18N.ar,{heroSearchLbl:"ابحث عن المنتجات والخدمات",heroSearchPh:"ابحث عن كنب، أسرّة، تصميم داخلي…",heroExplore:"استكشف",heroChipSofas:"كنب",heroChipBeds:"أسرّة",heroChipInterior:"تصميم داخلي",heroSearchProduct:"منتج",heroSearchService:"خدمة",heroSearchNone:"لا توجد نتائج — اضغط استكشف لتصفح المجموعة"});
+    form.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.dataset.i18n);});
+    input.placeholder=t("heroSearchPh");input.setAttribute("aria-label",t("heroSearchLbl"));
+  }
+  function go(hash){
+    if(window.location.hash==="#"+hash){window.dispatchEvent(new HashChangeEvent("hashchange"));}
+    else window.location.hash=hash;
+  }
+  function isService(q){
+    return /(service|interior|outdoor|electrical|mechanical|consult|bespoke|styling|hotel|residential|commercial|fit.?out|تصميم|خدم|كهرب|ميكانيك|استشار|فنادق|سكني|تجاري)/i.test(q);
+  }
+  function runSearch(raw){
+    var q=String(raw||"").trim();
+    hide();
+    if(!q){go("collection");return;}
+    if(/^(catalog|catalogue|كتالوج)$/i.test(q)){go("catalog");return;}
+    if(isService(q)){go("services");return;}
+    var main=document.getElementById("search");
+    if(main){main.value=q;main.dispatchEvent(new Event("input",{bubbles:true}));}
+    go("collection");
+  }
+  function hide(){box.hidden=true;box.innerHTML="";input.setAttribute("aria-expanded","false");}
+  function matches(q){
+    q=q.trim().toLowerCase();if(q.length<2)return[];
+    var out=[];
+    try{(typeof visibleServices==="function"?visibleServices():[]).forEach(function(s){
+      var title=svcTitle(s),desc=svcDesc(s);
+      if((title+" "+desc+" "+(s.title||"")).toLowerCase().indexOf(q)>-1)out.push({kind:"service",label:title,sub:t("heroSearchService"),q:title});
+    });}catch(e){}
+    try{(typeof PRODUCTS!=="undefined"?PRODUCTS:[]).forEach(function(p){
+      if(p.hidden)return;
+      var hay=(p.name+" "+p.category+" "+(p.detail||"")+" "+(p.description||"")).toLowerCase();
+      if(hay.indexOf(q)>-1)out.push({kind:"product",label:p.name,sub:t("heroSearchProduct")+" · "+p.category,q:p.name});
+    });}catch(e){}
+    return out.slice(0,6);
+  }
+  input.addEventListener("input",function(){
+    var list=matches(input.value);
+    if(input.value.trim().length<2){hide();return;}
+    box.innerHTML=list.length?list.map(function(m){
+      return '<button type="button" role="option" data-hero-result="'+esc(m.q)+'"><span>'+esc(m.label)+'</span><small>'+esc(m.sub)+'</small></button>';
+    }).join(""):'<p class="hero-search-none">'+esc(t("heroSearchNone"))+'</p>';
+    box.hidden=false;input.setAttribute("aria-expanded","true");
+  });
+  box.addEventListener("click",function(e){
+    var b=e.target.closest("[data-hero-result]");if(!b)return;
+    input.value=b.dataset.heroResult;runSearch(input.value);
+  });
+  form.addEventListener("submit",function(e){e.preventDefault();runSearch(input.value);});
+  form.querySelectorAll("[data-hero-chip]").forEach(function(chip){
+    chip.addEventListener("click",function(){input.value=chip.dataset.heroChip;runSearch(input.value);});
+  });
+  document.addEventListener("click",function(e){if(!form.contains(e.target))hide();});
+  input.addEventListener("keydown",function(e){if(e.key==="Escape")hide();});
 })();
