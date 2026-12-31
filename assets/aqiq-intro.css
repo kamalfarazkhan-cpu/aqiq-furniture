@@ -322,3 +322,4 @@ body.aqiq-intro-lock{overflow:hidden!important}
 .aqiq-intro[data-scene="1"] .intro-persistent-logo,.aqiq-intro[data-scene="2"] .intro-persistent-logo{opacity:1;transform:translate(-50%,0)}
 .il-light .intro-persistent-logo img{filter:invert(.82) sepia(.35) contrast(1.15)}
 @media(max-width:720px){.intro-persistent-logo{width:min(150px,40vw)}}
+@media(max-width:640px){.intro-replay{bottom:92px!important}}
