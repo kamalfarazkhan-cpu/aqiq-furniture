@@ -58,10 +58,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function isAr() { return document.documentElement.lang === "ar"; }
   function embeddedLogo() { return (window.__AQIQ_LOGO && window.__AQIQ_LOGO.dark) || ""; }
-  function logoSrc() {
-    try { var c = JSON.parse(localStorage.getItem("aqiq-contact-v1") || "null"); if (c && c.logo && /^(data:|https?:|blob:)/.test(c.logo)) return c.logo; } catch (e) {}
-    return embeddedLogo(); // exact AQIQ logo embedded as SVG: always loads on GitHub Pages, never a broken white bar
-  }
+  function logoSrc() { return embeddedLogo(); } // only the exact updated AQIQ logo, embedded SVG: always loads, never an old stored logo or broken white bar
   function contact() {
     var c = { phone: "+966 51 143 5450", email: "info@aqiqdesigns.com", address: "Building No: 7348, Al Najah Street, Al Munisiyah Dist, 4380", city: "Riyadh, Saudi Arabia", hours: "Saturday – Thursday: 9:00 AM – 9:00 PM · Friday: 4:00 PM – 9:00 PM" };
     try { var raw = JSON.parse(localStorage.getItem("aqiq-contact-v1") || "null"); if (raw) Object.keys(c).forEach(function (k) { if (raw[k]) c[k] = raw[k]; }); } catch (e) {}
