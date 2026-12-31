@@ -16,9 +16,7 @@
   function defaultMedia() {
     var L = window.AQIQ_LAGO || {};
     return [
-      { type: "image", src: L.hero1440 || L.hero || "", name: "AQIQ interior render" },
-      { type: "image", src: L.tailored || "", name: "Tailored AQIQ interior" },
-      { type: "image", src: L.why1 || "", name: "AQIQ dining space" }
+      { type: "image", src: L.hero1440 || L.hero || "", name: "AQIQ interior render" }
     ].filter(function (m) { return !!m.src; });
   }
   var DEFAULTS = {
@@ -111,13 +109,13 @@
     var ct = contact();
     var detailCards = ar ? [
       { t: "المعرض", b: ct.city + " — " + ct.address, s: "السبت – الخميس: 9 صباحاً – 9 مساءً · الجمعة: 4 – 9 مساءً", ltr: true },
-      { t: "خدماتنا", b: "تصميم داخلي وخارجي · أثاث حسب الطلب", s: "تصميم كهربائي وميكانيكي متكامل" },
-      { t: "نصمم لـ", b: "المنازل والفلل · المكاتب والتجاري", s: "الفنادق وقطاع الضيافة" },
+      { t: "خدماتنا", b: offerings.slice(0, 2).join(" · "), s: offerings[2] || "" },
+      { t: "نصمم لـ", b: offerings[3] || "المنازل والفلل · المكاتب والتجاري", s: "الفنادق وقطاع الضيافة" },
       { t: "تواصل معنا", b: ct.phone, s: ct.email, ltr: true }
     ] : [
       { t: "The Showroom", b: ct.city + " — " + ct.address, s: ct.hours, ltr: true },
-      { t: "Our Services", b: "Interior design, indoor & outdoor · Bespoke furniture design", s: "Electrical & mechanical design" },
-      { t: "We Design For", b: "Homes & villas · Offices & commercial spaces", s: "Hotels & hospitality" },
+      { t: "Our Services", b: offerings.slice(0, 2).join(" · "), s: offerings[2] || "" },
+      { t: "We Design For", b: offerings[3] || "Homes & villas · Offices & commercial spaces", s: "Hotels & hospitality" },
       { t: "Get in Touch", b: ct.phone, s: ct.email, ltr: true }
     ];
     var detailHtml = detailCards.map(function (d, i) {
@@ -139,7 +137,7 @@
         '<h1 class="intro-headline">' + esc(ar && cfg.headlineAr ? cfg.headlineAr : cfg.headline) + "</h1>" +
         '<p class="intro-sub">' + esc(ar && cfg.subAr ? cfg.subAr : cfg.sub) + "</p>" +
         '<div class="intro-details">' + detailHtml + "</div></section>" +
-      '<section class="intro-scene" data-scene="1" hidden><p class="intro-kicker">' + L.kicker + '</p>' +
+      '<section class="intro-scene" data-scene="1" hidden><div class="intro-bg intro-bg-soft" aria-hidden="true"><img src="' + esc((media[1] && media[1].type === "image" ? media[1].src : (media[0] && media[0].src) || "")) + '" alt=""><div class="intro-bg-shade"></div></div><img class="intro-mini-logo" src="' + logoSrc() + '" alt=""><p class="intro-kicker">' + L.kicker + '</p>' +
         '<h2 class="intro-offer-title">' + L.offer + '</h2><ul class="intro-offerings">' + offerHtml + "</ul>" + reviewHtml + "</section>" +
       '<section class="intro-scene intro-scene-media" data-scene="2" hidden><div class="intro-media">' + mediaHtml + '<div class="intro-media-shade"></div></div>' +
         '<div class="intro-caption"><img src="' + logoSrc() + '" alt=""><h2>' + esc(ar && cfg.captionAr ? cfg.captionAr : cfg.caption) + "</h2>" +
@@ -184,7 +182,7 @@
     })();
     var scenes = el.querySelectorAll(".intro-scene"), dots = el.querySelectorAll(".intro-dot");
     var bar = el.querySelector("#introBar"), mediaEls = el.querySelectorAll("[data-intro-media]");
-    var timers = [], elapsed0 = Math.min(total - 500, Math.max(0, opts.elapsed || 0)), start = Date.now() - elapsed0, raf = 0, done = false, scene = 0, mediaTimer = 0;
+    var timers = [], sceneTimers = [], elapsed0 = Math.min(total - 500, Math.max(0, opts.elapsed || 0)), start = Date.now() - elapsed0, raf = 0, done = false, scene = 0, mediaTimer = 0;
 
     function showScene(n) {
       scene = n;
@@ -215,7 +213,7 @@
     }
     function finish() {
       if (done) return; done = true;
-      timers.forEach(clearTimeout); clearInterval(mediaTimer); cancelAnimationFrame(raf);
+      timers.forEach(clearTimeout); sceneTimers.forEach(clearTimeout); clearInterval(mediaTimer); cancelAnimationFrame(raf);
       if (PREVIEW_ALWAYS) clearSeen(); // never mark seen during preview: next load shows it again
       else { try { sessionStorage.setItem(SEEN, "1"); } catch (e) {} }
       el.classList.add("intro-leaving");
@@ -232,8 +230,8 @@
       if (p < 1 && !done) raf = requestAnimationFrame(tick);
     }
     if (opts.scene) showScene(opts.scene);
-    if (elapsed0 < t1) timers.push(setTimeout(function () { showScene(1); }, t1 - elapsed0));
-    if (elapsed0 < t2) timers.push(setTimeout(function () { showScene(2); }, t2 - elapsed0));
+    if (elapsed0 < t1) sceneTimers.push(setTimeout(function () { showScene(1); }, t1 - elapsed0));
+    if (elapsed0 < t2) sceneTimers.push(setTimeout(function () { showScene(2); }, t2 - elapsed0));
     timers.push(setTimeout(finish, total - elapsed0));
     timers.push(setTimeout(finish, total - elapsed0 + 4000)); // failsafe: never trap the visitor
     raf = requestAnimationFrame(tick);
@@ -242,7 +240,7 @@
         var lang = b.dataset.introLang;
         if ((lang === "ar") === ar) return;
         var at = Date.now() - start, sc = scene;
-        done = true; timers.forEach(clearTimeout); clearInterval(mediaTimer); cancelAnimationFrame(raf); el.remove();
+        done = true; timers.forEach(clearTimeout); sceneTimers.forEach(clearTimeout); clearInterval(mediaTimer); cancelAnimationFrame(raf); el.remove();
         try { if (typeof window.applyLang === "function") window.applyLang(lang, true); else { document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; localStorage.setItem("aqiq-lang", lang); } } catch (e) {}
         runIntro(true, { lang: lang, scene: sc, elapsed: at, returnY: returnY });
       });
@@ -252,7 +250,7 @@
     dots.forEach(function (d) {
       d.addEventListener("click", function () {
         var n = Number(d.dataset.goto);
-        if (n <= scene) { showScene(n); return; }
+        sceneTimers.forEach(clearTimeout); sceneTimers = [];
         showScene(n);
         if (n === 2) { timers.push(setTimeout(finish, Math.max(2600, total - t2))); }
       });
@@ -317,12 +315,24 @@
       try { save(cfg); status(msg || "Opening intro saved. It shows once per visitor session, with a Replay Intro button."); return true; }
       catch (e) { status("Storage full — use smaller photos/video, then save again.", true); return false; }
     }
-    $("introSaveBtn").addEventListener("click", function () {
+    $("introSaveBtn").addEventListener("click", async function () {
       var n = collect();
+      // English-only entry: auto-fill empty Arabic fields (same translator as the rest of the dashboard)
+      if (typeof window.translateEnAr === "function") {
+        var pairs = [["headline", "headlineAr"], ["sub", "subAr"], ["caption", "captionAr"]];
+        var need = pairs.filter(function (pr) { return cfg[pr[0]] && !cfg[pr[1]]; });
+        var offerNeed = cfg.offerings.length && cfg.offeringsAr.length < cfg.offerings.length;
+        if (need.length || offerNeed) {
+          status("Translating to Arabic…");
+          for (var i = 0; i < need.length; i++) { try { cfg[need[i][1]] = await window.translateEnAr(cfg[need[i][0]]); } catch (e) {} }
+          if (offerNeed) { cfg.offeringsAr = []; for (var j = 0; j < cfg.offerings.length; j++) { try { cfg.offeringsAr.push(await window.translateEnAr(cfg.offerings[j])); } catch (e) { cfg.offeringsAr.push(cfg.offerings[j]); } } }
+          fill();
+        }
+      }
       if (persist(n > 3 ? "Saved — the first 3 ticked reviews show in the intro." : undefined)) renderReviewPicks();
     });
     $("introPreviewBtn").addEventListener("click", function () {
-      collect(); if (persist("Saved. Opening preview…")) window.open("../index.html?intro=1", "_blank");
+      collect(); if (persist("Saved. Opening preview…")) window.open("index.html?intro=1", "_blank");
     });
     $("introResetBtn").addEventListener("click", function () {
       cfg = JSON.parse(JSON.stringify(DEFAULTS));

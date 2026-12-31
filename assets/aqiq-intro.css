@@ -42,11 +42,11 @@ body.aqiq-intro-lock{overflow:hidden!important}
 .intro-goldline{height:1px;margin:-6px auto 0;width:min(680px,82vw);background:linear-gradient(90deg,transparent,#c9a45c,#e3cd00,#c9a45c,transparent);transform:scaleX(0);animation:introLine 1.4s .7s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes introLine{to{transform:scaleX(1)}}
 .intro-headline{position:relative;font-family:"Cormorant Garamond",Amiri,serif;font-size:clamp(30px,4.6vw,50px);font-weight:500;line-height:1.08;margin:8px 0 0;text-shadow:0 2px 26px rgba(0,0,0,.6);opacity:0;animation:introUp 1s 1.15s ease forwards}
-.intro-sub{position:relative;margin:10px auto 0;max-width:640px;color:rgba(245,236,218,.85);font-size:clamp(14px,1.8vw,17.5px);font-weight:300;line-height:1.5;text-shadow:0 1px 14px rgba(0,0,0,.7);opacity:0;animation:introUp 1s 1.35s ease forwards}
+.intro-sub{position:relative;margin:10px auto 0;width:100%;max-width:640px;overflow-wrap:break-word;color:rgba(245,236,218,.85);font-size:clamp(14px,1.8vw,17.5px);font-weight:300;line-height:1.5;text-shadow:0 1px 14px rgba(0,0,0,.7);opacity:0;animation:introUp 1s 1.35s ease forwards}
 @keyframes introUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .intro-details{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(1180px,96vw);margin:26px auto 0;text-align:start}
 .intro-detail{border:1px solid rgba(227,205,120,.42);border-radius:16px;padding:15px 17px 13px;background:linear-gradient(160deg,rgba(255,250,238,.14),rgba(255,250,238,.045) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 34px rgba(0,0,0,.34);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);opacity:0;transform:translateY(18px)}
-.intro-scene.on .intro-detail{animation:introUp .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(1.55s + var(--i)*.22s)}
+.intro-scene.on .intro-detail{animation:introUp .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(.95s + var(--i)*.15s)}
 .intro-detail h3{margin:0 0 7px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#e8cf8f}
 .intro-detail p{margin:0;font-size:14.5px;line-height:1.45;color:#fbf4e2}
 .intro-detail span{display:block;margin-top:5px;font-size:12.5px;line-height:1.45;color:rgba(245,236,218,.72)}
@@ -76,8 +76,8 @@ body.aqiq-intro-lock{overflow:hidden!important}
 .intro-enter:hover{filter:brightness(1.07)}
 @media(max-width:720px){
  .intro-scene{padding:64px 16px 78px;justify-content:center}
- .intro-scene-logo{padding:52px 14px 80px}
- .intro-logo-wrap{width:min(94vw,96vh)}
+ .intro-scene-logo{padding:78px 14px 80px;justify-content:flex-start}
+ .intro-logo-wrap{width:min(90vw,64vh)}
  .intro-logo-reflect{height:44px}
  .intro-headline{font-size:29px;margin-top:2px}
  .intro-sub{font-size:13.5px;margin-top:7px}
@@ -127,3 +127,16 @@ body.aqiq-intro-lock{overflow:hidden!important}
 .intro-caption{z-index:auto}
 
 .aqiq-intro img{background:transparent}
+
+.intro-bg-soft img{opacity:.34}
+.intro-mini-logo{position:relative;width:min(150px,42vw);height:auto;margin:0 auto 10px;display:block;filter:drop-shadow(0 4px 20px rgba(0,0,0,.55))}
+.intro-scene[data-scene="1"]>*:not(.intro-bg){position:relative}
+@media(max-width:720px){.intro-mini-logo{width:130px;margin-bottom:10px}.intro-scene[data-scene="1"]{padding-top:72px}}
+
+.intro-sub{white-space:normal;max-width:min(640px,100%);padding-inline:6px}
+.intro-scene[data-scene="1"]{padding-top:64px;padding-bottom:72px}
+.intro-scene[data-scene="1"] .intro-offerings{margin-top:20px}
+.intro-scene[data-scene="1"] .intro-reviews{margin-top:22px}
+.intro-scene[data-scene="1"] .intro-review{padding:16px 18px 13px}
+.intro-scene[data-scene="1"] .intro-review blockquote{font-size:17.5px}
+@media(max-height:760px){.intro-mini-logo{display:none}.intro-offer-title{font-size:34px}}
