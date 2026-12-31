@@ -323,3 +323,7 @@ body.aqiq-intro-lock{overflow:hidden!important}
 .il-light .intro-persistent-logo img{filter:invert(.82) sepia(.35) contrast(1.15)}
 @media(max-width:720px){.intro-persistent-logo{width:min(150px,40vw)}}
 @media(max-width:640px){.intro-replay{bottom:92px!important}}
+
+/* v7 logo: transparent, no blend white box, cream letters visible glossy */
+.intro-logo,.intro-logo-reflect,.intro-caption img,.intro-persistent-logo img,.il-preview-logo{background:transparent!important;mix-blend-mode:normal!important;filter:drop-shadow(0 6px 22px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(232,207,143,.35))!important}
+.il-light .intro-logo,.il-light .intro-logo-reflect,.il-light .intro-caption img,.il-light .intro-persistent-logo img,.il-light .il-preview-logo{filter:invert(.82) sepia(.35) contrast(1.15) drop-shadow(0 6px 18px rgba(0,0,0,.25))!important}
