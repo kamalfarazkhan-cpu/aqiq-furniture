@@ -34,10 +34,10 @@ body.aqiq-intro-lock{overflow:hidden!important}
 .intro-bg-shade{position:absolute;inset:0;background:radial-gradient(ellipse 92% 64% at 50% 36%,rgba(13,11,8,.62),rgba(13,11,8,.92) 80%),linear-gradient(180deg,rgba(13,11,8,.78),rgba(13,11,8,.5) 42%,rgba(13,11,8,.96))}
 .intro-shine{position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,246,220,.14) 50%,rgba(255,255,255,.05) 54%,transparent 62%);transform:translateX(-55%);animation:introShine 3.4s 1.1s cubic-bezier(.22,1,.36,1) both;pointer-events:none}
 @keyframes introShine{to{transform:translateX(55%)}}
-.intro-logo-wrap{position:relative;width:min(1060px,94vw,108vh);margin:0 auto}
+.intro-logo-wrap{position:relative;width:min(920px,94vw,88vh);margin:0 auto}
 .intro-logo{width:100%;height:auto;display:block;animation:introLogo 2.2s cubic-bezier(.22,1,.36,1) both}
 @keyframes introLogo{from{opacity:0;transform:scale(.9) translateY(22px);clip-path:inset(0 50% 0 50%)}55%{opacity:1}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
-.intro-logo-reflect{width:100%;height:min(86px,10vh);object-fit:cover;object-position:50% 100%;display:block;transform:scaleY(-1);margin-top:2px;opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.55));mask-image:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.55));animation:introReflect 1.6s 1.5s ease forwards}
+.intro-logo-reflect{width:100%;height:min(54px,7vh);object-fit:cover;object-position:50% 100%;display:block;transform:scaleY(-1);margin-top:2px;opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.55));mask-image:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.55));animation:introReflect 1.6s 1.5s ease forwards}
 @keyframes introReflect{to{opacity:.16}}
 .intro-goldline{height:1px;margin:-6px auto 0;width:min(680px,82vw);background:linear-gradient(90deg,transparent,#c9a45c,#e3cd00,#c9a45c,transparent);transform:scaleX(0);animation:introLine 1.4s .7s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes introLine{to{transform:scaleX(1)}}
@@ -118,6 +118,12 @@ body.aqiq-intro-lock{overflow:hidden!important}
 @media(max-width:720px){.intro-admin-grid{grid-template-columns:1fr}.intro-media-item{width:calc(50% - 6px)}}
 /* Blend the exact logo into the glossy dark intro: a stored logo with a solid
    dark background must never show as a black box. */
-.intro-logo,.intro-logo-reflect,.intro-caption img{mix-blend-mode:screen;filter:contrast(1.7) brightness(1.02)}
+.intro-logo,.intro-caption img{filter:drop-shadow(0 6px 28px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(227,205,120,.22))}
+.intro-lang{position:absolute;top:max(18px,env(safe-area-inset-top));inset-inline-start:20px;z-index:6;display:flex;gap:4px;padding:4px;border:1px solid rgba(201,164,92,.65);border-radius:999px;background:rgba(20,17,13,.55);backdrop-filter:blur(8px)}
+.intro-lang button{border:0;background:transparent;color:#f5ecda;border-radius:999px;padding:8px 16px;font:600 13px/1 Jost,"IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.intro-lang button.on{background:linear-gradient(135deg,#e8cf8f,#c9a45c);color:#171310}
+.intro-lang button:focus-visible{outline:3px solid #e3cd00;outline-offset:2px}
 /* Caption must not isolate the logo blend from the showroom photo behind it. */
 .intro-caption{z-index:auto}
+
+.aqiq-intro img{background:transparent}

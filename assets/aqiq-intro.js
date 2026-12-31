@@ -13,13 +13,16 @@
     { id: "review-omar-al-faisal", name: "Omar Al-Faisal — Jeddah", rating: 0, text: "I am very satisfied with the bedroom set. The delivery was fast, and the team was professional.", textAr: "أنا راضٍ جداً عن طقم غرفة النوم. كان التوصيل سريعاً والفريق محترفاً.", status: "published" },
     { id: "review-layla-al-rashid", name: "Layla Al-Rashid — Dammam", rating: 0, text: "The office furniture is both stylish and functional. It has greatly improved my workspace.", textAr: "أثاث المكتب أنيق وعملي في آن واحد، وقد حسّن مساحة عملي كثيراً.", status: "published" }
   ];
-  var DEFAULT_MEDIA = [
-    { type: "image", src: "assets/lago/hero-hq-1440.webp", name: "AQIQ interior render" },
-    { type: "image", src: "assets/lago/tailored.jpg", name: "Tailored AQIQ interior" },
-    { type: "image", src: "assets/lago/why1.jpg", name: "AQIQ dining space" }
-  ];
+  function defaultMedia() {
+    var L = window.AQIQ_LAGO || {};
+    return [
+      { type: "image", src: L.hero1440 || L.hero || "", name: "AQIQ interior render" },
+      { type: "image", src: L.tailored || "", name: "Tailored AQIQ interior" },
+      { type: "image", src: L.why1 || "", name: "AQIQ dining space" }
+    ].filter(function (m) { return !!m.src; });
+  }
   var DEFAULTS = {
-    enabled: true, showReviews: true, duration: 12,
+    enabled: true, showReviews: true, duration: 12, language: "both",
     headline: "Make room for living.", headlineAr: "اجعل للعيش مكاناً.",
     sub: "Luxury furniture and complete interior design — from the first sketch to the final cushion.",
     subAr: "أثاث فاخر وتصميم داخلي متكامل — من أول رسمة إلى آخر وسادة.",
@@ -40,6 +43,7 @@
     if (!Array.isArray(cfg.offerings) || !cfg.offerings.length) cfg.offerings = DEFAULTS.offerings.slice();
     if (!Array.isArray(cfg.offeringsAr)) cfg.offeringsAr = [];
     cfg.duration = Math.min(20, Math.max(6, Number(cfg.duration) || 10));
+    if (["both", "auto", "en", "ar"].indexOf(cfg.language) < 0) cfg.language = "both";
     return cfg;
   }
   function save(cfg) { localStorage.setItem(KEY, JSON.stringify(cfg)); }
@@ -53,9 +57,10 @@
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function isAr() { return document.documentElement.lang === "ar"; }
+  function embeddedLogo() { return (window.__AQIQ_LOGO && window.__AQIQ_LOGO.dark) || ""; }
   function logoSrc() {
-    try { var c = JSON.parse(localStorage.getItem("aqiq-contact-v1") || "null"); if (c && c.logo) return c.logo; } catch (e) {}
-    return "assets/logo/aqiq-logo-dark.png"; // exact AQIQ logo, transparent light strokes, crisp at full-page size
+    try { var c = JSON.parse(localStorage.getItem("aqiq-contact-v1") || "null"); if (c && c.logo && /^(data:|https?:|blob:)/.test(c.logo)) return c.logo; } catch (e) {}
+    return embeddedLogo(); // exact AQIQ logo embedded as SVG: always loads on GitHub Pages, never a broken white bar
   }
   function contact() {
     var c = { phone: "+966 51 143 5450", email: "info@aqiqdesigns.com", address: "Building No: 7348, Al Najah Street, Al Munisiyah Dist, 4380", city: "Riyadh, Saudi Arabia", hours: "Saturday – Thursday: 9:00 AM – 9:00 PM · Friday: 4:00 PM – 9:00 PM" };
@@ -64,7 +69,8 @@
   }
 
   /* ---------------- Opening intro (website) ---------------- */
-  function runIntro(replay) {
+  function runIntro(replay, opts) {
+    opts = opts || {};
     if (document.getElementById("dashMediaPanel")) return; // dashboard page
     if (document.getElementById("aqiqIntro")) return; // already playing
     var params = new URLSearchParams(location.search);
@@ -76,9 +82,9 @@
     var cfg = load();
     if (!cfg.enabled && !force) return;
     if (!force) { try { if (sessionStorage.getItem(SEEN)) return; } catch (e) {} }
-    var returnY = replay ? (window.scrollY || window.pageYOffset || 0) : null;
+    var returnY = replay ? (opts.returnY != null ? opts.returnY : (window.scrollY || window.pageYOffset || 0)) : null;
 
-    var ar = isAr();
+    var ar = opts.lang ? opts.lang === "ar" : (cfg.language === "ar" ? true : cfg.language === "en" ? false : isAr());
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var total = (reduced ? Math.min(cfg.duration, 6) : cfg.duration) * 1000;
     var t1 = total * 0.42, t2 = total * 0.72; // full-page logo + details holds first, for a while
@@ -86,7 +92,7 @@
     var all = reviews();
     var picked = cfg.reviewIds.length ? all.filter(function (r) { return cfg.reviewIds.indexOf(r.id) > -1; }) : all;
     picked = picked.slice(0, 3);
-    var media = cfg.media.length ? cfg.media : DEFAULT_MEDIA;
+    var media = (cfg.media.length ? cfg.media : defaultMedia()).filter(function (m) { return m && m.src; });
 
     var offerHtml = offerings.map(function (o, i) { return '<li style="--i:' + i + '">' + esc(o) + "</li>"; }).join("");
     var reviewHtml = "";
@@ -124,11 +130,13 @@
     var el = document.createElement("div");
     el.className = "aqiq-intro"; el.id = "aqiqIntro";
     el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+    el.lang = ar ? "ar" : "en"; el.dir = ar ? "rtl" : "ltr";
     el.setAttribute("aria-label", ar ? "مقدمة عقيق للأثاث والتصاميم" : "AQIQ Furniture & Designs introduction");
     el.innerHTML =
       '<button type="button" class="intro-skip" id="introSkip">' + L.skip + " ✕</button>" +
+      (cfg.language === "both" ? '<div class="intro-lang" role="group" aria-label="Intro language / لغة المقدمة"><button type="button" data-intro-lang="en" class="' + (!ar ? "on" : "") + '" aria-pressed="' + (!ar) + '">EN</button><button type="button" data-intro-lang="ar" class="' + (ar ? "on" : "") + '" aria-pressed="' + ar + '">عربي</button></div>' : "") +
       '<section class="intro-scene intro-scene-logo on" data-scene="0">' +
-        '<div class="intro-bg" aria-hidden="true"><img src="' + esc((media[0] && media[0].type === "image" ? media[0].src : "assets/lago/hero-hq-1440.webp")) + '" alt=""><div class="intro-bg-shade"></div><div class="intro-shine"></div></div>' +
+        '<div class="intro-bg" aria-hidden="true"><img src="' + esc((media[0] && media[0].type === "image" ? media[0].src : ((window.AQIQ_LAGO||{}).hero1440 || (window.AQIQ_LAGO||{}).hero || ""))) + '" alt=""><div class="intro-bg-shade"></div><div class="intro-shine"></div></div>' +
         '<div class="intro-logo-wrap"><img class="intro-logo" src="' + logoSrc() + '" alt="AQIQ Furniture & Designs">' +
         '<img class="intro-logo-reflect" src="' + logoSrc() + '" alt="" aria-hidden="true"><div class="intro-goldline"></div></div>' +
         '<h1 class="intro-headline">' + esc(ar && cfg.headlineAr ? cfg.headlineAr : cfg.headline) + "</h1>" +
@@ -150,7 +158,8 @@
     // exact logo sits seamlessly on the glossy intro (no visible box).
     (function keyOutLogoBg() {
       var imgs = el.querySelectorAll(".intro-logo,.intro-logo-reflect,.intro-caption img");
-      if (!imgs.length) return;
+      imgs.forEach(function (im) { im.addEventListener("error", function () { if (im.src !== embeddedLogo()) im.src = embeddedLogo(); }); });
+      if (!imgs.length || logoSrc() === embeddedLogo()) return; // embedded exact logo needs no keying
       var probe = new Image();
       probe.onload = function () {
         try {
@@ -178,7 +187,7 @@
     })();
     var scenes = el.querySelectorAll(".intro-scene"), dots = el.querySelectorAll(".intro-dot");
     var bar = el.querySelector("#introBar"), mediaEls = el.querySelectorAll("[data-intro-media]");
-    var timers = [], start = Date.now(), raf = 0, done = false, scene = 0, mediaTimer = 0;
+    var timers = [], elapsed0 = Math.min(total - 500, Math.max(0, opts.elapsed || 0)), start = Date.now() - elapsed0, raf = 0, done = false, scene = 0, mediaTimer = 0;
 
     function showScene(n) {
       scene = n;
@@ -225,11 +234,22 @@
       if (bar) bar.style.width = (p * 100) + "%";
       if (p < 1 && !done) raf = requestAnimationFrame(tick);
     }
-    timers.push(setTimeout(function () { showScene(1); }, t1));
-    timers.push(setTimeout(function () { showScene(2); }, t2));
-    timers.push(setTimeout(finish, total));
-    timers.push(setTimeout(finish, total + 4000)); // failsafe: never trap the visitor
+    if (opts.scene) showScene(opts.scene);
+    if (elapsed0 < t1) timers.push(setTimeout(function () { showScene(1); }, t1 - elapsed0));
+    if (elapsed0 < t2) timers.push(setTimeout(function () { showScene(2); }, t2 - elapsed0));
+    timers.push(setTimeout(finish, total - elapsed0));
+    timers.push(setTimeout(finish, total - elapsed0 + 4000)); // failsafe: never trap the visitor
     raf = requestAnimationFrame(tick);
+    el.querySelectorAll("[data-intro-lang]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var lang = b.dataset.introLang;
+        if ((lang === "ar") === ar) return;
+        var at = Date.now() - start, sc = scene;
+        done = true; timers.forEach(clearTimeout); clearInterval(mediaTimer); cancelAnimationFrame(raf); el.remove();
+        try { if (typeof window.applyLang === "function") window.applyLang(lang, true); else { document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; localStorage.setItem("aqiq-lang", lang); } } catch (e) {}
+        runIntro(true, { lang: lang, scene: sc, elapsed: at, returnY: returnY });
+      });
+    });
     el.querySelector("#introSkip").addEventListener("click", finish);
     el.querySelector("#introEnter").addEventListener("click", finish);
     dots.forEach(function (d) {
@@ -255,6 +275,7 @@
       $("introEnabled").checked = !!cfg.enabled;
       $("introShowReviews").checked = !!cfg.showReviews;
       $("introDuration").value = cfg.duration;
+      if ($("introLanguage")) $("introLanguage").value = cfg.language || "both";
       $("introHeadline").value = cfg.headline || ""; $("introHeadlineAr").value = cfg.headlineAr || "";
       $("introSub").value = cfg.sub || ""; $("introSubAr").value = cfg.subAr || "";
       $("introOfferings").value = (cfg.offerings || []).join("\n");
@@ -284,6 +305,7 @@
       cfg.enabled = $("introEnabled").checked;
       cfg.showReviews = $("introShowReviews").checked;
       cfg.duration = Math.min(20, Math.max(6, Number($("introDuration").value) || 10));
+      cfg.language = $("introLanguage") ? $("introLanguage").value : "both";
       cfg.headline = $("introHeadline").value.trim(); cfg.headlineAr = $("introHeadlineAr").value.trim();
       cfg.sub = $("introSub").value.trim(); cfg.subAr = $("introSubAr").value.trim();
       cfg.offerings = $("introOfferings").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 6);
