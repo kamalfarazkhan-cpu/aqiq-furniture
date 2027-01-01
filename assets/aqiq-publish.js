@@ -1,4 +1,4 @@
-/* AQIQ Publish to GitHub (v20270101-2)
+/* AQIQ Publish to GitHub (v20270101-3)
    Dashboard edits -> one shared file in the repo (assets/aqiq-shared-data.js)
    -> every browser/phone loads the shared data first. Large media (video,
    3D, big photos) is uploaded into the repo itself
@@ -31,7 +31,7 @@ var TOKEN_KEY="aqiq-gh-token",APPLIED_KEY="aqiq-shared-applied-at",
 var applying=false,publishing=false,autoTimer=null;
 function ls(){try{return window.localStorage;}catch(e){return null;}}
 function get(k){var s=ls();try{return s?s.getItem(k):null;}catch(e){return null;}}
-function setRaw(k,v){var s=ls();try{if(s)s.setItem(k,v);}catch(e){}}
+function setRaw(k,v){var s=ls();try{if(s){s.setItem(k,v);return true;}}catch(e){}return false;}
 function delRaw(k){var s=ls();try{if(s)s.removeItem(k);}catch(e){}}
 function num(k){var n=parseInt(get(k)||"0",10);return isNaN(n)?0:n;}
 function isDash(){return /dashboard\.html|admin\.html/.test(location.pathname);}
@@ -45,11 +45,18 @@ function applyShared(shared,opts){
  /* dashboard with unpublished local edits newer than shared: keep local */
  if(isDash()&&dirty>shared.updatedAt&&dirty>applied&&!opts.force)return false;
  applying=true;
+ var failed=[];
  KEYS.forEach(function(k){
-   if(Object.prototype.hasOwnProperty.call(shared.data,k)&&shared.data[k]!=null)setRaw(k,shared.data[k]);
-   else delRaw(k);
+   if(Object.prototype.hasOwnProperty.call(shared.data,k)&&shared.data[k]!=null){
+     if(!setRaw(k,shared.data[k]))failed.push(k);
+   }else delRaw(k);
  });
+ if(failed.length){/* quota: free disposable caches, retry the failed keys once */
+   delRaw("aqiq-translate-cache-v1");delRaw("aqiq-catalog-favs-v1");
+   failed=failed.filter(function(k){return !setRaw(k,shared.data[k]);});
+ }
  applying=false;
+ if(failed.length)return true; /* data readable now; no applied marker, next load retries */
  setRaw(APPLIED_KEY,String(shared.updatedAt));
  if(dirty<=shared.updatedAt)delRaw(DIRTY_KEY);
  window.__AQIQ_SHARED_APPLIED=shared.updatedAt;
@@ -142,7 +149,7 @@ function blobToDataUrl(blob,name){
    fr.readAsDataURL(typed);
  });
 }
-var INLINE_MAX=6*1024*1024,INLINE_TOTAL=14*1024*1024,
+var INLINE_MAX=256*1024,INLINE_TOTAL=1024*1024,
     MEDIA_DIR="assets/published-media/",
     LIMITS={singleMax:48*1024*1024,partSize:8*1024*1024,retries:3};
 function mimeOf(blob,name){
@@ -355,7 +362,7 @@ function collect(doFetch,token,useXhr){
  var skipped=[],uploaded=[],inlineTotal=0,mediaBytes=0,jobs=[];
  function walk(node,parent,key){
    if(typeof node==="string"){
-     if(node.length>300000&&/^data:[^;,]+;base64,/.test(node))
+     if(node.length>60000&&/^data:[^;,]+;base64,/.test(node))
        jobs.push({kind:"dataurl",parent:parent,key:key,value:node});
      return;
    }
