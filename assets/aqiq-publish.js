@@ -1,11 +1,17 @@
-/* AQIQ Publish to GitHub (v20270101-1)
+/* AQIQ Publish to GitHub (v20270101-2)
    Dashboard edits -> one shared file in the repo (assets/aqiq-shared-data.js)
    -> every browser/phone loads the shared data first. Large media (video,
-   3D, big photos) is uploaded as GitHub Release assets (tag aqiq-media,
-   up to 2 GB per file, chunked into parts above that) and the shared data
-   points at the public download URL, so no practical file size is skipped.
-   Small media stays inline as before; if a release upload fails, small
-   files fall back to inline.
+   3D, big photos) is uploaded into the repo itself
+   (assets/published-media/) through api.github.com, which browsers are
+   allowed to call. The old route used GitHub Release assets on
+   uploads.github.com, which sends no CORS headers, so every browser
+   upload failed with a network error before it started. Files up to
+   48 MB publish as one repo file (streams on the site like any video);
+   bigger files are split into 8 MB parts in one commit and the site
+   reassembles them. Uploads retry automatically on network hiccups and
+   the status line names the step, part and percent. Small media stays
+   inline as before; if a repo upload fails, small files fall back to
+   inline.
    The GitHub token is entered in the dashboard only and kept in this
    browser's localStorage. It is never published, never sent anywhere
    except api.github.com. Private data (accounts, mail, inquiries,
@@ -137,8 +143,8 @@ function blobToDataUrl(blob,name){
  });
 }
 var INLINE_MAX=6*1024*1024,INLINE_TOTAL=14*1024*1024,
-    RELEASE_TAG="aqiq-media",ASSET_MAX=Math.floor(1.9*1024*1024*1024),
-    PART_SIZE=512*1024*1024;
+    MEDIA_DIR="assets/published-media/",
+    LIMITS={singleMax:48*1024*1024,partSize:8*1024*1024,retries:3};
 function mimeOf(blob,name){
  var ext=((name||"").split(".").pop()||"").toLowerCase();
  return blob.type||MIME[ext]||"application/octet-stream";
@@ -164,118 +170,189 @@ function safeName(name){
  var n=String(name||"media").replace(/[^A-Za-z0-9._-]+/g,"-").replace(/^-+|-+$/g,"");
  return n||"media";
 }
-/* ---- GitHub Release assets for large media (same Contents token) ---- */
-function makeUploader(doFetch,token){
- var releasePromise=null,assetsPromise=null;
+/* ---- large media into the repo via api.github.com (CORS-safe) ---- */
+function blobToBase64(blob){
+ return blob.arrayBuffer().then(function(buf){
+   var bytes=new Uint8Array(buf),bin="",CH=32768;
+   for(var i=0;i<bytes.length;i+=CH)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+   return btoa(bin);
+ });
+}
+function mb(n){return Math.max(1,Math.round(n/1048576))+" MB";}
+function makeUploader(doFetch,token,useXhr){
  function api(path,opts){
    opts=opts||{};opts.headers=Object.assign({},ghHeaders(token),opts.headers||{});
    return doFetch("https://api.github.com/repos/"+OWNER+"/"+REPO+path,opts);
  }
- function ensureRelease(){
-   if(releasePromise)return releasePromise;
-   releasePromise=api("/releases/tags/"+RELEASE_TAG,{cache:"no-store"}).then(function(r){
-     if(r.ok)return r.json();
-     if(r.status===401||r.status===403)throw new Error("TOKEN_REJECTED");
-     if(r.status!==404)throw new Error("GitHub error "+r.status);
-     return api("/releases",{method:"POST",headers:{"Content-Type":"application/json"},
-       body:JSON.stringify({tag_name:RELEASE_TAG,target_commitish:BRANCH,
-         name:"AQIQ website media",prerelease:true,
-         body:"Media published from the AQIQ dashboard (videos, 3D models, large photos). The website loads these files directly. Do not delete: published pages link here."})})
-     .then(function(r2){
-       if(r2.status===401||r2.status===403)throw new Error("TOKEN_REJECTED");
-       if(!r2.ok)return r2.text().then(function(t){throw new Error("GitHub error "+r2.status+" "+String(t).slice(0,160));});
-       return r2.json();
-     });
-   });
-   return releasePromise;
+ function ghError(r,step){
+   if(r.status===401||r.status===403)return Promise.resolve(new Error("TOKEN_REJECTED"));
+   return r.text().then(function(t){
+     var msg="";try{msg=JSON.parse(t).message||"";}catch(e){}
+     return new Error(step+" failed: GitHub error "+r.status+(msg?" ("+msg+")":""));
+   }).catch(function(){return new Error(step+" failed: GitHub error "+r.status);});
  }
- function listAssets(releaseId){
-   if(assetsPromise)return assetsPromise;
-   var all=[];
-   function page(n){
-     return api("/releases/"+releaseId+"/assets?per_page=100&page="+n,{cache:"no-store"})
-     .then(function(r){return r.ok?r.json():[];})
-     .then(function(list){
-       all=all.concat(list||[]);
-       return (list&&list.length===100)?page(n+1):all;
+ /* one API call with automatic retry on network errors / 5xx.
+    label is shown in the status line so a failure says exactly where. */
+ function apiRetry(step,label,makeReq){
+   var attempt=0;
+   function go(){
+     attempt++;
+     return makeReq().then(function(r){
+       if(r.status>=500&&attempt<LIMITS.retries){
+         setStatus("GitHub hiccup ("+r.status+") "+label+" — retrying, attempt "+(attempt+1)+" of "+LIMITS.retries+"… keep this tab open");
+         return delay(attempt*2000).then(go);
+       }
+       return r;
+     }).catch(function(err){
+       if(err&&err.message==="TOKEN_REJECTED")throw err;
+       if(attempt<LIMITS.retries){
+         setStatus("Network hiccup "+label+" — retrying automatically, attempt "+(attempt+1)+" of "+LIMITS.retries+"… keep this tab open");
+         return delay(attempt*2000).then(go);
+       }
+       throw new Error(step+" failed after "+LIMITS.retries+" attempts: network error ("+
+         ((err&&err.message)||err)+"). Check your internet, then tap Publish now again — finished parts are not re-uploaded.");
      });
    }
-   assetsPromise=page(1);
-   return assetsPromise;
+   return go();
  }
- function uploadOne(release,assetName,blob,label){
-   return listAssets(release.id).then(function(assets){
-     var existing=null;
-     assets.forEach(function(a){if(a.name===assetName&&a.state==="uploaded")existing=a;});
-     if(existing)return existing.browser_download_url;
-     var url="https://uploads.github.com/repos/"+OWNER+"/"+REPO+"/releases/"+release.id+
-             "/assets?name="+encodeURIComponent(assetName);
-     setStatus("Uploading "+label+" ("+Math.max(1,Math.round(blob.size/1048576))+" MB) to GitHub… keep this tab open");
-     function done(r){
-       if(r.status===401||r.status===403)throw new Error("TOKEN_REJECTED");
-       if(r.status===422){ /* name taken by a partial/duplicate: reuse listed asset */
-         assetsPromise=null;
-         return listAssets(release.id).then(function(list){
-           var found=null;list.forEach(function(a){if(a.name===assetName)found=a;});
-           if(found)return found.browser_download_url;
-           throw new Error("GitHub error 422 uploading "+label);
-         });
-       }
-       if(!r.ok)return r.text().then(function(t){throw new Error("GitHub error "+r.status+" "+String(t).slice(0,160));});
-       return r.json().then(function(a){return a.browser_download_url;});
-     }
-     /* XHR for real upload progress on large files (fetch has none) */
-     if(doFetch===window.fetch&&typeof XMLHttpRequest!=="undefined"){
-       return new Promise(function(resolve,reject){
-         var xhr=new XMLHttpRequest();
-         xhr.open("POST",url);
-         xhr.setRequestHeader("Authorization","Bearer "+token);
-         xhr.setRequestHeader("Accept","application/vnd.github+json");
-         xhr.setRequestHeader("X-GitHub-Api-Version","2022-11-28");
-         xhr.setRequestHeader("Content-Type",mimeOf(blob,assetName));
-         xhr.upload.onprogress=function(e){
-           if(e.lengthComputable)setStatus("Uploading "+label+" — "+Math.round(e.loaded/e.total*100)+"% of "+
-             Math.max(1,Math.round(blob.size/1048576))+" MB… keep this tab open");
-         };
-         xhr.onload=function(){
-           var fake={status:xhr.status,ok:xhr.status>=200&&xhr.status<300,
-             text:function(){return Promise.resolve(xhr.responseText);},
-             json:function(){return Promise.resolve(JSON.parse(xhr.responseText));}};
-           done(fake).then(resolve,reject);
-         };
-         xhr.onerror=function(){reject(new Error("network error uploading "+label));};
-         xhr.send(blob);
+ function delay(ms){return new Promise(function(res){setTimeout(res,ms);});}
+ function exists(path){
+   return apiRetry("Checking GitHub for an already-published copy","checking "+path,function(){
+     return api("/contents/"+path+"?ref="+BRANCH,{cache:"no-store"});
+   }).then(function(r){
+     if(r.ok)return true;
+     if(r.status===404)return false;
+     return ghError(r,"Checking GitHub").then(function(e){throw e;});
+   });
+ }
+ /* upload one blob (whole file or one part); XHR gives real % progress */
+ function uploadBlob(blob,label){
+   return blobToBase64(blob).then(function(b64){
+     var payload=JSON.stringify({content:b64,encoding:"base64"});
+     function parse(r){
+       if(!r.ok)return ghError(r,"Uploading "+label).then(function(e){throw e;});
+       return r.json().then(function(j){
+         if(!j||!j.sha)throw new Error("Uploading "+label+" failed: GitHub returned no file id");
+         return j.sha;
        });
      }
-     return doFetch(url,{method:"POST",
-       headers:Object.assign({"Content-Type":mimeOf(blob,assetName)},ghHeaders(token)),
-       body:blob}).then(done);
+     return apiRetry("Uploading "+label,"uploading "+label,function(){
+       if(useXhr&&typeof XMLHttpRequest!=="undefined"){
+         return new Promise(function(resolve,reject){
+           var xhr=new XMLHttpRequest();
+           xhr.open("POST","https://api.github.com/repos/"+OWNER+"/"+REPO+"/git/blobs");
+           xhr.setRequestHeader("Authorization","Bearer "+token);
+           xhr.setRequestHeader("Accept","application/vnd.github+json");
+           xhr.setRequestHeader("X-GitHub-Api-Version","2022-11-28");
+           xhr.setRequestHeader("Content-Type","application/json");
+           xhr.upload.onprogress=function(e){
+             if(e.lengthComputable)setStatus("Uploading "+label+" — "+Math.round(e.loaded/e.total*100)+
+               "%… keep this tab open");
+           };
+           xhr.onload=function(){resolve({status:xhr.status,ok:xhr.status>=200&&xhr.status<300,
+             text:function(){return Promise.resolve(xhr.responseText);},
+             json:function(){return Promise.resolve(JSON.parse(xhr.responseText));}});};
+           xhr.onerror=function(){reject(new Error("network error"));};
+           xhr.ontimeout=function(){reject(new Error("upload timed out"));};
+           xhr.send(payload);
+         });
+       }
+       return api("/git/blobs",{method:"POST",headers:{"Content-Type":"application/json"},body:payload});
+     }).then(parse);
    });
  }
- /* returns {url} or {parts:[urls]} for files above the 2 GB asset limit */
+ /* commit new media files in one commit on top of current main */
+ function commitFiles(files,message,label){
+   if(!files.length)return Promise.resolve(null);
+   var tries=0;
+   function go(){
+     tries++;
+     setStatus("Saving "+label+" to GitHub (step: reading current website version)…");
+     return apiRetry("Reading current website version","saving "+label,function(){
+       return api("/git/ref/heads/"+BRANCH,{cache:"no-store"});
+     }).then(function(r){
+       if(!r.ok)return ghError(r,"Reading current website version").then(function(e){throw e;});
+       return r.json();
+     }).then(function(ref){
+       var headSha=ref.object.sha;
+       return apiRetry("Reading current website files","saving "+label,function(){
+         return api("/git/commits/"+headSha,{cache:"no-store"});
+       }).then(function(r){
+         if(!r.ok)return ghError(r,"Reading current website files").then(function(e){throw e;});
+         return r.json();
+       }).then(function(commit){
+         setStatus("Saving "+label+" to GitHub (step: adding file to website)…");
+         return apiRetry("Adding file to website","saving "+label,function(){
+           return api("/git/trees",{method:"POST",headers:{"Content-Type":"application/json"},
+             body:JSON.stringify({base_tree:commit.tree.sha,
+               tree:files.map(function(f){return {path:f.path,mode:"100644",type:"blob",sha:f.sha};})})});
+         });
+       }).then(function(r){
+         if(!r.ok)return ghError(r,"Adding file to website").then(function(e){throw e;});
+         return r.json();
+       }).then(function(tree){
+         return apiRetry("Saving website update","saving "+label,function(){
+           return api("/git/commits",{method:"POST",headers:{"Content-Type":"application/json"},
+             body:JSON.stringify({message:message,tree:tree.sha,parents:[headSha]})});
+         });
+       }).then(function(r){
+         if(!r.ok)return ghError(r,"Saving website update").then(function(e){throw e;});
+         return r.json();
+       }).then(function(newCommit){
+         return apiRetry("Publishing website update","saving "+label,function(){
+           return api("/git/refs/heads/"+BRANCH,{method:"PATCH",headers:{"Content-Type":"application/json"},
+             body:JSON.stringify({sha:newCommit.sha,force:false})});
+         }).then(function(r){
+           if(r.ok)return newCommit.sha;
+           if((r.status===422||r.status===409)&&tries<3){
+             setStatus("Website changed while saving "+label+" — re-applying on the newest version…");
+             return delay(1500).then(go);
+           }
+           return ghError(r,"Publishing website update").then(function(e){throw e;});
+         });
+       });
+     });
+   }
+   return go();
+ }
+ /* returns {url} for one repo file, or {parts:[paths]} above singleMax */
  function uploadMedia(blob,name){
+   var label=name||"media";
    return hashBlob(blob).then(function(hash){
      var base=hash+"-"+safeName(name);
-     return ensureRelease().then(function(release){
-       if(blob.size<=ASSET_MAX)
-         return uploadOne(release,base,blob,name||"media").then(function(url){return {url:url};});
-       var parts=[],chain=Promise.resolve(),count=Math.ceil(blob.size/PART_SIZE);
-       for(var i=0;i<count;i++)(function(i){
-         chain=chain.then(function(){
-           var part=blob.slice(i*PART_SIZE,Math.min(blob.size,(i+1)*PART_SIZE));
-           return uploadOne(release,base+".part"+("00"+(i+1)).slice(-3),part,
-             (name||"media")+" part "+(i+1)+" of "+count)
-             .then(function(url){parts.push(url);});
+     if(blob.size<=LIMITS.singleMax){
+       var path=MEDIA_DIR+base;
+       return exists(path).then(function(found){
+         if(found){setStatus(label+" already published ✓ reusing it");return {url:path};}
+         setStatus("Uploading "+label+" ("+mb(blob.size)+") to GitHub… keep this tab open");
+         return uploadBlob(blob,label+" ("+mb(blob.size)+")").then(function(sha){
+           return commitFiles([{path:path,sha:sha}],"AQIQ publish media "+label,label);
+         }).then(function(){setStatus(label+" uploaded ✓");return {url:path};});
+       });
+     }
+     var count=Math.ceil(blob.size/LIMITS.partSize),paths=[],i;
+     for(i=0;i<count;i++)paths.push(MEDIA_DIR+base+".part"+("00"+(i+1)).slice(-3));
+     var newFiles=[],chain=Promise.resolve();
+     paths.forEach(function(path,idx){
+       chain=chain.then(function(){
+         return exists(path).then(function(found){
+           if(found){setStatus(label+" part "+(idx+1)+" of "+count+" already published ✓");return;}
+           var part=blob.slice(idx*LIMITS.partSize,Math.min(blob.size,(idx+1)*LIMITS.partSize));
+           var plabel=label+" part "+(idx+1)+" of "+count+" ("+mb(part.size)+")";
+           setStatus("Uploading "+plabel+"… keep this tab open");
+           return uploadBlob(part,plabel).then(function(sha){newFiles.push({path:path,sha:sha});});
          });
-       })(i);
-       return chain.then(function(){return {parts:parts};});
+       });
      });
+     return chain.then(function(){
+       return commitFiles(newFiles,"AQIQ publish media "+label+" ("+count+" parts)",label);
+     }).then(function(){setStatus(label+" uploaded ✓ ("+count+" parts)");return {parts:paths};});
    });
  }
- return {uploadMedia:uploadMedia,ensureRelease:ensureRelease};
+ return {uploadMedia:uploadMedia};
 }
-function collect(doFetch,token){
- var skipped=[],inlineTotal=0,mediaBytes=0,jobs=[];
+function collect(doFetch,token,useXhr){
+ var skipped=[],uploaded=[],inlineTotal=0,mediaBytes=0,jobs=[];
  function walk(node,parent,key){
    if(typeof node==="string"){
      if(node.length>300000&&/^data:[^;,]+;base64,/.test(node))
@@ -296,7 +373,7 @@ function collect(doFetch,token){
    try{var parsed=JSON.parse(raw);walk(parsed,null,null);data[k]={parsed:parsed};}
    catch(e){data[k]={raw:raw};}
  });
- var uploader=(doFetch&&token)?makeUploader(doFetch,token):null;
+ var uploader=(doFetch&&token)?makeUploader(doFetch,token,useXhr):null;
  function place(job,blob,name){
    mediaBytes+=blob.size;
    var ext=((name||"").split(".").pop()||"").toLowerCase();
@@ -310,6 +387,7 @@ function collect(doFetch,token){
    var wantRelease=blob.size>INLINE_MAX||inlineTotal+blob.size>INLINE_TOTAL||job.kind==="dataurl";
    if(!wantRelease||!uploader)return inline();
    return uploader.uploadMedia(blob,name).then(function(res){
+     uploaded.push((name||"media")+" ("+mb(blob.size)+")");
      if(res.parts){
        if(job.kind==="dataurl")throw new Error("file too large to inline");
        job.node.parts=res.parts;delete job.node.url;delete job.node.src;
@@ -350,7 +428,7 @@ function collect(doFetch,token){
    Object.keys(data).forEach(function(k){
      out[k]=data[k].raw!=null?data[k].raw:JSON.stringify(data[k].parsed);
    });
-   return {data:out,skipped:skipped,mediaBytes:mediaBytes};
+   return {data:out,skipped:skipped,uploaded:uploaded,mediaBytes:mediaBytes};
  });
 }
 
@@ -371,7 +449,7 @@ function publish(fetchImpl){
  if(publishing)return Promise.reject(new Error("BUSY"));
  publishing=true;
  setStatus("Publishing… collecting data and media");
- return collect(doFetch,token).then(function(col){
+ return collect(doFetch,token,!fetchImpl).then(function(col){
    var shared={updatedAt:Date.now(),version:window.__AQIQ_VERSION||"",data:col.data};
    var content="window.__AQIQ_SHARED=/*AQIQ_SHARED_JSON*/"+JSON.stringify(shared)+"/*END_AQIQ_SHARED_JSON*/;\n";
    function attempt(retried){
@@ -400,6 +478,7 @@ function publish(fetchImpl){
      delRaw(DIRTY_KEY);
      window.__AQIQ_SHARED=shared;
      var msg="Published ✓ Everyone now sees this data (give GitHub Pages up to ~1 minute).";
+     if(col.uploaded&&col.uploaded.length)msg+=" Large media published: "+col.uploaded.join(", ")+".";
      if(col.skipped.length)msg+=" Not published: "+col.skipped.join("; ");
      setStatus(msg);
      return {ok:true,updatedAt:shared.updatedAt,skipped:col.skipped,
@@ -436,7 +515,7 @@ function buildPanel(){
   "<h3 style='margin:0 0 6px'>"+(isAr?"النشر إلى GitHub — نفس البيانات في كل مكان":"Publish to GitHub — same data everywhere")+"</h3>"+
   "<p style='margin:0 0 12px;opacity:.85'>"+(isAr?
     "بعد أي تعديل في لوحة التحكم اضغط نشر، فتظهر نفس البيانات والصور على الهاتف وكل المتصفحات. الرمز يُحفظ في هذا المتصفح فقط ولا يُرسل إلا إلى GitHub. الحسابات والبريد والطلبات والفواتير لا تُنشر أبداً.":
-    "After editing in the dashboard, tap Publish — the same data, photos, videos and 3D then show on your phone and every browser. Large files publish too (up to 2 GB each; bigger files are split into parts automatically). Your token stays in this browser only and is sent only to GitHub. Accounts, mail, inquiries and invoices are never published.")+"</p>"+
+    "After editing in the dashboard, tap Publish — the same data, photos, videos and 3D then show on your phone and every browser. Large files publish too: videos and 3D upload in parts with % progress shown here — keep this tab open until it says Published ✓. If the network hiccups it retries automatically, and finished parts are never re-uploaded. Your token stays in this browser only and is sent only to GitHub. Accounts, mail, inquiries and invoices are never published.")+"</p>"+
   "<label style='display:block;margin:0 0 10px'>GitHub token<br>"+
   "<input id='aqiqGhToken' type='password' autocomplete='off' placeholder='github_pat_…' style='width:100%;max-width:520px;padding:11px;border-radius:10px;border:1px solid rgba(128,128,128,.5);margin-top:6px'></label>"+
   "<div style='display:flex;gap:10px;flex-wrap:wrap;align-items:center'>"+
@@ -478,5 +557,5 @@ if(typeof document!=="undefined"&&document.addEventListener){
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",buildPanel);
  else buildPanel();
 }
-window.__AQIQ_PUBLISH__={KEYS:KEYS,collect:collect,publish:publish,applyShared:applyShared,parseShared:parseShared,makeUploader:makeUploader,hashBlob:hashBlob};
+window.__AQIQ_PUBLISH__={KEYS:KEYS,collect:collect,publish:publish,applyShared:applyShared,parseShared:parseShared,makeUploader:makeUploader,hashBlob:hashBlob,LIMITS:LIMITS};
 })();
