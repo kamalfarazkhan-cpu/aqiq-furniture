@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20261231-8";var AQIQ_VERSION="20261231-8";
+window.__aqiqVersion="20270101-1";var AQIQ_VERSION="20270101-1";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -522,7 +522,7 @@ var MODEL_MAX_BYTES=120*1024*1024;
 var MODEL_STORE_BYTES=50*1024*1024;
 var modelSessionBlobs={};
 function modelExtOf(name){var m=/\.([a-z0-9]+)$/i.exec(String(name||"").trim());return m?m[1].toLowerCase():"";}
-function hasModel3d(item){return !!(item&&item.model3d&&item.model3d.key);}
+function hasModel3d(item){return !!(item&&item.model3d&&(item.model3d.key||item.model3d.url||item.model3d.parts));}
 function fmtBytes(n){if(!n&&n!==0)return "";if(n<1024)return n+" B";if(n<1024*1024)return Math.round(n/1024)+" KB";return (n/(1024*1024)).toFixed(n>=10*1024*1024?0:1)+" MB";}
 function modelMetaText(model){
   if(!model)return "";
@@ -567,6 +567,16 @@ function storeModelFile(key,file){
     .catch(function(){modelSessionBlobs[key]=file;meta.sessionOnly=true;return meta;});
 }
 function getModelBlob(model){
+  if(model&&model.parts&&model.parts.length){
+    var chain=Promise.resolve([]),blobs=[];
+    model.parts.forEach(function(u){chain=chain.then(function(){
+      return fetch(u).then(function(r){if(!r.ok)throw new Error("part");return r.blob();})
+        .then(function(b){blobs.push(b);});});});
+    return chain.then(function(){return new Blob(blobs,{type:model.type&&model.type.indexOf("/")>-1?model.type:"application/octet-stream"});})
+      .catch(function(){return null;});
+  }
+  if(model&&model.url&&!model.key)
+    return fetch(model.url).then(function(r){return r.ok?r.blob():null;}).catch(function(){return null;});
   if(!model||!model.key)return Promise.resolve(null);
   if(modelSessionBlobs[model.key])return Promise.resolve(modelSessionBlobs[model.key]);
   return idbTx("readonly",function(store){return store.get(model.key);})
@@ -592,8 +602,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20261231-8")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20261231-8");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20270101-1")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20270101-1");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -2461,7 +2471,7 @@ if(DASH_PAGE)window.addEventListener("hashchange",function(){
   if(currentUser())switchDashTab(dashHashRoute(),{fromHash:true});
 });
 setInterval(syncDashCardBadges,1500);
-/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20261231-8) ===== */
+/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20270101-1) ===== */
 var DASH_GROUPS={home:"dashGroupOverview",main:"dashGroupShop",categories:"dashGroupShop",catalog:"dashGroupShop",offers:"dashGroupShop",tour:"dashGroupContent",portfolio:"dashGroupContent",about:"dashGroupContent",reviews:"dashGroupContent",faq:"dashGroupContent",content:"dashGroupContent",services:"dashGroupContent",media:"dashGroupContent",docs:"dashGroupBusiness",inquiries:"dashGroupBusiness",mail:"dashGroupBusiness",employees:"dashGroupBusiness"};
 function updateDashChrome(which){
   var g=document.getElementById("dashCrumbGroup"),here=document.getElementById("dashCrumbHere"),sep=document.getElementById("dashCrumbSep2");
@@ -3348,11 +3358,11 @@ var CAT_SERVICES=[
  {id:"consultation",icon:"✎",titleKey:"lgConsult",descKey:"lgHeroCardP",includes:["lgIncConcept","lgIncMaterial","lgIncStyling"]}
 ];
 
-/* ===== Services highlight (20261231-8): dashboard-managed, home + Services tab + catalog ===== */
+/* ===== Services highlight (20270101-1): dashboard-managed, home + Services tab + catalog ===== */
 var SVC_CUSTOM={overrides:{},custom:[],order:null};
 try{var _sv=JSON.parse(localStorage.getItem("aqiq-services-v1")||"null");if(_sv&&typeof _sv==="object")SVC_CUSTOM=Object.assign(SVC_CUSTOM,_sv);}catch(e){}
 function saveServices(){try{localStorage.setItem("aqiq-services-v1",JSON.stringify(SVC_CUSTOM));return true;}catch(e){return false;}}
-/* v20261231-8 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
+/* v20270101-1 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
 (function(){var old={"Indoor Interior Design":1,"Electrical Design — Indoor & Commercial":1,"Mechanical Design — Indoor & Commercial":1,"التصميم الداخلي":1,"التصميم الكهربائي — داخلي وتجاري":1,"التصميم الميكانيكي — داخلي وتجاري":1};var changed=false;
 ["indoor","electrical","mechanical"].forEach(function(id){var o=SVC_CUSTOM.overrides&&SVC_CUSTOM.overrides[id];if(o&&(old[o.title]||old[o.titleAr])){delete o.title;delete o.titleAr;delete o.desc;delete o.descAr;changed=true;}});
 if(changed)saveServices();})();
@@ -3687,7 +3697,7 @@ var ABOUT=JSON.parse(JSON.stringify(DEFAULT_ABOUT));
 function saveAbout(){try{localStorage.setItem("aqiq-about-v1",JSON.stringify(ABOUT));return true;}catch(e){return false;}}
 function aboutLoc(o,k){return LANG==="ar"&&o[k+"Ar"]?o[k+"Ar"]:(o[k]||"");}
 function aboutImgSrc(src){if(!src||typeof src!=="string")return window.__AQIQ_ASSETS.i3;if(/^i\d+$/.test(src))return window.__AQIQ_ASSETS[src]||window.__AQIQ_ASSETS.i3;return importedSrc(src);}
-function setImgFromMeta(img,meta){if(!img)return;if(meta&&typeof meta==="object"&&meta.key){var k=meta.key;img.dataset.metaKey=k;getModelBlob(meta).then(function(b){if(b&&img.isConnected&&img.dataset.metaKey===k)img.src=URL.createObjectURL(b);});}else{delete img.dataset.metaKey;img.src=aboutImgSrc(meta);}}
+function setImgFromMeta(img,meta){if(!img)return;if(meta&&typeof meta==="object"&&(meta.src||meta.url)){delete img.dataset.metaKey;img.src=meta.src||meta.url;}else if(meta&&typeof meta==="object"&&meta.key){var k=meta.key;img.dataset.metaKey=k;getModelBlob(meta).then(function(b){if(b&&img.isConnected&&img.dataset.metaKey===k)img.src=URL.createObjectURL(b);});}else{delete img.dataset.metaKey;img.src=aboutImgSrc(meta);}}
 function storeAboutImage(file){
  var ext=(file.name.split(".").pop()||"").toLowerCase();
  if(!/^image\//.test(file.type)&&!/^(jpg|jpeg|png|webp|gif|avif|heic|heif)$/.test(ext))return Promise.reject(new Error(file.name+": please upload a photo (JPG, PNG or WebP)."));
@@ -5493,7 +5503,7 @@ window.__aqiqOpenProductDetail=openDetail;
 })();
 
 /* LAGO template images + carousel */
-/* v20261231-8 home HQ: LAGO screenshot crops were 165-627px wide and stretched
+/* v20270101-1 home HQ: LAGO screenshot crops were 165-627px wide and stretched
    over 430-1440px slots (blur + baked-in UI fragments). Home slots now use the
    highest-resolution existing AQIQ photos (1200-1600px tour renders, portfolio
    and imported project photos). Dashboard/home override: localStorage
@@ -5537,7 +5547,7 @@ function homeMediaDefault(key){var A=window.__AQIQ_ASSETS||{},P=window.__AQIQ_PO
  vision2:importedSrc("assets/imported/project-modern-office-space.jpg"),
  vision3:importedSrc("assets/imported/project-contemporary-villa.jpg")});
  return D[key];}
-function homeMediaSrc(key){var v=homeMediaOverrides()[key];return typeof v==="string"?v:homeMediaDefault(key);}
+function homeMediaSrc(key){var v=homeMediaOverrides()[key];if(typeof v==="string")return v;if(v&&(v.src||v.url))return v.src||v.url;return homeMediaDefault(key);}
 function saveHomeMedia(ov){try{localStorage.setItem("aqiq-home-images-v1",JSON.stringify(ov));return true;}
  catch(e){var err=document.getElementById("homeMediaErr");if(err)err.textContent=t("tourQuota");return false;}}
 var HOME_VIDEO_EXTS=["mp4","webm","mov","m4v","ogv"];
@@ -5587,7 +5597,7 @@ function clearHomeMediaOverlays(){
 }
 function mountHomeMedia(img,key,isFirst){
  var v=homeMediaValue(key),kind=homeMediaKind(v);
- if(kind==="image"){img.removeAttribute("srcset");if(typeof v==="string"){img.src=v;}else if(v&&v.key){getModelBlob(v).then(function(b){if(b&&img.isConnected){img.removeAttribute("srcset");img.src=URL.createObjectURL(b);}});}else{var src=homeMediaDefault(key);if(src)img.src=src;}return;}
+ if(kind==="image"){img.removeAttribute("srcset");if(typeof v==="string"){img.src=v;}else if(v&&(v.src||v.url)){img.src=v.src||v.url;}else if(v&&v.key){getModelBlob(v).then(function(b){if(b&&img.isConnected){img.removeAttribute("srcset");img.src=URL.createObjectURL(b);}});}else{var src=homeMediaDefault(key);if(src)img.src=src;}return;}
  if(!isFirst){var src2=homeMediaDefault(key);if(src2)img.src=src2;return;}
  var parent=img.parentElement;if(!parent)return;
  if(key==="hero"){var stage=document.querySelector(".hero3d-stage");if(stage)parent=stage;
@@ -5601,6 +5611,7 @@ function mountHomeMedia(img,key,isFirst){
   vid.setAttribute("aria-label",(v&&v.name)||t("mediaVideo"));
   ov.appendChild(vid);
   if(typeof v==="string")vid.src=v;
+  else if(v&&(v.url||v.src)&&!v.parts){vid.src=v.url||v.src;vid.play().catch(function(){});}
   else getModelBlob(v).then(function(b){if(b){vid.src=URL.createObjectURL(b);vid.play().catch(function(){});}});
  }else if(kind==="model"){
   var host=document.createElement("div");host.className="home-media-3d-host";ov.appendChild(host);
@@ -5698,12 +5709,15 @@ function renderHomeMediaAdmin(){var box=document.getElementById("homeMediaList")
   if(saveHomeMedia(o)){renderHomeMediaAdmin();applyHomeMedia();toast(t("mediaSaved"));}});});
  box.querySelectorAll("[data-media-preview]").forEach(function(pv){
   var key=pv.dataset.mediaPreview,val=homeMediaOverrides()[key],kind=homeMediaKind(val);
-  if(kind==="image"&&val&&typeof val==="object"&&val.key){
+  if(kind==="image"&&val&&typeof val==="object"&&(val.src||val.url)){
+   var im2=document.createElement("img");im2.alt="";im2.style.cssText="width:100%;height:100%;object-fit:cover";im2.src=val.src||val.url;pv.innerHTML="";pv.appendChild(im2);
+  }else if(kind==="image"&&val&&typeof val==="object"&&val.key){
    getModelBlob(val).then(function(b){if(!b||!pv.isConnected)return;var im=document.createElement("img");im.alt="";im.style.cssText="width:100%;height:100%;object-fit:cover";im.src=URL.createObjectURL(b);pv.innerHTML="";pv.appendChild(im);});
   }else if(kind==="video"){
    var vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;vid.controls=true;
    pv.innerHTML="";pv.appendChild(vid);
    if(typeof val==="string")vid.src=val;
+   else if(val&&(val.url||val.src)&&!val.parts)vid.src=val.url||val.src;
    else getModelBlob(val).then(function(b){if(b)vid.src=URL.createObjectURL(b);});
   }else if(kind==="model"){
    getModelBlob(val).then(function(b){
@@ -5894,7 +5908,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
 })();
 
 
-/* v20261231-8 preview: home scroll animation + automation (preview only) */
+/* v20270101-1 preview: home scroll animation + automation (preview only) */
 (function(){
   if(!document.body||!document.body.classList.contains("shop-page"))return;
   if(!document.querySelector(".lago-hero"))return;
@@ -6085,7 +6099,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
   }
 })();
 
-/* ===== v20261231-8: full-view photos + professional catalog ===== */
+/* ===== v20270101-1: full-view photos + professional catalog ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catProContents:"Contents",catProPrice:"Price",catProStarting:"Starting from",catProFeatures:"Features",catProSpecs:"Specifications",catProOptions:"Options",catProView:"View details",catProFull:"Full view",catProClose:"Close",catProZoomIn:"Zoom in",catProZoomOut:"Zoom out",catProReset:"Reset",catProShowDesc:"Show descriptions",catProShowFeat:"Show features",catProShowSpecs:"Show specifications",catProPieces:"pieces",catProBack:"Visit our showroom",catProNote:"Every piece can be customized in size, material and colour. Contact AQIQ for a quotation."});
@@ -6312,7 +6326,7 @@ window.__aqiqCatalogHtml=function(){return catalogHtmlDoc(false);};
 renderFullCatalog();
 })();
 
-/* ===== v20261231-8: 5 selectable catalog designs (dashboard-managed, preview) ===== */
+/* ===== v20270101-1: 5 selectable catalog designs (dashboard-managed, preview) ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catDesignHead:"Catalog design (choose 1 of 20)",catDesignText:"Select a design — it applies to the website Catalog tab, the downloadable PDF/HTML catalog and the WhatsApp catalog. Preview it on the website before publishing.",catDesignPreview:"Preview catalog on website",catDesignActive:"Active design",catDesignSelect:"Select design",catDesignSaved:"Catalog design saved ✦",
@@ -6460,7 +6474,7 @@ buildPicker();applyDesign();renderFullCatalog();
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-lang],#langToggle,.lang-btn"))setTimeout(function(){var p=document.getElementById("catDesignPicker");if(p)p.remove();buildPicker();applyDesign();renderFullCatalog();},350);});
 })();
 
-/* ===== v20261231-8: high-quality picture rendering ===== */
+/* ===== v20270101-1: high-quality picture rendering ===== */
 (function(){
 "use strict";
 function enhance(img){
@@ -6480,7 +6494,7 @@ scan(document);
 new MutationObserver(function(muts){muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==="IMG")enhance(n);else if(n.querySelectorAll)scan(n);}});});}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 
-/* ===== v20261231-8 home media: multiple attachments per slot + 7 preview styles ===== */
+/* ===== v20270101-1 home media: multiple attachments per slot + 7 preview styles ===== */
 (function(){
 "use strict";
 var STYLES=[["slideshow","Slideshow"],["fade","Fade"],["zoom","Zoom / Ken Burns"],["carousel","Carousel"],["grid","Grid collage"],["filmstrip","Filmstrip"],["parallax","Parallax stack"]];
@@ -6491,9 +6505,9 @@ function kind(v){if(typeof v==="string")return /\.(mp4|webm|mov|m4v|ogv)(\?|#|$)
 function itemEl(v){
  var k=kind(v),wrap=document.createElement("div");wrap.className="hm-item";
  if(k==="video"){var vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;vid.autoplay=true;wrap.appendChild(vid);
-  if(typeof v==="string")vid.src=v;else if(v.url||v.src){vid.src=v.url||v.src;vid.play().catch(function(){});}else getModelBlob(v).then(function(b){if(b){vid.src=URL.createObjectURL(b);vid.play().catch(function(){});}});}
+  if(typeof v==="string")vid.src=v;else if((v.url||v.src)&&!v.parts){vid.src=v.url||v.src;vid.play().catch(function(){});}else getModelBlob(v).then(function(b){if(b){vid.src=URL.createObjectURL(b);vid.play().catch(function(){});}});}
  else if(k==="model"){var host=document.createElement("div");host.className="hm-3d";host.textContent="3D";wrap.appendChild(host);
-  var loadB=(typeof v==="string"||v.url)?fetch(v.url||v).then(function(r){return r.blob();}).catch(function(){return null;}):getModelBlob(v);
+  var loadB=(typeof v==="string"||(v.url&&!v.parts))?fetch(v.url||v).then(function(r){return r.blob();}).catch(function(){return null;}):getModelBlob(v);
   loadB.then(function(b){if(!b||!host.isConnected)return;host.textContent="";try{createViewer3D({host:host,loadingEl:null,errorEl:null,errorMsgEl:null,autoRotate:true}).loadBlob(b,typeof v==="object"?v:{name:"model.glb",format:"glb"});}catch(e){host.textContent="3D";}});}
  else{var img=document.createElement("img");img.alt=(v&&v.name)||"";wrap.appendChild(img);
   if(typeof v==="string")img.src=v;else if(v&&v.key)getModelBlob(v).then(function(b){if(b&&img.isConnected)img.src=URL.createObjectURL(b);else if(img.isConnected){var st=img.closest(".hm-stage-home");if(st){st.remove();document.querySelectorAll("[data-hm-hidden]").forEach(function(el){el.style.visibility="";el.removeAttribute("data-hm-hidden");});}}});
@@ -6653,7 +6667,7 @@ document.addEventListener("DOMContentLoaded",function(){renderDash();applyHome()
 })();
 
 
-/* v20261231-8: glossy search + Explore below hero (render stays fully visible) */
+/* v20270101-1: glossy search + Explore below hero (render stays fully visible) */
 (function(){
   var form=document.getElementById("heroSearchForm");if(!form)return;
   var input=document.getElementById("heroSearch"),box=document.getElementById("heroSearchResults");
