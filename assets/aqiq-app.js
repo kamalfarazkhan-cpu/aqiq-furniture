@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20270101-3";var AQIQ_VERSION="20270101-3";
+window.__aqiqVersion="20270102-1";var AQIQ_VERSION="20270102-1";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -602,8 +602,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20270101-3")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20270101-3");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20270102-1")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20270102-1");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -2471,7 +2471,7 @@ if(DASH_PAGE)window.addEventListener("hashchange",function(){
   if(currentUser())switchDashTab(dashHashRoute(),{fromHash:true});
 });
 setInterval(syncDashCardBadges,1500);
-/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20270101-3) ===== */
+/* ===== Classic dashboard chrome: groups, search, drawer, breadcrumbs (20270102-1) ===== */
 var DASH_GROUPS={home:"dashGroupOverview",main:"dashGroupShop",categories:"dashGroupShop",catalog:"dashGroupShop",offers:"dashGroupShop",tour:"dashGroupContent",portfolio:"dashGroupContent",about:"dashGroupContent",reviews:"dashGroupContent",faq:"dashGroupContent",content:"dashGroupContent",services:"dashGroupContent",media:"dashGroupContent",docs:"dashGroupBusiness",inquiries:"dashGroupBusiness",mail:"dashGroupBusiness",employees:"dashGroupBusiness"};
 function updateDashChrome(which){
   var g=document.getElementById("dashCrumbGroup"),here=document.getElementById("dashCrumbHere"),sep=document.getElementById("dashCrumbSep2");
@@ -3358,11 +3358,11 @@ var CAT_SERVICES=[
  {id:"consultation",icon:"✎",titleKey:"lgConsult",descKey:"lgHeroCardP",includes:["lgIncConcept","lgIncMaterial","lgIncStyling"]}
 ];
 
-/* ===== Services highlight (20270101-3): dashboard-managed, home + Services tab + catalog ===== */
+/* ===== Services highlight (20270102-1): dashboard-managed, home + Services tab + catalog ===== */
 var SVC_CUSTOM={overrides:{},custom:[],order:null};
 try{var _sv=JSON.parse(localStorage.getItem("aqiq-services-v1")||"null");if(_sv&&typeof _sv==="object")SVC_CUSTOM=Object.assign(SVC_CUSTOM,_sv);}catch(e){}
 function saveServices(){try{localStorage.setItem("aqiq-services-v1",JSON.stringify(SVC_CUSTOM));return true;}catch(e){return false;}}
-/* v20270101-3 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
+/* v20270102-1 wording migration: old indoor/commercial defaults -> residential/commercial/hotels */
 (function(){var old={"Indoor Interior Design":1,"Electrical Design — Indoor & Commercial":1,"Mechanical Design — Indoor & Commercial":1,"التصميم الداخلي":1,"التصميم الكهربائي — داخلي وتجاري":1,"التصميم الميكانيكي — داخلي وتجاري":1};var changed=false;
 ["indoor","electrical","mechanical"].forEach(function(id){var o=SVC_CUSTOM.overrides&&SVC_CUSTOM.overrides[id];if(o&&(old[o.title]||old[o.titleAr])){delete o.title;delete o.titleAr;delete o.desc;delete o.descAr;changed=true;}});
 if(changed)saveServices();})();
@@ -3590,6 +3590,7 @@ function downloadCatalogHtml(){
  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
 }
 function downloadCatalogPdf(){
+ if(window.__aqiqCatalogPdfDownload){window.__aqiqCatalogPdfDownload();return;}
  var w=window.open("","_blank");
  if(!w){downloadCatalogHtml();toast(esc(t("catDlHtml")));return;}
  w.document.open();w.document.write(catalogHtmlDoc(true));w.document.close();
@@ -5503,7 +5504,7 @@ window.__aqiqOpenProductDetail=openDetail;
 })();
 
 /* LAGO template images + carousel */
-/* v20270101-3 home HQ: LAGO screenshot crops were 165-627px wide and stretched
+/* v20270102-1 home HQ: LAGO screenshot crops were 165-627px wide and stretched
    over 430-1440px slots (blur + baked-in UI fragments). Home slots now use the
    highest-resolution existing AQIQ photos (1200-1600px tour renders, portfolio
    and imported project photos). Dashboard/home override: localStorage
@@ -5908,7 +5909,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
 })();
 
 
-/* v20270101-3 preview: home scroll animation + automation (preview only) */
+/* v20270102-1 preview: home scroll animation + automation (preview only) */
 (function(){
   if(!document.body||!document.body.classList.contains("shop-page"))return;
   if(!document.querySelector(".lago-hero"))return;
@@ -6099,7 +6100,7 @@ if(nx)nx.addEventListener("click",function(){car.scrollBy({left:step(),behavior:
   }
 })();
 
-/* ===== v20270101-3: full-view photos + professional catalog ===== */
+/* ===== v20270102-1: full-view photos + professional catalog ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catProContents:"Contents",catProPrice:"Price",catProStarting:"Starting from",catProFeatures:"Features",catProSpecs:"Specifications",catProOptions:"Options",catProView:"View details",catProFull:"Full view",catProClose:"Close",catProZoomIn:"Zoom in",catProZoomOut:"Zoom out",catProReset:"Reset",catProShowDesc:"Show descriptions",catProShowFeat:"Show features",catProShowSpecs:"Show specifications",catProPieces:"pieces",catProBack:"Visit our showroom",catProNote:"Every piece can be customized in size, material and colour. Contact AQIQ for a quotation."});
@@ -6326,7 +6327,7 @@ window.__aqiqCatalogHtml=function(){return catalogHtmlDoc(false);};
 renderFullCatalog();
 })();
 
-/* ===== v20270101-3: 5 selectable catalog designs (dashboard-managed, preview) ===== */
+/* ===== v20270102-1: 5 selectable catalog designs (dashboard-managed, preview) ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catDesignHead:"Catalog design (choose 1 of 20)",catDesignText:"Select a design — it applies to the website Catalog tab, the downloadable PDF/HTML catalog and the WhatsApp catalog. Preview it on the website before publishing.",catDesignPreview:"Preview catalog on website",catDesignActive:"Active design",catDesignSelect:"Select design",catDesignSaved:"Catalog design saved ✦",
@@ -6474,7 +6475,7 @@ buildPicker();applyDesign();renderFullCatalog();
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-lang],#langToggle,.lang-btn"))setTimeout(function(){var p=document.getElementById("catDesignPicker");if(p)p.remove();buildPicker();applyDesign();renderFullCatalog();},350);});
 })();
 
-/* ===== v20270101-3: high-quality picture rendering ===== */
+/* ===== v20270102-1: high-quality picture rendering ===== */
 (function(){
 "use strict";
 function enhance(img){
@@ -6494,7 +6495,7 @@ scan(document);
 new MutationObserver(function(muts){muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==="IMG")enhance(n);else if(n.querySelectorAll)scan(n);}});});}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 
-/* ===== v20270101-3 home media: multiple attachments per slot + 7 preview styles ===== */
+/* ===== v20270102-1 home media: multiple attachments per slot + 7 preview styles ===== */
 (function(){
 "use strict";
 var STYLES=[["slideshow","Slideshow"],["fade","Fade"],["zoom","Zoom / Ken Burns"],["carousel","Carousel"],["grid","Grid collage"],["filmstrip","Filmstrip"],["parallax","Parallax stack"]];
@@ -6667,7 +6668,7 @@ document.addEventListener("DOMContentLoaded",function(){renderDash();applyHome()
 })();
 
 
-/* v20270101-3: glossy search + Explore below hero (render stays fully visible) */
+/* v20270102-1: glossy search + Explore below hero (render stays fully visible) */
 (function(){
   var form=document.getElementById("heroSearchForm");if(!form)return;
   var input=document.getElementById("heroSearch"),box=document.getElementById("heroSearchResults");
@@ -6727,4 +6728,171 @@ document.addEventListener("DOMContentLoaded",function(){renderDash();applyHome()
   });
   document.addEventListener("click",function(e){if(!form.contains(e.target))hide();});
   input.addEventListener("keydown",function(e){if(e.key==="Escape")hide();});
+})();
+
+/* ===== v20270102-1: catalog PDF downloads as a real PDF file AND opens in a new tab ===== */
+(function(){
+"use strict";
+var VER="20270102-1",busy=false;
+var MSG={
+ en:{prep:"Preparing your catalog PDF…",wait:"Please wait — your PDF will download and open in this tab.",done:"Catalog PDF downloaded ✓ and opened in a new tab",fail:"PDF could not be made here — opening the catalog page instead. Choose “Save as PDF”.",blocked:"Catalog PDF downloaded ✓ (allow pop-ups to also open it in a new tab)"},
+ ar:{prep:"جارٍ تجهيز كتالوج PDF…",wait:"يرجى الانتظار — سيتم تنزيل ملف PDF وفتحه في علامة التبويب هذه.",done:"تم تنزيل كتالوج PDF ✓ وفتحه في علامة تبويب جديدة",fail:"تعذّر إنشاء PDF هنا — يتم فتح صفحة الكتالوج بدلاً من ذلك. اختر «حفظ بتنسيق PDF».",blocked:"تم تنزيل كتالوج PDF ✓ (اسمح بالنوافذ المنبثقة لفتحه أيضاً في علامة تبويب جديدة)"}
+};
+function m(k){var l=(typeof LANG!=="undefined"&&LANG==="ar")?"ar":"en";return MSG[l][k];}
+function loadScript(src){
+ return new Promise(function(res,rej){
+  var s=document.createElement("script");s.src=src;s.async=true;
+  s.onload=function(){res();};s.onerror=function(){rej(new Error("load "+src));};
+  document.head.appendChild(s);
+ });
+}
+var libsPromise=null;
+function loadLibs(){
+ if(window.html2canvas&&window.jspdf&&window.jspdf.jsPDF)return Promise.resolve();
+ if(!libsPromise)libsPromise=loadScript("assets/html2canvas.min.js?v="+VER)
+  .then(function(){return loadScript("assets/jspdf.umd.min.js?v="+VER);});
+ return libsPromise;
+}
+function waitImages(doc){
+ var imgs=[].slice.call(doc.images||[]);
+ return Promise.all(imgs.map(function(img){
+  if(img.complete)return Promise.resolve();
+  return new Promise(function(res){
+   var done=function(){res();};
+   img.addEventListener("load",done);img.addEventListener("error",done);
+   setTimeout(done,8000);
+  });
+ }));
+}
+function rgbToHex(rgb){
+ var p=String(rgb||"").match(/[\d.]+/g);
+ if(!p||p.length<3)return "#ffffff";
+ if(p.length>3&&parseFloat(p[3])===0)return "#ffffff";
+ return "#"+p.slice(0,3).map(function(v){return ("0"+Math.round(parseFloat(v)).toString(16)).slice(-2);}).join("");
+}
+async function makePdfBlob(onProgress){
+ await loadLibs();
+ var PW=794,PH=Math.round(PW*297/210),SCALE=1.5;
+ var frame=document.createElement("iframe");
+ frame.setAttribute("aria-hidden","true");
+ frame.style.cssText="position:fixed;left:-10000px;top:0;width:"+PW+"px;height:1200px;border:0;visibility:hidden";
+ document.body.appendChild(frame);
+ try{
+  var doc=frame.contentDocument;
+  doc.open();doc.write(catalogHtmlDoc(false));doc.close();
+  await waitImages(doc);
+  if(doc.fonts&&doc.fonts.ready){try{await Promise.race([doc.fonts.ready,new Promise(function(r){setTimeout(r,3000);})]);}catch(e){}}
+  var style=doc.createElement("style");
+  style.textContent="html,body{width:"+PW+"px!important;margin:0!important}.cover{min-height:0!important;height:"+PH+"px!important;page-break-after:auto!important}.toc,.spread{page-break-before:auto!important;page-break-after:auto!important}section,.foot{width:"+PW+"px!important}";
+  doc.head.appendChild(style);
+  /* html2canvas ignores CSS filter:invert on the logo — swap in the right logo variant for the cover background */
+  try{
+   var cover=doc.querySelector(".cover"),logoImg=doc.querySelector(".cover img.logo");
+   if(cover&&logoImg&&window.__AQIQ_LOGO){
+    var rgb=(frame.contentWindow.getComputedStyle(cover).backgroundColor.match(/[\d.]+/g)||[0,0,0]).map(Number);
+    var lum=(0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2]);
+    /* gradient covers report transparent bg — fall back to cover text colour */
+    if(rgb.length>3&&rgb[3]===0){var trgb=(frame.contentWindow.getComputedStyle(cover).color.match(/[\d.]+/g)||[255,255,255]).map(Number);lum=255-(0.2126*trgb[0]+0.7152*trgb[1]+0.0722*trgb[2]);}
+    logoImg.style.filter="none";
+    var logoSrc=lum<140?(window.__AQIQ_LOGO.dark||logoImg.src):(window.__AQIQ_LOGO.light||logoImg.src);
+    /* rasterise the SVG logo first — html2canvas fills its thin strokes */
+    logoImg.src=await new Promise(function(res){
+     var im=new Image();
+     im.onload=function(){try{var c=document.createElement("canvas");c.width=1000;c.height=378;c.getContext("2d").drawImage(im,0,0,1000,378);res(c.toDataURL("image/png"));}catch(e){res(logoSrc);}};
+     im.onerror=function(){res(logoSrc);};
+     im.src=logoSrc;
+    });
+   }
+  }catch(e){}
+  await waitImages(doc);
+  await new Promise(function(r){setTimeout(r,250);});
+  var chunks=[].slice.call(doc.body.children).filter(function(el){return el.offsetHeight>4;});
+  if(!chunks.length)throw new Error("empty catalog");
+  var pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait",compress:true});
+  var first=true;
+  for(var ci=0;ci<chunks.length;ci++){
+   var el=chunks[ci];
+   if(onProgress)onProgress(ci+1,chunks.length);
+   var canvas=await window.html2canvas(el,{
+    scale:SCALE,useCORS:true,allowTaint:false,logging:false,
+    width:PW,height:el.offsetHeight,windowWidth:PW,
+    backgroundColor:null
+   });
+   /* page-break offsets at card/row boundaries so items are not cut in half */
+   var breaks=[0],elTop=el.getBoundingClientRect().top;
+   el.querySelectorAll(".card,.svc,.toc-row,h2,h3").forEach(function(n){
+    var y=Math.round(n.getBoundingClientRect().top-elTop);
+    if(y>40&&y<el.offsetHeight-40)breaks.push(y);
+   });
+   breaks=breaks.filter(function(v,i,a){return a.indexOf(v)===i;}).sort(function(a,b){return a-b;});
+   var totalH=el.offsetHeight,y0=0;
+   var bg=rgbToHex(frame.contentWindow.getComputedStyle(el).backgroundColor);
+   if(el.classList.contains("cover"))bg="#0d0c0a";
+   while(y0<totalH-2){
+    var y1=Math.min(totalH,y0+PH);
+    if(y1<totalH){
+     var best=0;
+     breaks.forEach(function(b){if(b>y0+PH*0.45&&b<=y0+PH&&b>best)best=b;});
+     if(best)y1=best;
+    }
+    var stripH=y1-y0;
+    var strip=document.createElement("canvas");
+    strip.width=canvas.width;strip.height=Math.max(1,Math.round(stripH*SCALE));
+    var ctx=strip.getContext("2d");
+    ctx.fillStyle=bg;ctx.fillRect(0,0,strip.width,strip.height);
+    ctx.drawImage(canvas,0,Math.round(y0*SCALE),canvas.width,strip.height,0,0,canvas.width,strip.height);
+    if(!first)pdf.addPage();
+    first=false;
+    pdf.setFillColor(bg);pdf.rect(0,0,210,297,"F");
+    pdf.addImage(strip.toDataURL("image/jpeg",0.85),"JPEG",0,0,210,stripH/PW*210,undefined,"FAST");
+    y0=y1;
+   }
+  }
+  return pdf.output("blob");
+ }finally{
+  frame.remove();
+ }
+}
+window.__aqiqCatalogPdfDownload=function(){
+ if(busy)return;
+ busy=true;
+ /* open the new tab synchronously inside the click so pop-up blockers allow it */
+ var w=null;
+ try{w=window.open("","_blank");}catch(e){}
+ if(w){
+  try{
+   w.document.open();
+   w.document.write('<!doctype html><html lang="'+((typeof LANG!=="undefined"&&LANG==="ar")?"ar":"en")+'" dir="'+((typeof LANG!=="undefined"&&LANG==="ar")?"rtl":"ltr")+'"><head><meta charset="utf-8"><title>AQIQ Catalog PDF</title><style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0d0c0a;color:#f2ead9;font-family:Georgia,serif;text-align:center;padding:24px}.ring{width:54px;height:54px;border-radius:50%;border:3px solid rgba(201,164,92,.3);border-top-color:#c9a45c;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}h1{font-weight:500;margin:0}p{opacity:.8;margin:0}</style></head><body><div class="ring"></div><h1>'+m("prep")+'</h1><p>'+m("wait")+'</p></body></html>');
+   w.document.close();
+  }catch(e){}
+ }
+ var btns=[document.getElementById("catDownloadPdf"),document.getElementById("catDlPreviewPdf")].filter(Boolean);
+ btns.forEach(function(b){b.disabled=true;b.setAttribute("aria-busy","true");});
+ if(typeof toast==="function")toast(m("prep"));
+ makePdfBlob().then(function(blob){
+  var url=URL.createObjectURL(blob);
+  /* 1) download the PDF file */
+  var a=document.createElement("a");
+  a.href=url;a.download="aqiq-catalog.pdf";
+  document.body.appendChild(a);a.click();a.remove();
+  /* 2) open the same PDF in the new tab */
+  var opened=false;
+  if(w&&!w.closed){try{w.location.href=url;opened=true;}catch(e){}}
+  if(typeof toast==="function")toast(opened?m("done"):m("blocked"));
+  setTimeout(function(){URL.revokeObjectURL(url);},120000);
+ }).catch(function(err){
+  if(window.console)console.warn("AQIQ catalog PDF failed",err);
+  /* fallback: show the catalog page in the new tab with the print/Save-as-PDF dialog */
+  if(w&&!w.closed){
+   try{w.document.open();w.document.write(catalogHtmlDoc(true));w.document.close();}catch(e){}
+  }else{
+   var w2=window.open("","_blank");
+   if(w2){w2.document.open();w2.document.write(catalogHtmlDoc(true));w2.document.close();}
+  }
+  if(typeof toast==="function")toast(m("fail"));
+ }).then(function(){
+  busy=false;
+  btns.forEach(function(b){b.disabled=false;b.removeAttribute("aria-busy");});
+ });
+};
 })();
