@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20270102-2";var AQIQ_VERSION="20270102-2";
+window.__aqiqVersion="20270102-3";var AQIQ_VERSION="20270102-3";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -602,8 +602,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20270102-2")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20270102-2");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20270102-3")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20270102-3");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -6727,5 +6727,83 @@ document.addEventListener("DOMContentLoaded",function(){renderDash();applyHome()
   });
   document.addEventListener("click",function(e){if(!form.contains(e.target))hide();});
   input.addEventListener("keydown",function(e){if(e.key==="Escape")hide();});
+})();
+
+/* ===== v20270102-3: extra catalog option — long PDF, one single long page (old PDF button unchanged) ===== */
+(function(){
+"use strict";
+Object.assign(I18N.en,{catDlLongPdf:"Download Long PDF (one page)",catDlLongPrep:"Preparing your long catalog PDF…",catDlLongDone:"Long catalog PDF downloaded ✓ (one long page)",catDlLongFail:"Long PDF could not be made here — opening the long catalog page, choose Save as PDF"});
+Object.assign(I18N.ar,{catDlLongPdf:"تنزيل PDF طويل (صفحة واحدة)",catDlLongPrep:"جارٍ تجهيز كتالوج PDF الطويل…",catDlLongDone:"تم تنزيل كتالوج PDF الطويل ✓ (صفحة واحدة طويلة)",catDlLongFail:"تعذّر إنشاء PDF الطويل هنا — يتم فتح صفحة الكتالوج الطويلة، اختر الحفظ بصيغة PDF"});
+var busy=false;
+function loadLib(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+function longDoc(){
+ var h=catalogHtmlDoc(false);
+ var css=".cover{min-height:1080px!important;height:auto!important;page-break-after:auto!important}.toc{min-height:0!important}.foot{page-break-before:auto!important}section,.card,.svc{page-break-inside:auto!important;break-inside:auto!important}@page{size:210mm 6000mm;margin:0}";
+ return h.replace("</style>",css+"</style>");
+}
+function fallbackLong(){
+ var w=window.open("","_blank");
+ if(!w){downloadCatalogHtml();return;}
+ var h=longDoc().replace("</body>",'<script>window.addEventListener("load",function(){setTimeout(function(){window.print();},700);});<\/script></body>');
+ w.document.open();w.document.write(h);w.document.close();
+}
+function waitImages(doc){
+ var imgs=[].slice.call(doc.images||[]);
+ return Promise.all(imgs.map(function(img){
+  if(img.complete)return Promise.resolve();
+  return new Promise(function(r){img.onload=r;img.onerror=r;setTimeout(r,6000);});
+ }));
+}
+async function makeLongPdf(btn){
+ if(busy)return;busy=true;
+ var old=btn?btn.innerHTML:"";
+ if(btn){btn.disabled=true;btn.setAttribute("aria-busy","true");}
+ toast(esc(t("catDlLongPrep")));
+ var frame=null;
+ try{
+  if(!window.html2canvas)await loadLib("assets/html2canvas.min.js?v=20270102-3");
+  if(!(window.jspdf&&window.jspdf.jsPDF))await loadLib("assets/jspdf.umd.min.js?v=20270102-3");
+  frame=document.createElement("iframe");
+  frame.setAttribute("aria-hidden","true");
+  frame.style.cssText="position:fixed;left:-10000px;top:0;width:1400px;height:1200px;border:0;visibility:hidden";
+  document.body.appendChild(frame);
+  var doc=frame.contentDocument;
+  doc.open();doc.write(longDoc());doc.close();
+  await waitImages(doc);
+  await new Promise(function(r){setTimeout(r,350);});
+  var W=1400;
+  var H=Math.max(doc.documentElement.scrollHeight,doc.body?doc.body.scrollHeight:0);
+  if(!H||H<400)throw new Error("empty catalog");
+  frame.style.height=H+"px";
+  await new Promise(function(r){setTimeout(r,250);});
+  H=Math.max(doc.documentElement.scrollHeight,doc.body?doc.body.scrollHeight:0);
+  var pageW=595.28,pageH=Math.min(14399,Math.round(pageW*H/W));
+  var pdf=new window.jspdf.jsPDF({unit:"pt",format:[pageW,pageH],orientation:"portrait",compress:true});
+  var slice=1600;
+  for(var y=0;y<H;y+=slice){
+   var sh=Math.min(slice,H-y);
+   var canvas=await window.html2canvas(doc.body,{width:W,height:sh,y:y,windowWidth:W,windowHeight:H,scale:1,useCORS:true,allowTaint:false,logging:false,backgroundColor:"#f7f2e7"});
+   var img=canvas.toDataURL("image/jpeg",0.84);
+   pdf.addImage(img,"JPEG",0,pageH*y/H,pageW,pageH*sh/H,undefined,"FAST");
+   if(btn)btn.textContent=t("catDlLongPrep")+" "+Math.min(100,Math.round((y+sh)*100/H))+"%";
+  }
+  pdf.save("aqiq-catalog-long.pdf");
+  toast(esc(t("catDlLongDone")));
+ }catch(e){
+  toast(esc(t("catDlLongFail")));
+  fallbackLong();
+ }finally{
+  if(frame)frame.remove();
+  busy=false;
+  if(btn){btn.disabled=false;btn.removeAttribute("aria-busy");btn.innerHTML=old;}
+ }
+}
+window.__aqiqCatalogLongPdf=makeLongPdf;
+["catDownloadLongPdf","catDlPreviewLongPdf"].forEach(function(id){
+ var b=document.getElementById(id);if(!b)return;
+ var sp=b.querySelector("[data-i18n='catDlLongPdf']");
+ if(sp)sp.textContent=t("catDlLongPdf");else if(b.getAttribute("data-i18n")==="catDlLongPdf")b.textContent=t("catDlLongPdf");
+ b.addEventListener("click",function(){makeLongPdf(b);});
+});
 })();
 
