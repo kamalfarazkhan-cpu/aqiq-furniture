@@ -1,4 +1,4 @@
-/* AQIQ Publish to GitHub (v20270102-3)
+/* AQIQ Publish to GitHub (v20270102-4)
    Dashboard edits -> one shared file in the repo (assets/aqiq-shared-data.js)
    -> every browser/phone loads the shared data first. Large media (video,
    3D, big photos) is uploaded into the repo itself

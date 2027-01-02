@@ -1,5 +1,5 @@
 /* AQIQ shared app (shop + dashboard page) */
-window.__aqiqVersion="20270102-3";var AQIQ_VERSION="20270102-3";
+window.__aqiqVersion="20270102-4";var AQIQ_VERSION="20270102-4";
 var DASH_PAGE=!!(document.body&&document.body.classList.contains("dash-page"));
 function aqiqEl(id){var e=document.getElementById(id);if(e)return e;if(!aqiqEl._d)aqiqEl._d={};return aqiqEl._d[id]||(aqiqEl._d[id]=document.createElement("div"));}
 function goShop(hash){window.location.href="index.html"+(hash||"");}
@@ -602,8 +602,8 @@ function loadScriptOnce(src){
 function loadThree(){
   if(window.THREE&&window.AQIQ3D)return Promise.resolve();
   if(!threePromise){
-    threePromise=loadScriptOnce("assets/three.min.js?v=20270102-3")
-      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20270102-3");})
+    threePromise=loadScriptOnce("assets/three.min.js?v=20270102-4")
+      .then(function(){return loadScriptOnce("assets/model-loaders.js?v=20270102-4");})
       .catch(function(err){threePromise=null;throw err;});
   }
   return threePromise;
@@ -6729,7 +6729,7 @@ document.addEventListener("DOMContentLoaded",function(){renderDash();applyHome()
   input.addEventListener("keydown",function(e){if(e.key==="Escape")hide();});
 })();
 
-/* ===== v20270102-3: extra catalog option — long PDF, one single long page (old PDF button unchanged) ===== */
+/* ===== v20270102-4: extra catalog option — long PDF, one single long page (old PDF button unchanged) ===== */
 (function(){
 "use strict";
 Object.assign(I18N.en,{catDlLongPdf:"Download Long PDF (one page)",catDlLongPrep:"Preparing your long catalog PDF…",catDlLongDone:"Long catalog PDF downloaded ✓ (one long page)",catDlLongFail:"Long PDF could not be made here — opening the long catalog page, choose Save as PDF"});
@@ -6737,8 +6737,23 @@ Object.assign(I18N.ar,{catDlLongPdf:"تنزيل PDF طويل (صفحة واحد�
 var busy=false;
 function loadLib(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
 function longDoc(){
+ /* Same layout as the downloadable HTML catalog: render at HTML width and
+    freeze vh units to a 900px-tall window (like opening the HTML file), so
+    expanding the capture frame cannot stretch the cover/hero. */
  var h=catalogHtmlDoc(false);
- var css=".cover{min-height:1080px!important;height:auto!important;page-break-after:auto!important}.toc{min-height:0!important}.foot{page-break-before:auto!important}section,.card,.svc{page-break-inside:auto!important;break-inside:auto!important}@page{size:210mm 6000mm;margin:0}";
+ /* Only inside the stylesheet — a global replace would corrupt base64
+    image data that happens to contain a digit followed by "vh". */
+ h=h.replace(/<style>([\s\S]*?)<\/style>/,function(m,css){
+  return "<style>"+css.replace(/([0-9.]+)vh/g,function(mm,n){return Math.round(parseFloat(n)*9)+"px";})+"</style>";
+ });
+ var darkCover={luxury:1,heritage:1,bigphoto:1,splitrev:1,noir:1,royal:1};
+ var design=(h.match(/data-cat-design="([^"]+)"/)||[])[1]||"luxury";
+ if(darkCover[design]&&window.__AQIQ_LOGO&&window.__AQIQ_LOGO.dark){
+  /* html2canvas ignores the CSS invert filter the HTML cover logo relies on;
+     use the cream logo variant directly so it stays visible like the HTML. */
+  h=h.replace(/(<img class="logo" src=")[^"]*(")/,"$1"+window.__AQIQ_LOGO.dark+"$2");
+ }
+ var css=".cover{page-break-after:auto!important}.toc{min-height:0!important}.foot{page-break-before:auto!important}section,.card,.svc{page-break-inside:auto!important;break-inside:auto!important}.cover img.logo{filter:none!important}@page{size:210mm 6000mm;margin:0}";
  return h.replace("</style>",css+"</style>");
 }
 function fallbackLong(){
@@ -6748,11 +6763,40 @@ function fallbackLong(){
  w.document.open();w.document.write(h);w.document.close();
 }
 function waitImages(doc){
+ /* Off-screen iframe images stay unloaded (naturalWidth 0) until decoded;
+    without this the PDF has blank photo boxes unlike the HTML catalog. */
  var imgs=[].slice.call(doc.images||[]);
+ /* Poll first: calling decode() while the iframe is still parsing aborts
+    the image loads and leaves broken photo boxes. */
  return Promise.all(imgs.map(function(img){
-  if(img.complete)return Promise.resolve();
-  return new Promise(function(r){img.onload=r;img.onerror=r;setTimeout(r,6000);});
+  return new Promise(function(resolve){
+   var tries=0;
+   (function check(){
+    if(img.naturalWidth||tries>100){resolve();return;}
+    tries++;setTimeout(check,200);
+   })();
+  }).then(function(){return img.decode?img.decode().catch(function(){}):null;});
  }));
+}
+function prepImages(doc){
+ /* html2canvas ignores object-fit and mangles the SVG logo strokes, so
+    rasterise each image letterboxed exactly as the HTML layout shows it. */
+ var win=doc.defaultView;
+ [].slice.call(doc.images||[]).forEach(function(img){
+  if(!img.naturalWidth||!img.clientWidth||!img.clientHeight)return;
+  try{
+   var cs=win.getComputedStyle(img);
+   var pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0,pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
+   var cw=Math.max(1,img.clientWidth-pl-pr),ch=Math.max(1,img.clientHeight-pt-pb),k=2;
+   var cv=doc.createElement("canvas");cv.width=Math.round(cw*k);cv.height=Math.round(ch*k);
+   var ctx=cv.getContext("2d");
+   var sc=Math.min(cv.width/img.naturalWidth,cv.height/img.naturalHeight);
+   var dw=img.naturalWidth*sc,dh=img.naturalHeight*sc;
+   ctx.drawImage(img,(cv.width-dw)/2,(cv.height-dh)/2,dw,dh);
+   img.src=cv.toDataURL("image/png");
+   img.style.objectFit="fill";
+  }catch(e){}
+ });
 }
 async function makeLongPdf(btn){
  if(busy)return;busy=true;
@@ -6761,29 +6805,35 @@ async function makeLongPdf(btn){
  toast(esc(t("catDlLongPrep")));
  var frame=null;
  try{
-  if(!window.html2canvas)await loadLib("assets/html2canvas.min.js?v=20270102-3");
-  if(!(window.jspdf&&window.jspdf.jsPDF))await loadLib("assets/jspdf.umd.min.js?v=20270102-3");
+  if(!window.html2canvas)await loadLib("assets/html2canvas.min.js?v=20270102-4");
+  if(!(window.jspdf&&window.jspdf.jsPDF))await loadLib("assets/jspdf.umd.min.js?v=20270102-4");
   frame=document.createElement("iframe");
   frame.setAttribute("aria-hidden","true");
-  frame.style.cssText="position:fixed;left:-10000px;top:0;width:1400px;height:1200px;border:0;visibility:hidden";
+  frame.style.cssText="position:fixed;left:-10000px;top:0;width:960px;height:900px;border:0;opacity:0;pointer-events:none";
   document.body.appendChild(frame);
   var doc=frame.contentDocument;
   doc.open();doc.write(longDoc());doc.close();
   await waitImages(doc);
+  prepImages(doc);
+  await waitImages(doc);
   await new Promise(function(r){setTimeout(r,350);});
-  var W=1400;
+  var W=960;
   var H=Math.max(doc.documentElement.scrollHeight,doc.body?doc.body.scrollHeight:0);
   if(!H||H<400)throw new Error("empty catalog");
   frame.style.height=H+"px";
   await new Promise(function(r){setTimeout(r,250);});
   H=Math.max(doc.documentElement.scrollHeight,doc.body?doc.body.scrollHeight:0);
-  var pageW=595.28,pageH=Math.min(14399,Math.round(pageW*H/W));
+  /* A4 width, but shrink page width if needed so the tall page is never
+     squashed vertically (PDF page height limit). */
+  var pageW=Math.min(595.28,14399*W/H),pageH=Math.round(pageW*H/W);
   var pdf=new window.jspdf.jsPDF({unit:"pt",format:[pageW,pageH],orientation:"portrait",compress:true});
-  var slice=1600;
+  var bg="#f7f2e7";
+  try{bg=frame.contentWindow.getComputedStyle(doc.body).backgroundColor||bg;}catch(e){}
+  var slice=1400;
   for(var y=0;y<H;y+=slice){
    var sh=Math.min(slice,H-y);
-   var canvas=await window.html2canvas(doc.body,{width:W,height:sh,y:y,windowWidth:W,windowHeight:H,scale:1,useCORS:true,allowTaint:false,logging:false,backgroundColor:"#f7f2e7"});
-   var img=canvas.toDataURL("image/jpeg",0.84);
+   var canvas=await window.html2canvas(doc.body,{width:W,height:sh,y:y,windowWidth:W,windowHeight:H,scale:1.5,useCORS:true,allowTaint:false,logging:false,backgroundColor:bg});
+   var img=canvas.toDataURL("image/jpeg",0.86);
    pdf.addImage(img,"JPEG",0,pageH*y/H,pageW,pageH*sh/H,undefined,"FAST");
    if(btn)btn.textContent=t("catDlLongPrep")+" "+Math.min(100,Math.round((y+sh)*100/H))+"%";
   }
